@@ -1,52 +1,97 @@
-# Architecture: Smart & Sustainable Quick-Win Toolkit
+# System Architecture: Smart & Sustainable Quick-Win Toolkit
 
-**Status:** Draft for demonstration; methodology and rules require validation  
-**Reference:** [brief.md](brief.md)
+**Status:** Agreed phased system design; implementation and methodology remain subject to testing and validation.  
+**Related brief:** [brief.md](brief.md)
 
-## Purpose and scope
+## 1. Purpose and scope
 
-A browser-based, guided demonstration helps hospital teams identify bottlenecks, choose and test an initiative, evaluate results and record a decision. It supports professional judgement; it does not make decisions or validate effectiveness. Use fictional or non-sensitive examples only.
+The browser-based toolkit guides hospital managers and service teams through identifying bottlenecks, prioritising an issue, selecting and testing an initiative, evaluating results and documenting a decision. It supports professional judgement; completing the toolkit does not establish effectiveness or suitability for scale-up.
 
-## User journey and screens
+The initial demonstration is for independent use with fictional or non-sensitive examples. Real patient-identifiable or sensitive hospital information must not be entered until suitable approvals and safeguards are in place.
 
-1. **Start assessment:** Create a blank assessment or open the fictional specialist outpatient example; capture hospital/unit, assessment title and team.
-2. **Diagnose:** Map the service journey; add and edit multiple bottlenecks, observations, evidence and affected stakeholders. Separate suspected from confirmed causes and allow unknown information.
-3. **Prioritise and understand:** Compare bottlenecks using illustrative criteria; user selects a priority with rationale, investigates causes and identifies modifiable factors and evidence gaps.
-4. **Select a quick win:** Review relevant example initiatives with their matching rationale, add a user-entered initiative, compare options and document the team's selection.
-5. **Check readiness:** Record evidence, gaps and actions across people, process, technology/data, governance, resources and risk. Highlight individual gaps; the team decides how to proceed.
-6. **Plan and implement:** Record scope, actions, owners, timelines, progress, baseline, measures, targets, risks and implementation notes.
-7. **Evaluate and decide:** Record follow-up measurements, sources, limitations and lessons; review effectiveness, feasibility, sustainability and replicability; record the team's decision and rationale.
-8. **Assessment summary:** Display the linked journey, missing evidence and decision. Export format remains undecided.
+## 2. Agreed phased approach
 
-Navigation permits returning to earlier steps and revising choices. Later changes should not silently erase entered information; the interface must surface potentially inconsistent decisions.
+| Phase | Purpose | Scope and status |
+|---|---|---|
+| 1. Demonstration | Test usability and the decision journey. | Eight screens, fictional example and blank assessment, with one current assessment saved in the user's browser. |
+| 2. Validation and pilot preparation | Refine the workflow and content with stakeholders; define pilot, sharing and data requirements. | Criteria, examples, scoring, evidence and decision thresholds remain subject to review and validation. |
+| 3. Potential team-based version | Support an approved pilot across sessions, users and devices if required. | Design and implement shared storage, user accounts and access controls only after requirements, safeguards and approvals are agreed. |
 
-## Components and data
+Phase 1 is not automatically ready for a hospital pilot; Phase 3 requires additional design, development, testing and approvals. Hospital Serdang remains a potential pilot subject to confirmation.
 
-- **Browser interface:** responsive guided screens, progress indicator, help text and user-entered records.
-- **Application logic:** validate formats, manage workflow and calculate only transparent illustrative scores when their definitions are agreed. Do not infer missing results or automatically make decisions.
-- **Conceptual assessment record:** assessment details; journey steps; multiple bottlenecks; priority and cause analysis; initiative options and selection; readiness findings; actions; baseline/follow-up measures; evaluation and decision. Link all to the assessment and selected bottleneck.
-- **Prototype storage:** browser-local persistence is the proposed default for independent fictional demonstrations, with blank and pre-filled example assessments. It is device/browser-specific and may be lost if browser data is cleared. Shared assessments and cross-device access are not included.
-- **Server routes and database:** none required for the proposed browser-local demonstration. If sharing or real-world use becomes necessary, design server-side validation, authentication, authorisation, storage, backups and retention before implementation.
-- **Services:** GitHub stores source code; Vercel hosts the application. TypeScript is specified by the brief; framework remains to be chosen. No AI service, clinical system integration or shared database is included.
+## 3. Phase 1 system and data flow
 
-## Demo and safeguards
+```mermaid
+flowchart TD
+    U["User"] --> B["Toolkit screens in browser"]
+    B --> L["Application logic"]
+    L --> D["Browser-local assessment"]
+    L --> S["Assessment summary"]
+    G["GitHub source"] --> V["Vercel hosting"]
+    V --> B
+```
 
-The fictional scenario concerns long waits in a specialist outpatient clinic. The example baseline is 95 minutes **before consultation**, not total patient journey time. Follow-up results remain unknown until entered. No unsubstantiated impact estimates should be presented as facts. Explain that scores, weights, matching and thresholds are illustrative and await stakeholder validation. Avoid real patient-identifiable or sensitive hospital data while approvals and safeguards are unresolved.
+- **Browser:** presents the eight screens, processes user input and runs prototype calculations.
+- **Local storage:** keeps one current assessment in the same browser and device. Data can be lost when browser data is cleared; no automatic cross-device or team sharing is provided.
+- **GitHub:** retains source files, the brief, architecture and change history.
+- **Vercel:** hosts the application. Hosting and GitHub do not provide a shared assessment database.
+- **Team:** interprets the evidence and makes decisions. The application never automatically approves readiness or scale-up.
 
-## Demonstration checks
+**Server routes and database tables:** none in the current browser-local design. If a team-based version is required, design server-side validation, authentication, authorisation, database schema, data retention, backup and recovery before implementation.
 
-- Start a blank assessment and load the fictional example.
-- Add at least two bottlenecks, compare them, select one and document the reason.
-- Follow the selected issue through initiative selection, readiness, implementation, evaluation and summary.
-- Preserve unknown information and do not fabricate baseline or follow-up outcomes.
-- Verify saved data can be reopened in the same browser and communicate storage limitations.
-- Test the main journey and relevant failure cases; review changes and document verification before deployment.
+## 4. Screens and workflow
 
-## Open decisions
+1. **Start assessment:** Create a blank assessment or load a fictional example; enter hospital/unit, team and broad concern.
+2. **Diagnose:** Map the service journey; add and edit multiple bottlenecks, observations, evidence and affected stakeholders.
+3. **Prioritise and understand:** Compare bottlenecks; select an issue and document rationale, suspected and confirmed causes, modifiable factors and evidence gaps.
+4. **Select a quick win:** Review relevant examples and their rationale, add an initiative, compare options and document the team’s selection.
+5. **Check readiness:** Document evidence, gaps and actions across people, process, technology/data, governance, resources and risk. Highlight individual gaps.
+6. **Plan and implement:** Record scope, owner, actions, timeline, progress, risks, baseline, measures and targets.
+7. **Evaluate and decide:** Record follow-up results, sources, limitations, lessons and the team's decision; review effectiveness, feasibility, sustainability and replicability.
+8. **Assessment summary:** Present the connected problem, initiative, actions, results, decision and missing evidence.
 
-- Final prioritisation criteria, treatment of missing scores and evidence strength.
-- Initiative library sources, matching logic, scoring weights and feasibility/effort overlap.
-- Readiness domains, assessment method and thresholds; no unvalidated automatic readiness decision.
-- Decision labels and evidence requirements, including adapt/retest and continue locally.
-- Framework, export format, access/sharing, security and retention for any future deployment beyond fictional demonstrations.
-- Pilot setting, validation method and stakeholder approvals.
+Users can return to prior screens and revise decisions. Prevent accidental loss of entries and surface potentially inconsistent later decisions as implementation work.
+
+## 5. Application logic and data
+
+One conceptual assessment contains assessment details, journey steps, multiple bottlenecks, chosen priority and causes, initiative options and selection, readiness findings, implementation actions, measures, evaluation and decision. Link later information to the selected issue and initiative.
+
+- Allow “not yet known”; do not treat missing scores as zero.
+- Distinguish observed findings and confirmed causes from suspected causes.
+- Show scoring and matching transparently and label all prototype criteria and weights illustrative until validated.
+- Allow team judgement and record the rationale, including when it differs from a score.
+- Do not fabricate baseline or follow-up results or claim an intervention caused an outcome without sufficient evidence.
+- The fictional example uses 95 minutes **before consultation** as its baseline; follow-up remains unknown until entered.
+- The tool does not provide AI-generated recommendations or integrate with hospital systems in Phase 1.
+
+## 6. Technology and source management
+
+The current prototype uses HTML, CSS and **JavaScript**. The brief specifies TypeScript; a controlled conversion or a documented revision to the brief remains an open decision after stabilisation. No framework has been selected.
+
+Individual files in `screens/` and bundled screen code in `index.html` currently coexist. The agreed target is for the individual screen files to become the source of truth and a repeatable build process to generate the deployed application; this has not yet been implemented. Until then, check both copies for consistency.
+
+The currently used Vercel project is `quick_win1`; a separate earlier `quick-win-toolkit` project also exists. Confirm the intended project, source commit, deployment and audience before future changes.
+
+## 7. Definition of done and verification
+
+The demonstration is ready for review when a reviewer can:
+
+1. Start a blank assessment or load the fictional example.
+2. Add at least two bottlenecks, compare them and document a priority choice.
+3. Follow the chosen issue through initiative selection, readiness, implementation, evaluation and summary.
+4. Leave information unknown; enter baseline and follow-up only when available.
+5. Record a decision and rationale, and view a coherent linked summary.
+6. Save and reopen the assessment in the same browser and understand its limitations.
+7. Identify illustrative and unvalidated scoring and rules.
+
+For each change: review the relevant brief and design, make a small change, test the main path and a relevant failure path, review the changes, record the commit and verify the resulting deployment in a real browser. A Vercel READY status alone is not a functional test. A different-model code review is recommended before release; record findings and their resolution. Current browser testing has confirmed the fictional example loads and the summary displays baseline and unknown follow-up; the complete eight-screen workflow still needs end-to-end testing.
+
+## 8. Open decisions
+
+- Final prioritisation criteria, treatment of evidence strength and missing scores.
+- Evidence sources and matching categories for the initiative library; scoring weights and feasibility/effort overlap.
+- Validated readiness domains, methods and thresholds.
+- Final decision labels, evidence requirements, and treatment of adapt/retest and continue locally.
+- Summary export, future access and sharing requirements, security, retention and backup.
+- TypeScript adoption, framework and the repeatable build process.
+- Pilot setting, stakeholder validation and approvals.
