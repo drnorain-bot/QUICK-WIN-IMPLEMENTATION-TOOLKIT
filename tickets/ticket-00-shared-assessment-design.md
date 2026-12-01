@@ -1,6 +1,6 @@
 # Ticket 00: Design the shared assessment workflow
 
-**Status:** Draft for review and stakeholder validation  
+**Status:** Design approach approved by project owner; stakeholder and technical validation pending  
 **Phase:** Future team-based version; design only  
 **References:** [Project brief](../brief.md) · [System architecture](../architecture.md)
 
