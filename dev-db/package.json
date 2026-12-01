@@ -1,0 +1,7 @@
+{
+  "name": "quickwin-dev-db-check",
+  "private": true,
+  "type": "module",
+  "scripts": { "check": "node check-connection.mjs", "test": "node --test" },
+  "dependencies": { "pg": "8.13.1" }
+}
