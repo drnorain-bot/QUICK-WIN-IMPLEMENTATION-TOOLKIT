@@ -23,9 +23,11 @@ As a hospital improvement coordinator, I want an assessment to contain multiple 
 
 A decision may reference only an issue within the same assessment. Multiple assessments at one facility remain independent. Define ties, missing scores, edit history and changed scores before implementation.
 
-## Methodology decision required
+## Prioritisation method selected for the MVP
 
-The earlier prototype screenshot uses five criteria scored 1–5: frequency, delay/waste, patient impact, staff impact and evidence strength (sum out of 25). The current simulation workbook uses four equally weighted criteria: impact, frequency, safety concern and equity concern (normalised to 0–100). These are different methods; do not convert or claim either is validated. Confirm the intended method with Dr Norain and stakeholders before implementing calculations. Document criteria, range, weights, score direction, missing values, tie handling and versioning. Do not force a rank for incomplete assessments.
+Dr Norain selected the earlier prototype's five equally weighted criteria: frequency, contribution to delay/waste, patient impact, staff impact, and evidence strength. Score each criterion from 1 (low) to 5 (high); when all five scores are available, sum them for a total out of 25. Higher totals indicate stronger priority for team discussion, not an automatic decision. Scores and method remain illustrative and require stakeholder validation.
+
+The current simulation workbook instead uses four different criteria (impact, frequency, safety concern and equity concern) and a normalised score out of 100. Do not convert or treat those workbook scores as five-criterion scores. The scenarios may be used to test issue capture; fresh illustrative five-criterion scoring requires an explicit review. Document tie handling, method versioning and evidence-quality implications with stakeholders. Do not calculate a complete total or force a rank for incomplete scoring.
 
 ## Scenario checks from Hospital_Simulation_Prototype_Data.xlsx
 
@@ -40,7 +42,7 @@ All scenarios are fictional. Scores are illustrative, not national standards or 
 ## Scope and delivery stages
 
 1. Produce a reviewable conceptual model, field definitions, constraints and examples; seek owner, hospital-user and technical feedback.
-2. Resolve prioritisation method and facility taxonomy. Keep patient-identifiable and sensitive hospital information out of development.
+2. Review the selected prioritisation method and resolve facility taxonomy. Keep patient-identifiable and sensitive hospital information out of development.
 3. Only after design review and required approvals, propose version-controlled schema/migrations and exercise them on a fresh isolated test branch using fictional data and appropriately scoped credentials.
 4. Verify, document and seek review before merging. A schema alone provides neither login, team sharing nor authorisation.
 
@@ -59,7 +61,7 @@ No production migration, deployment, real patient data, patient records, externa
 
 ## Open decisions
 
-1. Which prioritisation method should the MVP use, and how are ties, missing values and method revisions handled?
+1. How should ties, missing values, evidence-strength interpretation and method revisions be handled?
 2. Should H-B become a fictional specialist hospital, or should a new specialist example be added?
 3. When is an assessment considered complete, who records a decision, and can it be changed?
 4. What fields are required, what evidence is appropriate, and what data is prohibited?
