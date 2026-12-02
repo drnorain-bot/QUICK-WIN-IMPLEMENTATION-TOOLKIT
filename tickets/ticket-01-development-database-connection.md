@@ -1,6 +1,6 @@
 # Ticket 01: Development-only database connection
 
-**Status:** Connection verified using a read-only role on the test branch; code review pending.  
+**Status:** Updated connection check verified locally; latest test changes await review.  
 **Dependencies:** [Ticket 00](ticket-00-shared-assessment-design.md), [architecture](../architecture.md).
 
 ## User story
@@ -21,9 +21,9 @@ Assessment schema and migration, shared records, login, roles, access controls, 
 
 ## Acceptance criteria
 
-- [ ] The selected resource is explicitly identified as a dedicated test database.
-- [ ] Connection succeeds from the intended development environment.
-- [ ] Missing or invalid configuration fails safely without exposing credentials.
+- [x] The selected resource is explicitly identified as a dedicated test database.
+- [x] Connection succeeds from the intended development environment.
+- [x] Missing or invalid configuration fails safely without exposing credentials.
 - [ ] No credentials or connection strings are committed, printed or sent to the browser.
 - [ ] Setup and teardown are documented; tests and review results are recorded.
 - [ ] Changes are reviewed before any future deployment.
@@ -57,3 +57,11 @@ Remaining decisions include database plan and suitability for a future pilot, se
 - Five local automated tests passed, including a wrong-host/role/database guard, TLS mode, safe failure and CLI missing-configuration regression.
 - A dependency lockfile was added and `npm ci --ignore-scripts` completed successfully in the sandbox. The sandbox was stopped.
 - Independent review remains pending. The test role remains active pending explicit cleanup; assess its lifecycle. No hospital pilot or production readiness is implied.
+
+## Latest review and verification
+
+- The project owner ran the revised script successfully on Windows against the isolated test branch, using the designated read-only role and a read-only transaction. The owner reported eight automated tests passed locally.
+- An independent AI reviewer (Claude) reviewed commit `bc007a2` without running tests or connecting to the database. The review identified gaps in the target guard tests and real-driver configuration coverage; follow-up changes added these tests. Nine automated tests passed in the development environment. These latest changes have not yet been independently reviewed.
+- A test credential appeared in a screenshot during local setup. The project owner reported resetting that role's password. Never include connection strings or passwords in screenshots, chat, or repository files; the exposure means the credential-handling acceptance criterion needs review before it can be marked complete.
+- The test role remains active. Review its privileges and arrange credential/branch retirement when no longer needed. No patient data or schema was written by the check. No production or hospital-pilot approval is implied.
+- Remaining review: PostgreSQL environment-variable fallback and the lifecycle of the test role and branch. The live connection verified the code before the later test-only and documentation changes.
