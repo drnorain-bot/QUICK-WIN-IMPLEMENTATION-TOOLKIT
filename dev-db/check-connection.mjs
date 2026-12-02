@@ -19,7 +19,7 @@ export async function checkConnection(env, connect) {
 }
 
 if (import.meta.url === new URL(process.argv[1], 'file:').href) {
-  const { Client } = await import('pg');
+  const { Client } = (await import('pg')).default;
   const result = await checkConnection(process.env, async (connectionString) => {
     const client = new Client({ connectionString, connectionTimeoutMillis: 5000 });
     try { await client.connect(); } catch (error) {
