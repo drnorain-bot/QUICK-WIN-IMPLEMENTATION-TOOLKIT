@@ -65,3 +65,7 @@ Remaining decisions include database plan and suitability for a future pilot, se
 - A test credential appeared in a screenshot during local setup. The project owner reported resetting that role's password. Never include connection strings or passwords in screenshots, chat, or repository files; the exposure means the credential-handling acceptance criterion needs review before it can be marked complete.
 - The test role remains active. Review its privileges and arrange credential/branch retirement when no longer needed. No patient data or schema was written by the check. No production or hospital-pilot approval is implied.
 - Remaining review: PostgreSQL environment-variable fallback and the lifecycle of the test role and branch. The live connection verified the code before the later test-only and documentation changes.
+
+## Configuration follow-up
+
+- A guard now rejects non-empty inherited `PG*` variables before opening a connection. Ten automated tests passed, including a regression test of this guard. The latest guard and tests await independent review; the earlier successful live connection predates this guard.
