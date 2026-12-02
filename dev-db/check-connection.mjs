@@ -6,15 +6,18 @@ const TEST_DATABASE = 'neondb';
 const TEST_ROLE = 'quickwin_ticket01_readonly';
 
 export function validateTarget(env) {
+  if (env.NODE_TLS_REJECT_UNAUTHORIZED === '0') throw new Error('TLS certificate verification must be enabled.');
   if (!['development', 'test'].includes(env.QUICKWIN_ENV)) {
     throw new Error('Select the development or test environment.');
   }
   if (!env.QUICKWIN_TEST_DATABASE_URL) throw new Error('Test database configuration is missing.');
   let url;
   try { url = new URL(env.QUICKWIN_TEST_DATABASE_URL); } catch { throw new Error('Invalid test database configuration.'); }
+  let username;
+  try { username = decodeURIComponent(url.username); } catch { throw new Error('Invalid test database configuration.'); }
   if (!['postgres:', 'postgresql:'].includes(url.protocol) ||
       url.hostname !== TEST_HOST || (url.port && url.port !== '5432') ||
-      decodeURIComponent(url.username) !== TEST_ROLE ||
+      username !== TEST_ROLE ||
       url.pathname !== '/' + TEST_DATABASE || !url.password) {
     throw new Error('Connection target is not the approved test database.');
   }
@@ -32,7 +35,9 @@ export async function checkConnection(env, connect) {
   let client;
   try {
     client = await connect(connectionString);
+    await client.query('BEGIN READ ONLY');
     await client.query('SELECT 1');
+    await client.query('ROLLBACK');
     return { ok: true, message: 'Test database connection succeeded.' };
   } catch {
     return { ok: false, message: 'Test database connection failed. Check the test configuration.' };
@@ -42,9 +47,10 @@ export async function checkConnection(env, connect) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { Client } = (await import('pg')).default;
   const result = await checkConnection(process.env, async (connectionString) => {
-    const client = new Client({ connectionString, connectionTimeoutMillis: 5000 });
+    const { Client } = (await import('pg')).default;
+    const client = new Client({ connectionString, connectionTimeoutMillis: 5000, query_timeout: 5000 });
+    client.on('error', () => {});
     try { await client.connect(); } catch (error) {
       try { await client.end(); } catch {}
       throw error;
