@@ -21,12 +21,30 @@ test('forces certificate verification and removes unsafe URL options', () => {
 });
 test('runs a check and closes a successful test connection', async () => {
   let closed = false;
+  const queries = [];
   const result = await checkConnection(env, async () => ({
-    query: async sql => assert.equal(sql, 'SELECT 1'),
+    query: async sql => queries.push(sql),
     end: async () => { closed = true; }
   }));
   assert.equal(result.ok, true);
+  assert.deepEqual(queries, ['BEGIN READ ONLY', 'SELECT 1', 'ROLLBACK']);
   assert.equal(closed, true);
+});
+test('rejects unsafe configuration before connecting', async () => {
+  const bad = [url.replace('postgresql:', 'https:'), url.replace(host, host + '.evil.com'), url.replace(host, host + ':5433'), url.replace(':dummy@', ':@'), url.replace('quickwin_ticket01_readonly', '%FF'), url.replace('quickwin_ticket01_readonly', '%ZZ')];
+  for (const target of bad) assert.equal((await checkConnection({...env, QUICKWIN_TEST_DATABASE_URL:target}, () => { throw new Error('called'); })).ok, false);
+  assert.equal((await checkConnection({...env, NODE_TLS_REJECT_UNAUTHORIZED:'0'}, () => { throw new Error('called'); })).ok, false);
+});
+test('removes injected connection options', () => {
+  const target = new URL(validateTarget({...env, QUICKWIN_TEST_DATABASE_URL:url + '&host=evil.com&sslrootcert=bad&options=bad'}));
+  assert.deepEqual([...target.searchParams.keys()], ['sslmode']);
+});
+test('closes the client on query failure without leaking details', async () => {
+  let closed = false;
+  const result = await checkConnection(env, async () => ({ query: async () => {throw new Error('private-detail');}, end: async () => {closed = true;} }));
+  assert.equal(result.ok, false);
+  assert.equal(closed, true);
+  assert.doesNotMatch(JSON.stringify(result), /private-detail|dummy/);
 });
 test('does not expose credentials from connection errors', async () => {
   const result = await checkConnection(env, async () => { throw new Error('dummy'); });
