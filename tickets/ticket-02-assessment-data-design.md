@@ -27,7 +27,7 @@ A decision may reference only an issue within the same assessment. Multiple asse
 
 Dr Norain selected the earlier prototype's five equally weighted criteria: frequency, contribution to delay/waste, patient impact, staff impact, and evidence strength. Score each criterion from 1 (low) to 5 (high); when all five scores are available, sum them for a total out of 25. Higher totals indicate stronger priority for team discussion, not an automatic decision. Scores and method remain illustrative and require stakeholder validation.
 
-The current simulation workbook instead uses four different criteria (impact, frequency, safety concern and equity concern) and a normalised score out of 100. Do not convert or treat those workbook scores as five-criterion scores. The scenarios may be used to test issue capture; fresh illustrative five-criterion scoring requires an explicit review. Document tie handling, method versioning and evidence-quality implications with stakeholders. Do not calculate a complete total or force a rank for incomplete scoring.
+The current simulation workbook instead uses four different criteria (impact, frequency, safety concern and equity concern) and a normalised score out of 100. Do not convert or treat those workbook scores as five-criterion scores. The Diagnosis_Priority sheet now contains fresh fictional five-criterion scores. The earlier four-criterion scores remain on the Issues sheet; the methods and derived outputs must not be confused. All new scores require expert review. Document tie handling, method versioning and evidence-quality implications with stakeholders. Do not calculate a complete total or force a rank for incomplete scoring.
 
 ## Scenario checks from Hospital_Simulation_Prototype_Data.xlsx
 
@@ -74,10 +74,10 @@ No production migration, deployment, real patient data, patient records, externa
 | Facility | Assessment | Candidate issues | Design check |
 |---|---|---|---|
 | H-A, state referral | Patient flow | Clinic crowding; discharge delay; full beds; ED crowding; staffing | Multiple issues in one assessment; later assessments can share the same facility. |
-| H-B, specialist | Hospital operations | Clinic crowding; OT delays; pharmacy storage; parking; staffing | Multiple services and constraints can be described; the specialist scope and existing 1,100-bed assumption need stakeholder review. |
+| H-B, specialist | Hospital operations | Clinic crowding; OT delays; pharmacy storage; parking; staffing | Multiple services and constraints can be described; the specialist scope, 350-bed assumption and staffing need stakeholder review. |
 | H-C, district | Diagnostic and emergency flow | CT referral/transport delay; ED crowding | Multiple issues can share an assessment; off-site CT access is a constraint. |
 
-Five-criterion scores cannot be derived directly from the workbook's four-criterion scores. Leave new scores unknown until a team supplies fictional scores for testing. These examples test the model, not make priority recommendations.
+Five-criterion scores cannot be derived directly from the workbook's four-criterion scores. New fictional scores have been supplied for demonstration and require expert review. These examples test the model, not make priority recommendations.
 
 ## Proposed scoring rules for review
 
