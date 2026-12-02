@@ -49,3 +49,11 @@ Remaining decisions include database plan and suitability for a future pilot, se
 - Dependency version is pinned at the direct dependency level, but no lockfile is committed. Add and review a lockfile before reproducible installation is claimed.
 - Tests mock the database; the live success and invalid-configuration checks are separate. Add a regression test for the actual CLI import path in a suitable environment.
 - Independent review, role/credential lifecycle and confirmation of environment restrictions remain outstanding. The test role has not been removed.
+
+## Follow-up verification
+
+- The command checks the configured environment and restricts its target to the specific test branch pooled endpoint, test database and read-only role. This is a target guard, not proof of future database contents or organisational approval.
+- Connection parameters are cleared and TLS `verify-full` is explicitly required. A live read-only check in an isolated Vercel sandbox passed without the earlier SSL-mode warning; no schema or real hospital data was written.
+- Five local automated tests passed, including a wrong-host/role/database guard, TLS mode, safe failure and CLI missing-configuration regression.
+- A dependency lockfile was added and `npm ci --ignore-scripts` completed successfully in the sandbox. The sandbox was stopped.
+- Independent review remains pending. The test role remains active pending explicit cleanup; assess its lifecycle. No hospital pilot or production readiness is implied.
