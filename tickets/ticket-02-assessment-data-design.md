@@ -31,7 +31,7 @@ The current simulation workbook instead uses four different criteria (impact, fr
 
 ## Scenario checks from Hospital_Simulation_Prototype_Data.xlsx
 
-Dr Norain selected H-A as the fictional state referral hospital, H-B as the fictional specialist hospital, and H-C as the fictional district hospital. The current workbook still labels H-B as state referral; update and validate the workbook separately so its labels and assumptions agree with this decision.
+Dr Norain selected H-A as the fictional state referral hospital, H-B as the fictional specialist hospital, and H-C as the fictional district hospital. The workbook Summary and Facilities sheets now label H-B as a specialist hospital. Its existing capacity and service assumptions have not yet been validated for that classification.
 
 - H-A: specialist clinic crowding, discharge delays, full beds, ED crowding and staffing constraints.
 - H-B: several issues including OT capacity, parking, pharmacy storage, discharge and ED crowding.
@@ -68,3 +68,20 @@ No production migration, deployment, real patient data, patient records, externa
 5. When will Ticket 00 stakeholder and technical reviews be completed and who will review the model?
 6. What are the retention, access-control, conflict, audit and backup requirements before shared use?
 7. Who owns the isolated test environment, how long will it be kept, and how will its credentials be retired?
+
+## Worked data-design examples (fictional; no scores inferred)
+
+| Facility | Assessment | Candidate issues | Design check |
+|---|---|---|---|
+| H-A, state referral | Patient flow | Clinic crowding; discharge delay; full beds; ED crowding; staffing | Multiple issues in one assessment; later assessments can share the same facility. |
+| H-B, specialist | Hospital operations | Clinic crowding; OT delays; pharmacy storage; parking; staffing | Multiple services and constraints can be described; the specialist scope and existing 1,100-bed assumption need stakeholder review. |
+| H-C, district | Diagnostic and emergency flow | CT referral/transport delay; ED crowding | Multiple issues can share an assessment; off-site CT access is a constraint. |
+
+Five-criterion scores cannot be derived directly from the workbook's four-criterion scores. Leave new scores unknown until a team supplies fictional scores for testing. These examples test the model, not make priority recommendations.
+
+## Proposed scoring rules for review
+
+- Each issue has five scores, each an integer from 1–5 or unknown. An absent score is not zero.
+- Calculate a total (5–25) only when all five scores are present. Equal totals remain tied; the team documents its choice. Comparisons with incomplete issues are labelled incomplete.
+- The team selects an issue and records its rationale. When scores or a selection change, flag affected decisions for review; the history mechanism remains to be designed.
+- The scoring method is illustrative and awaits stakeholder validation. Evidence strength is distinct from severity; a lack of evidence does not prove an issue is unimportant.
