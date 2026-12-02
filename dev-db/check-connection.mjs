@@ -7,6 +7,9 @@ const TEST_ROLE = 'quickwin_ticket01_readonly';
 
 export function validateTarget(env) {
   if (env.NODE_TLS_REJECT_UNAUTHORIZED === '0') throw new Error('TLS certificate verification must be enabled.');
+  if (Object.keys(env).some(key => /^PG/i.test(key) && env[key])) {
+    throw new Error('Remove PostgreSQL environment settings before running this check.');
+  }
   if (!['development', 'test'].includes(env.QUICKWIN_ENV)) {
     throw new Error('Select the development or test environment.');
   }
