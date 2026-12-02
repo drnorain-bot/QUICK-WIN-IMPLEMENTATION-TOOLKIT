@@ -85,3 +85,28 @@ Five-criterion scores cannot be derived directly from the workbook's four-criter
 - Calculate a total (5–25) only when all five scores are present. Equal totals remain tied; the team documents its choice. Comparisons with incomplete issues are labelled incomplete.
 - The team selects an issue and records its rationale. When scores or a selection change, flag affected decisions for review; the history mechanism remains to be designed.
 - The scoring method is illustrative and awaits stakeholder validation. Evidence strength is distinct from severity; a lack of evidence does not prove an issue is unimportant.
+
+## Owner-approved fictional scenario and data design
+
+The project owner approved the revised fictional scenarios: H-A state hospital (700 operational beds), H-B specialist hospital (350), and H-C district hospital (150). Approval supports prototype design and testing; it does not validate these as real hospital norms or approve a hospital pilot. The owner selected five equally weighted prioritisation criteria. Hospital B's staffing, service mix, operating-theatre assumptions and illustrative pilot outcomes remain subject to expert validation.
+
+### Conceptual relationships
+
+1. A facility has one or more assessments. Each assessment belongs to exactly one facility.
+2. An assessment has zero or more candidate issues. Each issue belongs to exactly one assessment.
+3. Each issue may have one score per criterion in a named scoring-method version. Scores are integers 1–5 or missing. Record supporting evidence and its limitations separately.
+4. An assessment's priority decision may identify an issue belonging to that same assessment and record the team's rationale, decision date and responsible role. A decision may be absent until the team makes it.
+5. An issue with all five scores has an illustrative sum between 5 and 25. Incomplete issues have no total; equal totals are ties. The team may select a lower-scoring issue with a documented reason.
+
+### Prototype acceptance examples
+
+- Create two assessments for H-A (outpatient and emergency) and confirm their issues are independent.
+- Add multiple issues for each of H-A, H-B and H-C. Use fictional descriptions and no patient-identifiable data.
+- Enter scores 5, 5, 5, 4 and 4 for one issue; its total is 23. Remove one score and the total becomes unavailable, not 19 or zero.
+- Reject scores 0, 6 and non-integer inputs; present a meaningful validation message.
+- Preserve tied totals without inventing a unique winner, and record a team's rationale for choosing a different issue.
+- Prevent selecting an issue from another assessment; retain decision context for later review if inputs change.
+
+### Outstanding design and governance decisions
+
+Tie-handling presentation, decision history, permission model, assessment lifecycle, method validation and how to reconcile or phase out legacy four-criterion outputs remain open. No schema, access control or backend has been implemented by this ticket. Expert and technical review and an isolated test environment remain required before implementation or real hospital use.
