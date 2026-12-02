@@ -71,3 +71,10 @@ Remaining decisions include database plan and suitability for a future pilot, se
 - A guard now rejects non-empty inherited `PG*` variables before opening a connection. Ten automated tests passed, including a regression test of this guard. A subsequent AI-assisted code review of commit `712fdea` assessed this guard; the reviewer did not run tests or connect to Neon. Human review remains outstanding, and the earlier successful live connection predates this guard.
 
 - The owner reported resetting the exposed credential. Invalidation of the old password has not been independently verified; the screenshot was shared in chat and its copies require review. Do not reproduce or redistribute it.
+
+## Latest verification (3 December 2026, Sydney)
+
+- The owner ran the revision containing the inherited `PG*` guard on Windows with Node.js 26.14.0. All 10 automated tests passed and the live connection check reported success. This was a local development test, not a production deployment.
+- Read-only Neon inspection confirmed that the configured pooled endpoint belongs to `ticket-01-development`. The test role was present on the test branch and absent from the production branch at inspection.
+- The test role was not a superuser, did not have database or role creation attributes or `neon_superuser` membership, and had no CREATE privilege on the current database or any non-system schema. No existing non-system relation was found on which it had INSERT, UPDATE, DELETE, or TRUNCATE. This is a point-in-time check, not proof of every possible privilege or future configuration.
+- The owner reported resetting the previously exposed test password; its rejection has not been tested. The screenshot was shared in chat and copies have not all been verified or removed. Human review and the test role and branch lifecycle remain open.
