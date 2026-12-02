@@ -31,7 +31,7 @@ The current simulation workbook instead uses four different criteria (impact, fr
 
 ## Scenario checks from Hospital_Simulation_Prototype_Data.xlsx
 
-The workbook currently labels both H-A and H-B **state referral hospitals**, and H-C **minor district hospital**. Dr Norain also requested state, specialist and district categories; confirm whether H-B should be reclassified in the workbook or a separate specialist scenario added. Do not silently relabel it.
+Dr Norain selected H-A as the fictional state referral hospital, H-B as the fictional specialist hospital, and H-C as the fictional district hospital. The current workbook still labels H-B as state referral; update and validate the workbook separately so its labels and assumptions agree with this decision.
 
 - H-A: specialist clinic crowding, discharge delays, full beds, ED crowding and staffing constraints.
 - H-B: several issues including OT capacity, parking, pharmacy storage, discharge and ED crowding.
@@ -42,7 +42,7 @@ All scenarios are fictional. Scores are illustrative, not national standards or 
 ## Scope and delivery stages
 
 1. Produce a reviewable conceptual model, field definitions, constraints and examples; seek owner, hospital-user and technical feedback.
-2. Review the selected prioritisation method and resolve facility taxonomy. Keep patient-identifiable and sensitive hospital information out of development.
+2. Review the selected prioritisation method and apply the agreed facility taxonomy. Keep patient-identifiable and sensitive hospital information out of development.
 3. Only after design review and required approvals, propose version-controlled schema/migrations and exercise them on a fresh isolated test branch using fictional data and appropriately scoped credentials.
 4. Verify, document and seek review before merging. A schema alone provides neither login, team sharing nor authorisation.
 
@@ -62,7 +62,7 @@ No production migration, deployment, real patient data, patient records, externa
 ## Open decisions
 
 1. How should ties, missing values, evidence-strength interpretation and method revisions be handled?
-2. Should H-B become a fictional specialist hospital, or should a new specialist example be added?
+2. Which specialist services and capacity assumptions are appropriate for fictional H-B, and where does the workbook need updating?
 3. When is an assessment considered complete, who records a decision, and can it be changed?
 4. What fields are required, what evidence is appropriate, and what data is prohibited?
 5. When will Ticket 00 stakeholder and technical reviews be completed and who will review the model?
