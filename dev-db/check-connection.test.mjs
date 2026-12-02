@@ -50,6 +50,15 @@ test('removes injected connection options', () => {
   const target = new URL(validateTarget({...env, QUICKWIN_TEST_DATABASE_URL:url + '&host=evil.com&sslrootcert=bad&options=bad'}));
   assert.deepEqual([...target.searchParams.keys()], ['sslmode']);
 });
+test('rejects inherited PostgreSQL environment settings before connecting', async () => {
+  for (const name of ['PGPORT', 'PGOPTIONS', 'PGSSLMODE']) {
+    let called = false;
+    const result = await checkConnection({...env, [name]: 'unexpected'}, () => { called = true; });
+    assert.equal(result.ok, false);
+    assert.equal(called, false);
+    assert.match(result.message, /PostgreSQL environment settings/);
+  }
+});
 test('closes the client on query failure without leaking details', async () => {
   let closed = false;
   const result = await checkConnection(env, async () => ({ query: async () => {throw new Error('private-detail');}, end: async () => {closed = true;} }));
