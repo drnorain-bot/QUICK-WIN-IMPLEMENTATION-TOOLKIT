@@ -1,6 +1,6 @@
 # Ticket 01: Development-only database connection
 
-**Status:** Prepared; implementation blocked pending a usable development environment and test database.  
+**Status:** Connection verified using a read-only role on the test branch; code review pending.  
 **Dependencies:** [Ticket 00](ticket-00-shared-assessment-design.md), [architecture](../architecture.md).
 
 ## User story
@@ -31,3 +31,13 @@ Assessment schema and migration, shared records, login, roles, access controls, 
 ## Open items
 
 Database provider, plan and region; development environment availability; account linking; and completion of relevant Ticket 00 stakeholder and technical review. Current Vercel account inspection found no installed integrations; no database connection has been verified.
+
+## Verification record
+
+- Separate Neon branch `ticket-01-development`; public schema contained no user tables at role review.
+- Test role was created with read-only access and verified not to be superuser or have database/role creation privileges. Review and retire this credential according to the agreed access process.
+- A real connection through the Ticket 01 command succeeded in a temporary Vercel development sandbox after correcting the PostgreSQL client import.
+- Three mocked tests passed; invalid configuration returned a generic failure and non-zero exit. Missing configuration was checked separately.
+- No schema or real hospital data was written. The sandbox was stopped.
+- The driver emitted an SSL-mode compatibility warning; review pinned dependencies and explicit certificate verification before use beyond this test.
+- Independent review and completion of the remaining acceptance checks are pending. This is not approval for a hospital pilot.
