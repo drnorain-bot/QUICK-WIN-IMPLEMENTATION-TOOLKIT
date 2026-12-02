@@ -32,8 +32,19 @@ test('runs a check and closes a successful test connection', async () => {
 });
 test('rejects unsafe configuration before connecting', async () => {
   const bad = [url.replace('postgresql:', 'https:'), url.replace(host, host + '.evil.com'), url.replace(host, host + ':5433'), url.replace(':dummy@', ':@'), url.replace('quickwin_ticket01_readonly', '%FF'), url.replace('quickwin_ticket01_readonly', '%ZZ')];
-  for (const target of bad) assert.equal((await checkConnection({...env, QUICKWIN_TEST_DATABASE_URL:target}, () => { throw new Error('called'); })).ok, false);
-  assert.equal((await checkConnection({...env, NODE_TLS_REJECT_UNAUTHORIZED:'0'}, () => { throw new Error('called'); })).ok, false);
+  for (const value of [...bad.map(target => ({...env, QUICKWIN_TEST_DATABASE_URL:target})), {...env, NODE_TLS_REJECT_UNAUTHORIZED:'0'}]) {
+    let called = false;
+    const result = await checkConnection(value, () => { called = true; throw new Error('called'); });
+    assert.equal(result.ok, false);
+    assert.equal(called, false);
+  }
+});
+test('installed PostgreSQL driver imports and keeps TLS verification enabled', async () => {
+  const { Client } = (await import('pg')).default;
+  assert.equal(typeof Client, 'function');
+  const client = new Client({connectionString: validateTarget(env)});
+  assert.ok(client.connectionParameters.ssl);
+  assert.notEqual(client.connectionParameters.ssl.rejectUnauthorized, false);
 });
 test('removes injected connection options', () => {
   const target = new URL(validateTarget({...env, QUICKWIN_TEST_DATABASE_URL:url + '&host=evil.com&sslrootcert=bad&options=bad'}));
