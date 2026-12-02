@@ -61,11 +61,13 @@ Remaining decisions include database plan and suitability for a future pilot, se
 ## Latest review and verification
 
 - The project owner ran the revised script successfully on Windows against the isolated test branch, using the designated read-only role and a read-only transaction. The owner reported eight automated tests passed locally.
-- An independent AI reviewer (Claude) reviewed commit `bc007a2` without running tests or connecting to the database. The review identified gaps in the target guard tests and real-driver configuration coverage; follow-up changes added these tests. Nine automated tests passed in the development environment. These latest changes have not yet been independently reviewed.
+- An AI-assisted code review (Claude) reviewed commit `bc007a2` without running tests or connecting to the database. The review identified gaps in the target guard tests and real-driver configuration coverage; follow-up changes added these tests. Nine automated tests passed in the development environment. These changes received a subsequent AI-assisted review; human review remains outstanding.
 - A test credential appeared in a screenshot during local setup. The project owner reported resetting that role's password. Never include connection strings or passwords in screenshots, chat, or repository files; the exposure means the credential-handling acceptance criterion needs review before it can be marked complete.
 - The test role remains active. Review its privileges and arrange credential/branch retirement when no longer needed. No patient data or schema was written by the check. No production or hospital-pilot approval is implied.
-- Remaining review: PostgreSQL environment-variable fallback and the lifecycle of the test role and branch. The live connection verified the code before the later test-only and documentation changes.
+- Remaining review: lifecycle of the test role and branch. The live connection verified the code before the later test-only and documentation changes.
 
 ## Configuration follow-up
 
-- A guard now rejects non-empty inherited `PG*` variables before opening a connection. Ten automated tests passed, including a regression test of this guard. The latest guard and tests await independent review; the earlier successful live connection predates this guard.
+- A guard now rejects non-empty inherited `PG*` variables before opening a connection. Ten automated tests passed, including a regression test of this guard. A subsequent AI-assisted code review of commit `712fdea` assessed this guard; the reviewer did not run tests or connect to Neon. Human review remains outstanding, and the earlier successful live connection predates this guard.
+
+- The owner reported resetting the exposed credential. Invalidation of the old password has not been independently verified; the screenshot was shared in chat and its copies require review. Do not reproduce or redistribute it.
