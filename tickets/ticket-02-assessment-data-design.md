@@ -1,0 +1,68 @@
+# Ticket 02: Facility assessment, diagnosis and prioritisation data design
+
+**Status:** Draft for project owner and stakeholder review; no implementation authorised by this draft.
+**Depends on:** Ticket 00 stakeholder and technical review; Ticket 01 development connection.
+**Phase:** Preparation for a possible shared team system; fictional data only.
+
+## Problem and outcome
+
+A hospital team needs to record multiple candidate issues before prioritising them. A facility may run several assessments across service areas or at different times. Design the smallest coherent data model for these stages, preserving team judgement and avoiding premature assumptions about scoring.
+
+## User story
+
+As a hospital improvement coordinator, I want an assessment to contain multiple issues with evidence and prioritisation scores, so the team can compare them and record its choice and rationale.
+
+## Proposed conceptual model
+
+- **Facility:** stable identifier, fictional name and facility type.
+- **Assessment:** identifier, facility reference, title, service area, assessment date or period and draft/status. One facility has many assessments.
+- **Issue:** identifier, assessment reference, description, journey/service context, observations, suspected or confirmed causes, modifiable factors, constraints and evidence notes. One assessment has many issues.
+- **Prioritisation:** issue-specific criteria, score and supporting rationale/evidence, with a versioned criteria set. Unknown is distinct from zero. Derive totals only when the selected method's required scores are complete.
+- **Priority decision:** assessment reference, selected issue, reason, decision date and deciding team/role. Record a reason when the team chooses differently from an automatic ranking. Never select automatically.
+- Evidence may initially be a text reference or note; do not upload files or sensitive data in this ticket.
+
+A decision may reference only an issue within the same assessment. Multiple assessments at one facility remain independent. Define ties, missing scores, edit history and changed scores before implementation.
+
+## Methodology decision required
+
+The earlier prototype screenshot uses five criteria scored 1–5: frequency, delay/waste, patient impact, staff impact and evidence strength (sum out of 25). The current simulation workbook uses four equally weighted criteria: impact, frequency, safety concern and equity concern (normalised to 0–100). These are different methods; do not convert or claim either is validated. Confirm the intended method with Dr Norain and stakeholders before implementing calculations. Document criteria, range, weights, score direction, missing values, tie handling and versioning. Do not force a rank for incomplete assessments.
+
+## Scenario checks from Hospital_Simulation_Prototype_Data.xlsx
+
+The workbook currently labels both H-A and H-B **state referral hospitals**, and H-C **minor district hospital**. Dr Norain also requested state, specialist and district categories; confirm whether H-B should be reclassified in the workbook or a separate specialist scenario added. Do not silently relabel it.
+
+- H-A: specialist clinic crowding, discharge delays, full beds, ED crowding and staffing constraints.
+- H-B: several issues including OT capacity, parking, pharmacy storage, discharge and ED crowding.
+- H-C: CT referral/transport delays and ED crowding; record external CT capacity and staffing as structural constraints.
+
+All scenarios are fictional. Scores are illustrative, not national standards or proof of outcomes.
+
+## Scope and delivery stages
+
+1. Produce a reviewable conceptual model, field definitions, constraints and examples; seek owner, hospital-user and technical feedback.
+2. Resolve prioritisation method and facility taxonomy. Keep patient-identifiable and sensitive hospital information out of development.
+3. Only after design review and required approvals, propose version-controlled schema/migrations and exercise them on a fresh isolated test branch using fictional data and appropriately scoped credentials.
+4. Verify, document and seek review before merging. A schema alone provides neither login, team sharing nor authorisation.
+
+No production migration, deployment, real patient data, patient records, external integrations, quick-win matching, readiness, implementation or evaluation features are included. Authentication, assessment-specific permissions, audit, concurrency, backup and recovery require separate design and tickets; no shared live data until those safeguards are agreed and implemented.
+
+## Acceptance criteria
+
+- [ ] Design explains one facility to many assessments and one assessment to many issues.
+- [ ] Three fictional scenarios each contain multiple distinct issues; workbook facility types and the specialist category are explicitly reconciled.
+- [ ] Scores and evidence attach to the correct issue and assessment; missing scores are not zero, and complete scores are range-validated under the agreed method.
+- [ ] Team decision, reason and same-assessment issue relationship are represented; tie and incomplete-score handling are agreed.
+- [ ] Calculation method and version are documented and validated by appropriate stakeholders; no automated approval or selection.
+- [ ] If implementation is authorised, migration is reproducible on an isolated test database and tested for valid input, invalid scores, cross-assessment references and multiple assessments.
+- [ ] Data classification, access boundaries and no-real-data restriction are clear; no user-facing shared access is claimed.
+- [ ] Owner and technical review, results, unresolved questions and test environment lifecycle are documented.
+
+## Open decisions
+
+1. Which prioritisation method should the MVP use, and how are ties, missing values and method revisions handled?
+2. Should H-B become a fictional specialist hospital, or should a new specialist example be added?
+3. When is an assessment considered complete, who records a decision, and can it be changed?
+4. What fields are required, what evidence is appropriate, and what data is prohibited?
+5. When will Ticket 00 stakeholder and technical reviews be completed and who will review the model?
+6. What are the retention, access-control, conflict, audit and backup requirements before shared use?
+7. Who owns the isolated test environment, how long will it be kept, and how will its credentials be retired?
