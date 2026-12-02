@@ -30,7 +30,7 @@ Assessment schema and migration, shared records, login, roles, access controls, 
 
 ## Open items
 
-Database provider, plan and region; development environment availability; account linking; and completion of relevant Ticket 00 stakeholder and technical review. Current Vercel account inspection found no installed integrations; no database connection has been verified.
+Remaining decisions include database plan and suitability for a future pilot, secret lifecycle, account linking and completion of Ticket 00 stakeholder and technical review. A Neon test branch in Sydney was used for the connection check; no Vercel database integration has been configured.
 
 ## Verification record
 
@@ -41,3 +41,11 @@ Database provider, plan and region; development environment availability; accoun
 - No schema or real hospital data was written. The sandbox was stopped.
 - The driver emitted an SSL-mode compatibility warning; review pinned dependencies and explicit certificate verification before use beyond this test.
 - Independent review and completion of the remaining acceptance checks are pending. This is not approval for a hospital pilot.
+
+## Initial code review (same assistant; not independent)
+
+- The development/test environment label alone does not prove the connection targets an isolated test branch. Confirm the target independently before running the command; add an enforceable target-verification mechanism before considering it for wider use.
+- The PostgreSQL driver emitted an SSL-mode compatibility warning. Specify and verify certificate validation explicitly before broader use; do not weaken TLS to suppress warnings.
+- Dependency version is pinned at the direct dependency level, but no lockfile is committed. Add and review a lockfile before reproducible installation is claimed.
+- Tests mock the database; the live success and invalid-configuration checks are separate. Add a regression test for the actual CLI import path in a suitable environment.
+- Independent review, role/credential lifecycle and confirmation of environment restrictions remain outstanding. The test role has not been removed.
