@@ -112,3 +112,9 @@ test('fictional hospitals load distinct service journeys and preserve them on re
 test('both bottlenecks in every hospital have clearly fictional patient and staff examples',()=>{
  for(const key of ['scenarioA','scenarioB','scenarioC']){const a=app();a.listeners.click({target:{closest:s=>s==='[data-action]'?{dataset:{action:key}}:null}});const saved=a.read();assert.equal(saved.bottlenecks.length,2);for(const issue of saved.bottlenecks){for(const side of ['patient','staff']){assert.ok(issue[side+'Perspective']);assert.ok(issue[side+'Source'].toLowerCase().includes('fictional'));assert.equal(issue[side+'Availability'],'Available')}}assert.equal(app(saved).read().bottlenecks[1].patientPerspective,saved.bottlenecks[1].patientPerspective)}
 });
+
+test('fictional action dates precede the pilot and evaluation follows the same case',()=>{
+ for(const [key,expectedStart,expectedEnd] of [['scenarioA','2026-10-12','2026-12-26'],['scenarioB','2026-10-12','2026-12-26'],['scenarioC','2026-10-26','2026-11-22']]){
+  const a=app();a.listeners.click({target:{closest:s=>s==='[data-action]'?{dataset:{action:key}}:null}});let x=a.read();assert.equal(x.plan.start,expectedStart);assert.equal(x.plan.review,expectedEnd);assert.equal(x.evaluation.period,expectedStart+' to '+expectedEnd);for(const row of x.actionItems){assert.match(row.targetDate,/^2026-10-\d\d$/);assert.ok(row.targetDate<=x.plan.start);assert.equal(row.status,'Completed')}assert.ok(x.evaluation.patientFeedback.includes('Simulated'));assert.ok(x.evaluation.staffFeedback.includes('Simulated'));assert.ok(x.plan.additional.includes('Simulated'));assert.ok(x.evaluation.unintendedEffects);assert.deepEqual(app(x).read().actionItems,x.actionItems);
+ }
+});
