@@ -9,3 +9,11 @@ Before migration, record Ticket 02 reviewer outcomes, confirm methodology and fi
 ## Initial isolated test
 
 The draft was applied on the isolated test branch and populated with fictional examples on 3 December 2026. Three fictional facilities, four assessments, six issues, two perspectives and two score revisions were inserted. A complete score returned 23; a score with one missing criterion returned null. Attempts to insert a score of 6 and a cross-assessment priority returned connector errors; the connector reported only INVALID_ARGUMENT, so the specific constraints responsible remain unverified. These are exploratory checks, not a complete automated test suite. The branch contains fictional data and needs an owner and retirement plan.
+
+## Follow-up draft and limitations
+
+Draft 002 adds guards for score and decision history, issue movement/deletion and snapshot checks, together with an optimistic-revision decision function. Draft 003 marks decisions for review after related issue or score changes. On 3 December 2026, a fictional score change retained the prior decision snapshot and marked it for review. An outdated decision attempt and a direct history edit returned generic connector errors; the original rationale and revision were unchanged. Error codes were not detailed enough to prove the precise rejection cause.
+
+A transactional regression script (010) passed when run against the existing isolated test branch using a rollback; a subsequent query confirmed its fixture was removed. It checked the example total, one invalid score, a stale attempt, and a changed score's retained snapshot and review flag. It has not yet been run on a freshly migrated database, tested true simultaneous sessions, or covered every acceptance case.
+
+Security limitations: these database functions do not provide identity or assessment-specific authorisation, and direct database writes could bypass the intended transaction workflow unless future database privileges enforce it. Draft 001 uses smallint score columns: explicit application/database validation of fractional inputs is still required. Snapshot tie status and full equality with scoring revisions need further review; historical protection, lifecycle enforcement and concurrency must be reviewed under adversarial tests. Do not use for real data or shared access.
