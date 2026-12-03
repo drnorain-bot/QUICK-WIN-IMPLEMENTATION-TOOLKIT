@@ -42,3 +42,13 @@ test('readiness statuses preserve earlier notes and later-stage data on reload',
 });
 
 test('readiness source matches the bundled screen',()=>{assert.ok(html.includes(fs.readFileSync(__dirname+'/../screens/readiness.js','utf8')))});
+
+test('readiness indication follows six statuses and preserves the team decision',()=>{
+ const base={title:'Test',journey:[],bottlenecks:[{name:'Wait'}],priority:'Wait',initiative:'Stagger',options:[],readiness:{decision:'Reconsider initiative',reason:'Team judgment'},plan:{},evaluation:{}};
+ const a=app(base);for(let i=0;i<6;i++)base.readiness['d'+i]={status:'Ready'};
+ const b=app(base);assert.match(vm.runInContext('renderScreen4()',b.context),/Potentially ready to proceed/);
+ const target={dataset:{path:'readiness.d0.status'},value:'Needs attention',type:'select-one',setCustomValidity(){},checkValidity(){return true}};b.listeners.change({target});assert.match(vm.runInContext('renderScreen4()',b.context),/Address gaps first/);assert.match(vm.runInContext('renderScreen4()',b.context),/Needs attention: People/);
+ target.dataset.path='readiness.d1.status';target.value='Not yet known';b.listeners.change({target});let html=vm.runInContext('renderScreen4()',b.context);assert.match(html,/Address gaps first/);assert.match(html,/Not yet known or unselected: Process/);
+ target.dataset.path='readiness.d0.status';target.value='Ready';b.listeners.change({target});assert.match(vm.runInContext('renderScreen4()',b.context),/More information needed/);assert.equal(b.read().readiness.decision,'Reconsider initiative');
+ const missing=app({...base,readiness:{}});assert.match(vm.runInContext('renderScreen4()',missing.context),/More information needed/);
+});
