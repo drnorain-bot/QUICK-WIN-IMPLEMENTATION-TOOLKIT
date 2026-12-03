@@ -49,3 +49,11 @@ Draft 007 adds prototype functions to add and edit an issue, add a score and add
 This is a limited single-session check, not proof of safe concurrent editing. The functions do not implement perspective editing/deletion, issue archival, status transitions, full audit, identity, access controls or browser-side preservation of unsaved work. Direct table writes can still bypass these functions and must be restricted in a separately reviewed permission design. Function executions and database roles must not be exposed to untrusted users. Do not treat draft functions as a complete or secure shared backend.
 
 The complete 001–007 migration sequence has not been tested on a fresh empty branch; the latest tests ran incrementally on the pre-existing isolated recheck branch. Controlled overlapping-session tests, full acceptance coverage, technical review and stakeholder/methodology validation remain open. The prior AI review and project owner approvals do not replace human technical or hospital-user validation.
+
+## Latest test and scope clarification
+
+A test with one fictional issue-edit transaction holding a delay and a second attempt using the same revision yielded one accepted write, one generic connector error, and no observed waiting session in the monitoring query. Therefore lock overlap and the precise rejection reason were not verified; a controlled two-session test remains necessary.
+
+A GitHub Actions workflow was added to apply draft 001–007 and run regression scripts 010–012 using a disposable local PostgreSQL service and fictional test credentials. Its first run has not yet been observed; do not report it as passed without checking GitHub Actions.
+
+Ticket 03 is limited to a reviewable test schema, reproducible database checks and documented boundaries. Production identity, facility-specific authorisation, real-user access and browser conflict handling belong to subsequent work, but a design that permits direct bypass must not be described as safe for shared use. Human technical review, methodology validation and the test-environment retirement decision remain outstanding.
