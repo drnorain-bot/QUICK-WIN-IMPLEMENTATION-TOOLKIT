@@ -64,3 +64,9 @@ Recommended order: (1) agree screen source and protect existing drafts, (2) reso
 - [ ] Owner, hospital-user and technical review of mapping.
 - [ ] Current Vercel deployment and complete flow checked in a real browser.
 - [ ] Source of truth, local-draft preservation and field mappings resolved before integration.
+
+## Small prototype change: patient and staff perspectives
+
+A draft branch change adds optional patient and staff summaries, sources and availability per bottleneck to the browser-local diagnosis screen. The previous effects field is retained, and older records need no forced migration. Both the individual screen file and bundled index.html are updated because no repeatable source-build process exists yet. This change does not connect to a database, enable shared use, validate methodology or introduce real feedback.
+
+A focused Node test checks that an old bottleneck remains unchanged while the six new field paths render, and that the bundled screen matches its individual source. The test passed locally. A real-browser test of entry, reload, older localStorage records, blank state, missing availability and interactions remains outstanding, as does an independent review of the ticket and code. No production deployment or merge has been performed.
