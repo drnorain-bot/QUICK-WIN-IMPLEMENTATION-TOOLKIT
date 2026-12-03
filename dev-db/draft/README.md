@@ -26,6 +26,10 @@ The earlier attempt to alter score types in place on a separate disposable branc
 
 ## Superseded score issue
 
-Testing found that a decision could be re-confirmed against an older score revision and incorrectly clear the review flag. Draft 004 adds a score sequence and checks that the referenced score is the latest recorded version. In a fictional test on the isolated final-reproduction branch, an older score was rejected, the newer score was accepted, and prior decision records remained. The transactional regression was updated and passed on that branch. Draft 004 was applied after an existing fixture; the full 001–004 sequence has not yet been reproduced on a fresh empty database.
+Testing found that a decision could be re-confirmed against an older score revision and incorrectly clear the review flag. Draft 004 adds a score sequence and checks that the referenced score is the latest recorded version. In a fictional test on the isolated final-reproduction branch, an older score was rejected, the newer score was accepted, and prior decision records remained. The transactional regression was updated and passed on that branch. Draft 001–004 was subsequently reproduced on the fresh `ticket-03-recheck-004` branch, initially containing zero user tables, and the transactional regression passed.
 
 The score-sequence approach, direct database access bypasses, snapshot tie values, permissions and true concurrent transactions require independent technical review. Database owners or privileged roles can bypass protections; the draft does not provide authentication or assessment-specific authorisation. No production use is supported.
+
+## Remaining technical review
+
+The fresh reproduction passed the scripted tests. It does not prove real overlapping-session behaviour, security against direct-write access, or validity of manually provided tie-state values. The latest-score sequence under concurrent inserts requires special review: sequence allocation order is not necessarily transaction commit order. Ensure schema permissions enforce the intended update path and test actual simultaneous sessions before shared use. Reviewer and governance validation remains outstanding. The additional test branch `ticket-03-recheck-004` remains active and must be included in the cleanup decision.
