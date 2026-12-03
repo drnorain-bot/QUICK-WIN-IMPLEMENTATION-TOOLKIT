@@ -83,3 +83,22 @@ test('summary carries action rows and separate feedback without losing older not
  const a=app(old),html=vm.runInContext('renderScreen7()',a.context);for(const v of ['&lt;check&gt;','Lead','In progress','Earlier notes','Patient theme','Staff theme','Access gap','Earlier feedback','Address gaps first','Process'])assert.ok(html.includes(v),v);assert.equal(a.read().plan.actions,'Earlier notes');
 });
 test('summary screen source matches the bundle',()=>assert.ok(html.includes(fs.readFileSync(__dirname+'/../screens/summary.js','utf8'))));
+
+test('summary includes warnings, conditions, evidence, domain statuses and safe missing values',()=>{
+ const old={title:'  ',lead:'Team lead',hospital:'  ',unit:' ',journey:[],bottlenecks:[{name:'Wait',patientPerspective:'Patient before',staffPerspective:'Staff before'}],priority:'Wait',initiative:'Plan',evidence:'Fictional evidence and sources',modifiable:'Workflow',options:[],readiness:{d0:{status:'Ready',evidence:'  '},reason:'Proceed only if cover is confirmed'},plan:{scope:'Ward',risks:'Protect patients',actions:' ',period:'Week'},evaluation:{feedback:' ',g0:'Effectiveness evidence',g1:'Feasibility',g2:'Sustainability',g3:'Replicability',period:'Month',source:'Measured source'},actionItems:[{action:' ',responsible:'  ',targetDate:' ',status:' '}]};
+ const a=app(old),before=JSON.stringify(a.read()),out=vm.runInContext('renderScreen7()',a.context);for(const v of ['Fictional evidence and sources','Proceed only if cover is confirmed','Protect patients','Effectiveness evidence','Patient before','Staff before','Measured source','Team lead','Not yet entered','unvalidated rules','Ready'])assert.ok(out.includes(v),v);assert.ok(!out.includes('Earlier action notes'));assert.ok(!out.includes('Earlier combined feedback'));assert.equal(JSON.stringify(a.read()),before);
+});
+test('newly loaded hospital and demo examples carry a printable fictional marker',()=>{
+ for(const action of ['scenarioA','scenarioB','scenarioC','demo']){const a=app();a.listeners.click({target:{closest:s=>s==='[data-action]'?{dataset:{action}}:null}});const out=vm.runInContext('renderScreen7()',a.context);assert.ok(out.includes('Fictional example – simulated data'),action);assert.ok(out.includes('Fictional')||out.includes('fictional'));}
+ assert.ok(html.includes('@media print'));assert.ok(html.includes('header,aside,.actions'));
+});
+test('shared readiness rule yields same provisional result across screens without evidence',()=>{
+ const saved={title:'Example',journey:[],bottlenecks:[],options:[],readiness:Object.fromEntries(Array.from({length:6},(_,i)=>['d'+i,{status:'Ready'}])),plan:{},evaluation:{}};const a=app(saved);for(const f of ['renderScreen4','renderScreen5','renderScreen7'])assert.ok(vm.runInContext(f+'()',a.context).includes('Potentially ready to proceed'));assert.ok(vm.runInContext('renderScreen7()',a.context).includes('without evidence'));
+});
+
+test('summary retains implementation context, extra measures and feedback provenance',()=>{
+ const fixture={title:'Fictional',journey:[],bottlenecks:[{name:'Wait',patientPerspective:'Patient theme',patientAvailability:'Available',patientSource:'Survey',staffPerspective:'Staff theme',staffAvailability:'Partial',staffSource:'Workshop'}],priority:'Wait',options:[],readiness:{},plan:{notes:'Readiness gaps were addressed before the simulated pilot',additional:'Staff overtime and patient experience'},evaluation:{}};
+ const a=app(fixture);const result=vm.runInContext('renderScreen7()',a.context);for(const phrase of ['Readiness gaps were addressed before the simulated pilot','Staff overtime and patient experience','Survey','Available','Workshop','Partial','Evidence text recorded for 0 of 6 domains'])assert.ok(result.includes(phrase),phrase);
+ assert.equal(a.read().plan.notes,fixture.plan.notes);
+ fixture.bottlenecks.push({name:'Wait'});const b=app(fixture);assert.ok(vm.runInContext('renderScreen7()',b.context).includes('bottleneck name is not unique'));
+});
