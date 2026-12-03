@@ -1,4 +1,12 @@
-# Ticket 04: Connect diagnosis and prioritisation screens to a test backend
+# Ticket 04: Browser-local diagnosis perspectives
+
+**Current PR scope:** Screen mapping and optional browser-local patient and staff perspective fields only. The server-connected work described below is a future proposal, outside this PR and dependent on resolving Ticket 03. Do not treat it as completed or authorised by merging this change.
+
+**Review status:** An AI-assisted code review identified missing browser persistence tests, privacy guidance, display of perspectives during prioritisation, and ambiguous availability mappings. Human technical review and browser verification remain outstanding. The focused renderer test does not prove edit/save/reload compatibility. Review feedback should be addressed before merge.
+
+**Follow-up:** Display patient and staff perspectives during prioritisation, agree stable availability codes and validation, and separately plan backend integration, authentication and local-draft handling after Ticket 03 safeguards are resolved.
+
+## Future server integration proposal (outside this PR)
 
 **Status:** Draft; design and implementation dependencies outstanding.
 **Dependencies:** Ticket 00 shared-access design; Ticket 02 data design; Ticket 03 database schema and safeguards. Ticket 03 remains a draft.
