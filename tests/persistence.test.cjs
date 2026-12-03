@@ -131,3 +131,10 @@ test('cancelling fictional scenario replacement preserves current assessment',()
 test('fictional timelines and measures clearly report preparation, balancing results and priority rationale',()=>{
  for(const key of ['scenarioA','scenarioB','scenarioC']){const a=app();a.listeners.click({target:{closest:s=>s==='[data-action]'?{dataset:{action:key}}:null}});let v=a.read();assert.ok(v.priorityReason.includes('scored higher'));assert.ok(v.plan.notes.includes('Fictional pre-pilot review'));assert.ok(v.plan.period.includes('2025'));assert.ok(v.evaluation.source.includes('Baseline'));assert.ok(v.evaluation.unintendedEffects.includes('Simulated'));assert.ok(v.bottlenecks[1].patientSource.includes('simulated'));assert.ok(!v.bottlenecks[1].patientSource.includes('not collected'));assert.ok(v.plan.start<'2026-12-03');assert.ok(v.plan.review<'2026-12-03');if(key==='scenarioC'){assert.ok(v.plan.metric.includes('proxy'));assert.ok(v.evaluation.source.includes('not measured'))}}
 });
+
+test('summary displays effects for the unique priority and avoids ambiguous attribution',()=>{
+ const old={title:'Fictional',journey:[],bottlenecks:[{name:'Delay',effects:'Patients wait <longer> & staff coordinate'},{name:'Other',effects:'Other effect'}],priority:'Delay',options:[],readiness:{},plan:{},evaluation:{}};
+ const a=app(old);const before=JSON.stringify(a.read());let out=vm.runInContext('renderScreen7()',a.context);assert.ok(out.includes('Patients wait &lt;longer&gt; &amp; staff coordinate'));assert.ok(!out.includes('Other effect'));assert.equal(JSON.stringify(a.read()),before);
+ old.bottlenecks.push({name:'Delay',effects:'Ambiguous effect'});let b=app(old);out=vm.runInContext('renderScreen7()',b.context);assert.ok(out.includes('bottleneck name is not unique'));assert.ok(!out.includes('Ambiguous effect'));assert.ok(!out.includes('Patients wait &lt;longer&gt;'));
+ old.priority='';let c=app(old);assert.ok(vm.runInContext('renderScreen7()',c.context).includes('until a bottleneck is selected'));
+});
