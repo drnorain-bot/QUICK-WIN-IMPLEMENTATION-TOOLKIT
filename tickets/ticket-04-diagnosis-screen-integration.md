@@ -41,3 +41,26 @@ Real patient records, formal pilot approval, real-time co-editing, hospital-syst
 ## Approach and decisions
 
 Inventory the existing screens and browser-local logic first; identify one source of truth before changing the UI. Specify the minimum server contracts and validation, use the reviewed Ticket 03 migration and a designated test environment, then implement and test one vertical slice. Decide how existing browser-local drafts and fictional examples are handled without silently losing data. Any migration or deployment outside the approved test environment requires a separate reviewed decision.
+
+## 4A screen-to-data review
+
+The main-branch bundled index.html was reviewed by reading its source. This is not a live-browser or deployment test. Individual screen files and bundled screen code coexist; establish the source of truth and a repeatable build before editing.
+
+| Capability | Current prototype | Gap against proposed data model |
+|---|---|---|
+| Assessment | Title, free-text hospital, unit, lead and concern; one local browser record | Facility selection, assessment dates and multiple saved assessments need UI and server work. Lead and concern have no explicit fields in the current draft schema. |
+| Journey | Multiple steps with observation and evidence | No journey-step table in the draft schema. Preserve existing browser data and design storage before claiming a complete connected journey. |
+| Issues | Multiple bottlenecks, names and effects | Add structured issue observations, cause status and constraints. Per-issue effects need an agreed storage field. |
+| Perspectives | Combined effects text | Add separate optional patient and staff summaries, sources and evidence availability per issue; missing feedback is not no impact. |
+| Scores | Five inputs, validation and complete total | Keep server-side validation and method version; incomplete scores stay unknown. |
+| Selection | Name-based priority and rationale | Use stable issue IDs, retain history and guard against duplicate names or renames silently changing a selection. |
+| Saving | One browser-local assessment; loading blank/demo replaces it | Design save/reopen, failure and conflict handling. Preserve existing local draft and later-stage data; never silently overwrite or migrate. |
+
+Selected-issue causes, evidence and unknowns are currently assessment-level text in the browser, while the draft model attaches issue-specific information. Agree on a safe mapping. Existing quick-win, readiness and later-stage data share the local object and must remain accessible.
+
+Recommended order: (1) agree screen source and protect existing drafts, (2) resolve missing field and journey mappings and add separate patient/staff controls, (3) build an isolated server-side fictional-data save/reopen path with stable IDs and validated scores, (4) verify end-to-end and failure/conflict paths. Never expose database secrets in the browser. Do not make connected routes externally accessible or shared until authentication, assessment-scoped authorisation, database privileges and concurrency safeguards are implemented and tested.
+
+- [x] Source-level screen-to-data mapping recorded.
+- [ ] Owner, hospital-user and technical review of mapping.
+- [ ] Current Vercel deployment and complete flow checked in a real browser.
+- [ ] Source of truth, local-draft preservation and field mappings resolved before integration.
