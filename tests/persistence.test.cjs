@@ -27,3 +27,10 @@ test('removing the first bottleneck keeps the others and their selection',()=>{
  a.listeners.click({target:{closest:selector=>selector==='[data-remove]'?{dataset:{remove:'bottlenecks:0'}}:null}});
  const saved=a.read();assert.equal(saved.bottlenecks[0].patientPerspective,'Second');assert.equal(saved.bottlenecks[1].staffPerspective,'Third');assert.equal(saved.priority,'Three');
 });
+
+test('matching choices and older option scores survive editing and reload',()=>{
+ const old={title:'Example',journey:[],bottlenecks:[{name:'Wait'}],priority:'Wait',options:[{name:'Change appointment times',fit:'Yes',impact:4,reason:'Arrivals cluster'}],readiness:{},plan:{},evaluation:{}};
+ const a=app(old);for(const [path,value] of Object.entries({'options.0.suitability':'Partly suitable','options.0.suitabilityReason':'Check staff capacity','initiative':'Change appointment times','initiativeWhy':'Addresses arrivals'})) a.listeners.input({target:{dataset:{path},value,type:'text',setCustomValidity(){}}});
+ const saved=a.read();assert.equal(saved.options[0].impact,4);assert.equal(saved.options[0].fit,'Yes');assert.equal(saved.options[0].suitability,'Partly suitable');assert.equal(saved.options[0].suitabilityReason,'Check staff capacity');assert.equal(saved.initiativeWhy,'Addresses arrivals');
+ const b=app(saved);assert.equal(vm.runInContext('data.options[0].suitability',b.context),'Partly suitable');assert.equal(vm.runInContext('data.options[0].impact',b.context),4);
+});
