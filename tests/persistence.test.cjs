@@ -69,3 +69,11 @@ test('workbook scenarios stay linked through scoring, planning and simulated res
 test('fictional hospitals retain linked readiness and implementation details across screens',()=>{
  for(const action of ['scenarioA','scenarioB','scenarioC']){const x=app();x.listeners.click({target:{closest:s=>s==='[data-action]'?{dataset:{action}}:null}});const saved=x.read(),r=app(saved);for(const fn of ['renderScreen0','renderScreen1','renderScreen2','renderScreen3','renderScreen4','renderScreen5','renderScreen6','renderScreen7'])assert.doesNotThrow(()=>vm.runInContext(fn+'()',r.context));assert.match(vm.runInContext('renderScreen4()',r.context),/Fictional example/);assert.match(vm.runInContext('renderScreen5()',r.context),/Address gaps first/);assert.ok(saved.plan.notes.includes('Fictional'));assert.ok(saved.evaluation.source.includes('Fictional'));}
 });
+
+test('evaluation retains earlier feedback and displays plan context after new feedback is saved',()=>{
+ const old={title:'Fictional',journey:[],bottlenecks:[{name:'Wait'}],priority:'Wait',initiative:'Stagger',options:[],readiness:{},plan:{metric:'Wait minutes',baseline:'95',target:'60'},evaluation:{feedback:'Earlier combined notes',followup:'70',decision:'Adapt and retest'}};
+ const a=app(old);let html=vm.runInContext('renderScreen6()',a.context);for(const v of ['Wait minutes','95','60','Earlier combined notes'])assert.ok(html.includes(v));
+ for(const [path,value] of Object.entries({'evaluation.patientFeedback':'Patient theme','evaluation.staffFeedback':'Staff theme','evaluation.unintendedEffects':'Check access'})) a.listeners.input({target:{dataset:{path},value,type:'text',setCustomValidity(){}}});
+ const saved=a.read();assert.equal(saved.evaluation.feedback,'Earlier combined notes');assert.equal(saved.evaluation.decision,'Adapt and retest');assert.equal(saved.plan.baseline,'95');let b=app(saved);assert.equal(vm.runInContext('data.evaluation.patientFeedback',b.context),'Patient theme');assert.equal(vm.runInContext('data.evaluation.staffFeedback',b.context),'Staff theme');
+});
+test('evaluation screen source matches bundle',()=>{assert.ok(html.includes(fs.readFileSync(__dirname+'/../screens/evaluation.js','utf8')))});
