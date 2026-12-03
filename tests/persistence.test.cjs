@@ -34,3 +34,21 @@ test('matching choices and older option scores survive editing and reload',()=>{
  const saved=a.read();assert.equal(saved.options[0].impact,4);assert.equal(saved.options[0].fit,'Yes');assert.equal(saved.options[0].suitability,'Partly suitable');assert.equal(saved.options[0].suitabilityReason,'Check staff capacity');assert.equal(saved.initiativeWhy,'Addresses arrivals');
  const b=app(saved);assert.equal(vm.runInContext('data.options[0].suitability',b.context),'Partly suitable');assert.equal(vm.runInContext('data.options[0].impact',b.context),4);
 });
+
+test('readiness statuses preserve earlier notes and later-stage data on reload',()=>{
+ const old={title:'Earlier',journey:[],bottlenecks:[{name:'Wait',patientPerspective:'Travel difficulty',staffPerspective:'Busy clinic'}],priority:'Wait',initiative:'Stagger times',options:[],readiness:{d0:{evidence:'Staff gap',action:'Discuss'},decision:'Address gaps first'},plan:{owner:'Clinic'},evaluation:{decision:'Continue'}};
+ const a=app(old);let screen=vm.runInContext('renderScreen4()',a.context);assert.ok(screen.includes('Travel difficulty'));assert.ok(screen.includes('Staff gap'));assert.ok(screen.includes('Not yet known'));
+ a.listeners.input({target:{dataset:{path:'readiness.d0.status'},value:'Needs attention',type:'select-one',setCustomValidity(){}}});const saved=a.read();assert.equal(saved.readiness.d0.evidence,'Staff gap');assert.equal(saved.readiness.d0.action,'Discuss');assert.equal(saved.plan.owner,'Clinic');assert.equal(saved.evaluation.decision,'Continue');assert.equal(saved.readiness.d0.status,'Needs attention');const b=app(saved);assert.equal(vm.runInContext('data.readiness.d0.status',b.context),'Needs attention');
+});
+
+test('readiness source matches the bundled screen',()=>{assert.ok(html.includes(fs.readFileSync(__dirname+'/../screens/readiness.js','utf8')))});
+
+test('readiness indication follows six statuses and preserves the team decision',()=>{
+ const base={title:'Test',journey:[],bottlenecks:[{name:'Wait'}],priority:'Wait',initiative:'Stagger',options:[],readiness:{decision:'Reconsider initiative',reason:'Team judgment'},plan:{},evaluation:{}};
+ const a=app(base);for(let i=0;i<6;i++)base.readiness['d'+i]={status:'Ready'};
+ const b=app(base);assert.match(vm.runInContext('renderScreen4()',b.context),/Potentially ready to proceed/);
+ const target={dataset:{path:'readiness.d0.status'},value:'Needs attention',type:'select-one',setCustomValidity(){},checkValidity(){return true}};b.listeners.change({target});assert.match(vm.runInContext('renderScreen4()',b.context),/Address gaps first/);assert.match(vm.runInContext('renderScreen4()',b.context),/Needs attention: People/);
+ target.dataset.path='readiness.d1.status';target.value='Not yet known';b.listeners.change({target});let html=vm.runInContext('renderScreen4()',b.context);assert.match(html,/Address gaps first/);assert.match(html,/Not yet known or unselected: Process/);
+ target.dataset.path='readiness.d0.status';target.value='Ready';b.listeners.change({target});assert.match(vm.runInContext('renderScreen4()',b.context),/More information needed/);assert.equal(b.read().readiness.decision,'Reconsider initiative');
+ const missing=app({...base,readiness:{}});assert.match(vm.runInContext('renderScreen4()',missing.context),/More information needed/);
+});
