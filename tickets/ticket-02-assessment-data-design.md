@@ -126,3 +126,20 @@ The history and current-selection update should be saved atomically, with concur
 - Present incomplete scoring and ties without an automatic winner; retain the team's rationale.
 
 These are design acceptance scenarios, not tests already executed. Authorisation and human review remain outstanding before a shared system is used.
+
+## Patient and staff perspectives — owner-agreed approach
+
+Capture patient and staff perspectives at diagnosis for each candidate issue. These are optional summaries of themes, linked to the same issue and assessment, not identifiable patient records or full transcripts. Record the perspective (patient or staff), the summary, the source or collection method where known (for example, observation, survey or staff discussion), and evidence availability (available, partial or not yet collected). Patient and staff inputs are separate: either may be missing, and missing feedback is an evidence gap rather than evidence of no impact. Use fictional or non-sensitive examples during development.
+
+During prioritisation, teams can use the summaries alongside other evidence to inform patient-impact and staff-impact scores, recording how scores were reached and where evidence is limited. The toolkit does not infer scores automatically from feedback or substitute staff views for patient views. Summarised inputs do not establish representative findings or causation.
+
+Evaluation is a later module: design follow-up patient and staff feedback, comparable measures and unintended effects in a separate ticket. Do not imply that evaluation collection or a shared-user interface is implemented by Ticket 02.
+
+### Acceptance examples for perspectives
+
+- Record distinct fictional patient and staff themes for one issue, each with a source and availability; verify they stay attached to the correct issue and assessment.
+- Leave one perspective not collected; display the gap without converting it to no impact or fabricating a score.
+- Document how the team used available feedback in the relevant impact scores and retain any uncertainty.
+- Do not require or store names, identifiable patient details, full transcripts or sensitive hospital information in prototype examples.
+
+Retention, consent, participant selection, safeguarding, confidentiality, access and appropriate governance for any future real feedback require separate stakeholder and organisational review before collection or use.
