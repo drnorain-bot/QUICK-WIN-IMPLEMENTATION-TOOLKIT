@@ -48,7 +48,7 @@ Draft 007 adds prototype functions to add and edit an issue, add a score and add
 
 This is a limited single-session check, not proof of safe concurrent editing. The functions do not implement perspective editing/deletion, issue archival, status transitions, full audit, identity, access controls or browser-side preservation of unsaved work. Direct table writes can still bypass these functions and must be restricted in a separately reviewed permission design. Function executions and database roles must not be exposed to untrusted users. Do not treat draft functions as a complete or secure shared backend.
 
-The complete 001–007 migration sequence has not been tested on a fresh empty branch; the latest tests ran incrementally on the pre-existing isolated recheck branch. Controlled overlapping-session tests, full acceptance coverage, technical review and stakeholder/methodology validation remain open. The prior AI review and project owner approvals do not replace human technical or hospital-user validation.
+The complete 001–007 migration sequence was subsequently applied on the fresh `ticket-03-clean-verification` branch, initially containing zero user tables; scripts 010–012 passed with fixtures rolled back. Controlled overlapping-session tests, full acceptance coverage, technical review and stakeholder/methodology validation remain open. The prior AI review and project owner approvals do not replace human technical or hospital-user validation.
 
 ## Latest test and scope clarification
 
@@ -57,3 +57,9 @@ A test with one fictional issue-edit transaction holding a delay and a second at
 A GitHub Actions workflow was added to apply draft 001–007 and run regression scripts 010–012 using a disposable local PostgreSQL service and fictional test credentials. Its first run has not yet been observed; do not report it as passed without checking GitHub Actions.
 
 Ticket 03 is limited to a reviewable test schema, reproducible database checks and documented boundaries. Production identity, facility-specific authorisation, real-user access and browser conflict handling belong to subsequent work, but a design that permits direct bypass must not be described as safe for shared use. Human technical review, methodology validation and the test-environment retirement decision remain outstanding.
+
+## Clean verification — 3 December 2026
+
+Applied 001–007 in order on `ticket-03-clean-verification`; 010, 011 and 012 each passed in rollback transactions. This demonstrates reproduction on an isolated Neon PostgreSQL 18 branch, not access control or a production deployment.
+
+A further two-request issue-edit experiment held the first request open with a 15-second delay. One returned success and the other a generic connector error. Monitoring observed no waiting lock, so the test does not establish simultaneous sessions or the precise cause of rejection. A controlled two-session test remains open. The branch contains fictional concurrency fixtures and remains active pending an explicit cleanup decision.
