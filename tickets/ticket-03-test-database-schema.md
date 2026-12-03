@@ -49,3 +49,7 @@ Approved design decisions are traceable; isolated migrations and meaningful test
 On 3 December 2026, the project owner recorded feedback attributed to Dr Rohaizan bin Abdul Kadir Jailani in PR #3. The comment states that the data was placed in the appropriate cells and columns and that the design was approved with changes after prototyping. The owner subsequently clarified that this means the design should be reviewed again after use at the pilot stage because changes may be needed; no specific immediate changes were provided in that clarification. This is a project-owner report of feedback, not a formal GitHub approval by the reviewer. The exact revision and detailed scope reviewed are not recorded.
 
 Record future pilot-stage feedback and any changes separately. A review after pilot use does not itself authorise a pilot or resolve the outstanding simultaneous-edit, database-access and technical testing gaps. Fictional-data prototype testing and any future pilot remain subject to appropriate safeguards and approvals.
+
+## Automated check result
+
+GitHub Actions run 47018738064 completed successfully for commit `2590f194f9cdb95231627f2b708e16b5b9c2c98b`. The workflow applies draft scripts 001–007 and runs regression scripts 010–012 against a disposable PostgreSQL service with fictional test credentials. This is evidence for the scripted cases only; it does not establish controlled overlapping-session behaviour, direct-write protection or assessment-specific authorisation. Later commits require their own check.
