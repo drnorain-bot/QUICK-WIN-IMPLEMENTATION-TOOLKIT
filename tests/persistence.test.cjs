@@ -102,3 +102,9 @@ test('summary retains implementation context, extra measures and feedback proven
  assert.equal(a.read().plan.notes,fixture.plan.notes);
  fixture.bottlenecks.push({name:'Wait'});const b=app(fixture);assert.ok(vm.runInContext('renderScreen7()',b.context).includes('bottleneck name is not unique'));
 });
+
+test('fictional hospitals load distinct service journeys and preserve them on reload',()=>{
+ for(const [key,expected] of [['scenarioA','Discharge decision'],['scenarioB','Prepare the theatre list'],['scenarioC','Prepare the CT referral']]){
+  const a=app();a.listeners.click({target:{closest:s=>s==='[data-action]'?{dataset:{action:key}}:null}});const saved=a.read();assert.equal(saved.journey.length,3);assert.equal(saved.journey[0].stage,expected);for(const step of saved.journey){assert.ok(step.observation);assert.match(step.evidence,/fictional workflow/i)}assert.equal(app(saved).read().journey[0].stage,expected);
+ }
+});
