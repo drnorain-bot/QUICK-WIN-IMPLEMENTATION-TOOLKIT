@@ -108,3 +108,7 @@ test('fictional hospitals load distinct service journeys and preserve them on re
   const a=app();a.listeners.click({target:{closest:s=>s==='[data-action]'?{dataset:{action:key}}:null}});const saved=a.read();assert.equal(saved.journey.length,3);assert.equal(saved.journey[0].stage,expected);for(const step of saved.journey){assert.ok(step.observation);assert.match(step.evidence,/fictional workflow/i)}assert.equal(app(saved).read().journey[0].stage,expected);
  }
 });
+
+test('both bottlenecks in every hospital have clearly fictional patient and staff examples',()=>{
+ for(const key of ['scenarioA','scenarioB','scenarioC']){const a=app();a.listeners.click({target:{closest:s=>s==='[data-action]'?{dataset:{action:key}}:null}});const saved=a.read();assert.equal(saved.bottlenecks.length,2);for(const issue of saved.bottlenecks){for(const side of ['patient','staff']){assert.ok(issue[side+'Perspective']);assert.ok(issue[side+'Source'].toLowerCase().includes('fictional'));assert.equal(issue[side+'Availability'],'Available')}}assert.equal(app(saved).read().bottlenecks[1].patientPerspective,saved.bottlenecks[1].patientPerspective)}
+});
