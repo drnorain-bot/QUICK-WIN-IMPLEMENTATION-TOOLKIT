@@ -33,3 +33,11 @@ The score-sequence approach, direct database access bypasses, snapshot tie value
 ## Remaining technical review
 
 The fresh reproduction passed the scripted tests. It does not prove real overlapping-session behaviour, security against direct-write access, or validity of manually provided tie-state values. The latest-score sequence under concurrent inserts requires special review: sequence allocation order is not necessarily transaction commit order. Ensure schema permissions enforce the intended update path and test actual simultaneous sessions before shared use. Reviewer and governance validation remains outstanding. The additional test branch `ticket-03-recheck-004` remains active and must be included in the cleanup decision.
+
+## Review response in progress
+
+An AI-assisted review identified high-priority correctness and security gaps. Draft 005 computes a decision's tie status, total, tied issue IDs and contextual snapshot at decision time, and checks decision action against the prior current selection. A fictional tie/action regression passed. When any active issue lacks complete scoring, tie status is unknown rather than claiming a definitive tie result. The caller-supplied p_tie argument remains only for signature compatibility and is ignored by the function.
+
+Draft 006 increments revision and flags the current decision for review on new issues, any issue edit, scores and perspectives; it rejects score revisions with all five fields empty. The 010 and 011 transactional tests passed after draft 006 was applied on the existing isolated recheck branch. Full clean reproduction 001–006, all boundary/action/status cases and controlled overlapping-session tests remain outstanding.
+
+Crucially these changes do not satisfy the review in full: issue, score and perspective writes lack expected-revision checks; direct table writes can bypass the intended workflow; completed-assessment restrictions and verified identity/permissions are incomplete. Tie/snapshot computation and action semantics need adversarial independent technical review. These drafts are not fit for shared or real-data use. Do not treat this partial response as approval to merge.
