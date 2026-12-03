@@ -110,3 +110,19 @@ The project owner approved the revised fictional scenarios: H-A state hospital (
 ### Outstanding design and governance decisions
 
 Tie-handling presentation, decision history, permission model, assessment lifecycle, method validation and how to reconcile or phase out legacy four-criterion outputs remain open. No schema, access control or backend has been implemented by this ticket. Expert and technical review and an isolated test environment remain required before implementation or real hospital use.
+
+## Current priority and history — owner-agreed approach
+
+Each assessment has at most one current priority decision. The team may revise its selection, and previous decisions must remain available with the previously selected issue, rationale, decision time and responsible identity or role when available. An assessment can exist without a priority decision. The current choice must reference an issue in the same assessment. This records the team's choice, not institutional approval.
+
+The history and current-selection update should be saved atomically, with concurrent changes detected rather than silently overwritten. Do not assume a full audit trail, retention policy, or identity verification from this conceptual record; these remain part of Ticket 00's outstanding security and governance work.
+
+### Review scenarios
+
+- Record an initial priority and rationale for an assessment; another assessment for the same hospital remains unaffected.
+- Change the priority and provide a reason; the new choice is current and the old choice remains visible in history.
+- Reject a choice pointing to another assessment's issue and reject a second simultaneous current decision.
+- Do not overwrite a newer decision with a stale concurrent change; preserve the user's unsaved entry for review.
+- Present incomplete scoring and ties without an automatic winner; retain the team's rationale.
+
+These are design acceptance scenarios, not tests already executed. Authorisation and human review remain outstanding before a shared system is used.
