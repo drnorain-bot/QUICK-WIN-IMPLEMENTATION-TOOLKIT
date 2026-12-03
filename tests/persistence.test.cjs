@@ -77,3 +77,9 @@ test('evaluation retains earlier feedback and displays plan context after new fe
  const saved=a.read();assert.equal(saved.evaluation.feedback,'Earlier combined notes');assert.equal(saved.evaluation.decision,'Adapt and retest');assert.equal(saved.plan.baseline,'95');let b=app(saved);assert.equal(vm.runInContext('data.evaluation.patientFeedback',b.context),'Patient theme');assert.equal(vm.runInContext('data.evaluation.staffFeedback',b.context),'Staff theme');
 });
 test('evaluation screen source matches bundle',()=>{assert.ok(html.includes(fs.readFileSync(__dirname+'/../screens/evaluation.js','utf8')))});
+
+test('summary carries action rows and separate feedback without losing older notes',()=>{
+ const old={title:'Fictional',hospital:'A',unit:'Ward',journey:[],bottlenecks:[{name:'Wait'}],priority:'Wait',initiative:'Checklist',options:[],readiness:{d0:{status:'Needs attention'},d1:{status:'Not yet known'}},plan:{actions:'Earlier notes',target:'60'},evaluation:{feedback:'Earlier feedback',patientFeedback:'Patient theme',staffFeedback:'Staff theme',unintendedEffects:'Access gap'},actionItems:[{action:'<check>',responsible:'Lead',status:'In progress'}]};
+ const a=app(old),html=vm.runInContext('renderScreen7()',a.context);for(const v of ['&lt;check&gt;','Lead','In progress','Earlier notes','Patient theme','Staff theme','Access gap','Earlier feedback','Address gaps first','Process'])assert.ok(html.includes(v),v);assert.equal(a.read().plan.actions,'Earlier notes');
+});
+test('summary screen source matches the bundle',()=>assert.ok(html.includes(fs.readFileSync(__dirname+'/../screens/summary.js','utf8'))));
