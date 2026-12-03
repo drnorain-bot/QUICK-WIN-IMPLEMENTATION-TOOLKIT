@@ -34,3 +34,11 @@ test('matching choices and older option scores survive editing and reload',()=>{
  const saved=a.read();assert.equal(saved.options[0].impact,4);assert.equal(saved.options[0].fit,'Yes');assert.equal(saved.options[0].suitability,'Partly suitable');assert.equal(saved.options[0].suitabilityReason,'Check staff capacity');assert.equal(saved.initiativeWhy,'Addresses arrivals');
  const b=app(saved);assert.equal(vm.runInContext('data.options[0].suitability',b.context),'Partly suitable');assert.equal(vm.runInContext('data.options[0].impact',b.context),4);
 });
+
+test('readiness statuses preserve earlier notes and later-stage data on reload',()=>{
+ const old={title:'Earlier',journey:[],bottlenecks:[{name:'Wait',patientPerspective:'Travel difficulty',staffPerspective:'Busy clinic'}],priority:'Wait',initiative:'Stagger times',options:[],readiness:{d0:{evidence:'Staff gap',action:'Discuss'},decision:'Address gaps first'},plan:{owner:'Clinic'},evaluation:{decision:'Continue'}};
+ const a=app(old);let screen=vm.runInContext('renderScreen4()',a.context);assert.ok(screen.includes('Travel difficulty'));assert.ok(screen.includes('Staff gap'));assert.ok(screen.includes('Not yet known'));
+ a.listeners.input({target:{dataset:{path:'readiness.d0.status'},value:'Needs attention',type:'select-one',setCustomValidity(){}}});const saved=a.read();assert.equal(saved.readiness.d0.evidence,'Staff gap');assert.equal(saved.readiness.d0.action,'Discuss');assert.equal(saved.plan.owner,'Clinic');assert.equal(saved.evaluation.decision,'Continue');assert.equal(saved.readiness.d0.status,'Needs attention');const b=app(saved);assert.equal(vm.runInContext('data.readiness.d0.status',b.context),'Needs attention');
+});
+
+test('readiness source matches the bundled screen',()=>{assert.ok(html.includes(fs.readFileSync(__dirname+'/../screens/readiness.js','utf8')))});
