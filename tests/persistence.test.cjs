@@ -59,3 +59,9 @@ test('action table preserves legacy notes and other assessment information',()=>
  a.listeners.input({target:{dataset:{path:'actionItems.0.action'},value:'Discuss schedule',type:'text',setCustomValidity(){}}});saved=a.read();const b=app(saved);assert.equal(vm.runInContext('data.actionItems[0].action',b.context),'Discuss schedule');assert.match(vm.runInContext('renderScreen5()',b.context),/Earlier notes/);assert.match(vm.runInContext('renderScreen5()',b.context),/Address gaps first/);
  a.listeners.click({target:{closest:s=>s==='[data-remove]'?{dataset:{remove:'actionItems:0'}}:null}});assert.equal(a.read().actionItems.length,0);assert.equal(a.read().plan.actions,'Earlier notes');
 });
+
+test('three fictional scenarios load their own action plans and survive reload',()=>{
+ for(const [action,hospital,issue] of [['scenarioA','Hospital Simulasi A','Discharge delay'],['scenarioB','Hospital Simulasi B','OT cancellations'],['scenarioC','Hospital Simulasi C','CT referral']]){
+  const x=app();x.listeners.click({target:{closest:s=>s==='[data-action]'?{dataset:{action}}:null}});let saved=x.read();assert.ok(saved.hospital.includes(hospital));assert.ok(saved.priority.includes(issue));assert.equal(saved.actionItems.length,2);assert.equal(saved.plan.baseline,'');assert.equal(saved.plan.target,'');assert.equal(saved.bottlenecks[0].frequency,undefined);assert.ok(app(saved).read().actionItems[0].action);
+ }
+});
