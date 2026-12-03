@@ -52,3 +52,10 @@ test('readiness indication follows six statuses and preserves the team decision'
  target.dataset.path='readiness.d0.status';target.value='Ready';b.listeners.change({target});assert.match(vm.runInContext('renderScreen4()',b.context),/More information needed/);assert.equal(b.read().readiness.decision,'Reconsider initiative');
  const missing=app({...base,readiness:{}});assert.match(vm.runInContext('renderScreen4()',missing.context),/More information needed/);
 });
+
+test('action table preserves legacy notes and other assessment information',()=>{
+ const old={title:'Example',journey:[],bottlenecks:[{name:'Wait'}],priority:'Wait',initiative:'Stagger',options:[],readiness:{d0:{status:'Needs attention'}},plan:{actions:'Earlier notes',metric:'Waiting time'},evaluation:{decision:'Continue'}};
+ const a=app(old);a.listeners.click({target:{closest:s=>s==='[data-action]'?{dataset:{action:'addplanitem'}}:null}});let saved=a.read();assert.equal(saved.plan.actions,'Earlier notes');assert.equal(saved.plan.metric,'Waiting time');assert.equal(saved.evaluation.decision,'Continue');assert.equal(saved.actionItems.length,1);
+ a.listeners.input({target:{dataset:{path:'actionItems.0.action'},value:'Discuss schedule',type:'text',setCustomValidity(){}}});saved=a.read();const b=app(saved);assert.equal(vm.runInContext('data.actionItems[0].action',b.context),'Discuss schedule');assert.match(vm.runInContext('renderScreen5()',b.context),/Earlier notes/);assert.match(vm.runInContext('renderScreen5()',b.context),/Address gaps first/);
+ a.listeners.click({target:{closest:s=>s==='[data-remove]'?{dataset:{remove:'actionItems:0'}}:null}});assert.equal(a.read().actionItems.length,0);assert.equal(a.read().plan.actions,'Earlier notes');
+});
