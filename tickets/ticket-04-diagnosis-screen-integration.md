@@ -78,3 +78,9 @@ Recommended order: (1) agree screen source and protect existing drafts, (2) reso
 A draft branch change adds optional patient and staff summaries, sources and availability per bottleneck to the browser-local diagnosis screen. The previous effects field is retained, and older records need no forced migration. Both the individual screen file and bundled index.html are updated because no repeatable source-build process exists yet. This change does not connect to a database, enable shared use, validate methodology or introduce real feedback.
 
 A focused Node test checks that an old bottleneck remains unchanged while the six new field paths render, and that the bundled screen matches its individual source. The test passed locally. A real-browser test of entry, reload, older localStorage records, blank state, missing availability and interactions remains outstanding, as does an independent review of the ticket and code. No production deployment or merge has been performed.
+
+## Follow-up verification (draft)
+
+Patient and staff summaries, sources and availability are displayed on Prioritise. A Node VM test exercises the actual input handler, browser-storage interface and reload with a hand-written older record, checks escaping and removes the first of three bottlenecks. Run `node --test tests/*.test.cjs`. Three tests passed locally. These simulated checks do not replace real Chrome/Edge, mobile, accessibility, save-failure or deployed-version tests; demo-record preservation and full screen bundle consistency remain unverified. Availability validation and mapping to the future backend remain outstanding.
+
+Vercel project `quick_win1` is linked to this GitHub repository and produced preview deployments automatically for this branch; one such preview was ready at commit `a331c4b`. The exact effect of merging on its production domain still needs confirmation. Avoid treating the separate `quick-win-toolkit` project as the same deployment.
