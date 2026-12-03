@@ -60,8 +60,8 @@ test('action table preserves legacy notes and other assessment information',()=>
  a.listeners.click({target:{closest:s=>s==='[data-remove]'?{dataset:{remove:'actionItems:0'}}:null}});assert.equal(a.read().actionItems.length,0);assert.equal(a.read().plan.actions,'Earlier notes');
 });
 
-test('three fictional scenarios load their own action plans and survive reload',()=>{
- for(const [action,hospital,issue] of [['scenarioA','Hospital Simulasi A','Discharge delay'],['scenarioB','Hospital Simulasi B','OT cancellations'],['scenarioC','Hospital Simulasi C','CT referral']]){
-  const x=app();x.listeners.click({target:{closest:s=>s==='[data-action]'?{dataset:{action}}:null}});let saved=x.read();assert.ok(saved.hospital.includes(hospital));assert.ok(saved.priority.includes(issue));assert.equal(saved.actionItems.length,2);assert.equal(saved.plan.baseline,'');assert.equal(saved.plan.target,'');assert.equal(saved.bottlenecks[0].frequency,undefined);assert.ok(app(saved).read().actionItems[0].action);
+test('workbook scenarios stay linked through scoring, planning and simulated results',()=>{
+ for(const [action,hospital,issue,score,decision] of [['scenarioA','Hospital Simulasi A','Discharge delay',23,'Consider scale-up'],['scenarioB','Hospital Simulasi B','OT lists full',22,'Adapt and retest'],['scenarioC','Hospital Simulasi C','Long CT waiting time',21,'Stop']]){
+  const x=app();x.listeners.click({target:{closest:s=>s==='[data-action]'?{dataset:{action}}:null}});const saved=x.read();assert.ok(saved.hospital.includes(hospital));assert.equal(saved.priority,issue);assert.equal(saved.bottlenecks[0].name,issue);assert.equal(vm.runInContext('score(data.bottlenecks[0])',x.context),score);assert.equal(saved.actionItems.length,2);assert.ok(saved.plan.metric);assert.ok(saved.evaluation.followup.includes('simulated'));assert.equal(saved.evaluation.decision,decision);assert.equal(saved.readiness.d0,undefined);assert.equal(app(saved).read().priority,issue);
  }
 });
