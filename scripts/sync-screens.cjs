@@ -12,7 +12,7 @@ let result = original;
 for (const [i, name] of names.entries()) {
   const marker = `// Screen ${i + 1}: ${name}`;
   const source = fs.readFileSync(path.join(root, 'screens', name + '.js'), 'utf8');
-  if (!source.startsWith(marker + '\n') || /<\/script\s*>/i.test(source)) throw new Error(`Invalid screen source: ${name}`);
+  if (!source.startsWith(marker + '\n') || /<\/script|<!--/i.test(source)) throw new Error(`Invalid screen source: ${name}`);
   const open = '<script>\n' + marker;
   const start = result.indexOf(open);
   if (start < 0 || result.indexOf(open, start + 1) !== -1) throw new Error(`Expected exactly one embedded screen: ${name}`);

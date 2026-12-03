@@ -68,7 +68,7 @@ One conceptual assessment contains assessment details, journey steps, multiple b
 
 The current prototype uses HTML, CSS and **JavaScript**. The brief specifies TypeScript; a controlled conversion or a documented revision to the brief remains an open decision after stabilisation. No framework has been selected.
 
-Individual files in `screens/` and bundled screen code in `index.html` currently coexist. The agreed target is for the individual screen files to become the source of truth and a repeatable build process to generate the deployed application; this has not yet been implemented. Until then, check both copies for consistency.
+Individual files in `screens/` are the source for the eight screen blocks embedded in `index.html`. After editing a screen, run `node scripts/sync-screens.cjs` to update the embedded copies. Run `node scripts/sync-screens.cjs --check` to confirm that the screen files and embedded copies match. This helper updates only the screen blocks; it is not an automatic build or deployment process.
 
 The currently used Vercel project is `quick_win1`; a separate earlier `quick-win-toolkit` project also exists. Confirm the intended project, source commit, deployment and audience before future changes.
 
@@ -93,5 +93,5 @@ For each change: review the relevant brief and design, make a small change, test
 - Validated readiness domains, methods and thresholds.
 - Final decision labels, evidence requirements, and treatment of adapt/retest and continue locally.
 - Summary export, future access and sharing requirements, security, retention and backup.
-- TypeScript adoption, framework and the repeatable build process.
+- TypeScript adoption, framework and any future automatic build process.
 - Pilot setting, stakeholder validation and approvals.
