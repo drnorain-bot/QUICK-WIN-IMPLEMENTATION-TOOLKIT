@@ -1,0 +1,29 @@
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const html = fs.readFileSync(__dirname + '/../index.html', 'utf8');
+const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+function app(initial) {
+  let stored = initial && JSON.stringify(initial);
+  const listeners = {};
+  const elements = {side:{}, content:{}, saved:{}};
+  const context = {localStorage:{getItem:()=>stored, setItem:(_,v)=>{stored=v}}, document:{getElementById:id=>elements[id], addEventListener:(name,fn)=>{listeners[name]=fn}, querySelector:()=>null}, window:{scrollTo(){}}, confirm:()=>true};
+  vm.createContext(context);
+  scripts.forEach(s => vm.runInContext(s, context));
+  return {context, listeners, read:()=>JSON.parse(stored)};
+}
+test('editing all perspectives preserves and reloads an older assessment',()=>{
+  const old={title:'Earlier',journey:[],bottlenecks:[{name:'Wait',effects:'Old',patient:4,staff:3}],priority:'Wait',options:[{name:'Option'}],readiness:{decision:'Wait'},plan:{owner:'Team'},evaluation:{decision:'Continue'}};
+  const a=app(old); const values={patientPerspective:'<script> & "',patientSource:'Survey',patientAvailability:'Available',staffPerspective:'Staff observation',staffSource:'Workshop',staffAvailability:'Partial'};
+  for(const [key,value] of Object.entries(values)) a.listeners.input({target:{dataset:{path:'bottlenecks.0.'+key},value,type:'text',setCustomValidity(){}}});
+  const saved=a.read();const expected=structuredClone(old);Object.assign(expected.bottlenecks[0],values);assert.deepEqual(saved,expected);
+  const b=app(saved);assert.equal(vm.runInContext('data.bottlenecks[0].patientPerspective',b.context),values.patientPerspective);
+  const rendered=vm.runInContext('renderScreen2()',b.context);assert.ok(rendered.includes('&lt;script&gt; &amp; &quot;'));assert.ok(!rendered.includes('<script>'));
+  for(const fn of ['renderScreen1','renderScreen2','renderScreen7']) assert.doesNotThrow(()=>vm.runInContext(fn+'()',b.context));
+});
+test('removing the first bottleneck keeps the others and their selection',()=>{
+ const a=app({title:'Example',journey:[],bottlenecks:[{name:'One'},{name:'Two',patientPerspective:'Second'},{name:'Three',staffPerspective:'Third'}],priority:'Three',options:[],readiness:{},plan:{},evaluation:{}});
+ a.listeners.click({target:{closest:selector=>selector==='[data-remove]'?{dataset:{remove:'bottlenecks:0'}}:null}});
+ const saved=a.read();assert.equal(saved.bottlenecks[0].patientPerspective,'Second');assert.equal(saved.bottlenecks[1].staffPerspective,'Third');assert.equal(saved.priority,'Three');
+});
