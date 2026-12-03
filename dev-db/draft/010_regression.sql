@@ -1,4 +1,4 @@
--- Run only on a disposable, empty development database after draft 001–003.
+-- Run only on a disposable, empty development database after draft 001–004.
 -- psql -X -v ON_ERROR_STOP=1 -f 010_regression.sql
 -- All fixture records are fictional; ROLLBACK removes them after successful checks.
 BEGIN;
@@ -50,6 +50,13 @@ BEGIN
  END;
  INSERT INTO score_revision (id,assessment_id,issue_id,scoring_method,frequency,delay_waste,patient_impact,staff_impact,evidence_strength,responsible_role)
  VALUES ('f4000000-0000-0000-0000-000000000002','f1000000-0000-0000-0000-000000000001','f2000000-0000-0000-0000-000000000001','prototype-5-v1',4,4,4,4,4,'Fictional team');
+ SELECT revision INTO rev FROM assessment WHERE id='f1000000-0000-0000-0000-000000000001';
+ BEGIN
+  PERFORM ticket03_record_priority('f1000000-0000-0000-0000-000000000001',rev,'f2000000-0000-0000-0000-000000000001','f4000000-0000-0000-0000-000000000001','reconfirm','Old score attempt','Fictional coordinator','not_tied','f5000000-0000-0000-0000-000000000003');
+  RAISE EXCEPTION 'superseded score accepted';
+ EXCEPTION WHEN raise_exception THEN
+  IF SQLERRM <> 'invalid issue or score' THEN RAISE; END IF;
+ END;
  IF NOT (SELECT decision_needs_review FROM assessment WHERE id='f1000000-0000-0000-0000-000000000001') THEN RAISE EXCEPTION 'score change must flag decision'; END IF;
  IF (SELECT frequency_snapshot FROM priority_decision WHERE id='f5000000-0000-0000-0000-000000000001') IS DISTINCT FROM 5 THEN RAISE EXCEPTION 'snapshot changed'; END IF;
 END $$;
