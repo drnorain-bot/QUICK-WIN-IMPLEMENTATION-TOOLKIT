@@ -95,3 +95,10 @@ test('newly loaded hospital and demo examples carry a printable fictional marker
 test('shared readiness rule yields same provisional result across screens without evidence',()=>{
  const saved={title:'Example',journey:[],bottlenecks:[],options:[],readiness:Object.fromEntries(Array.from({length:6},(_,i)=>['d'+i,{status:'Ready'}])),plan:{},evaluation:{}};const a=app(saved);for(const f of ['renderScreen4','renderScreen5','renderScreen7'])assert.ok(vm.runInContext(f+'()',a.context).includes('Potentially ready to proceed'));assert.ok(vm.runInContext('renderScreen7()',a.context).includes('without evidence'));
 });
+
+test('summary retains implementation context, extra measures and feedback provenance',()=>{
+ const fixture={title:'Fictional',journey:[],bottlenecks:[{name:'Wait',patientPerspective:'Patient theme',patientAvailability:'Available',patientSource:'Survey',staffPerspective:'Staff theme',staffAvailability:'Partial',staffSource:'Workshop'}],priority:'Wait',options:[],readiness:{},plan:{notes:'Readiness gaps were addressed before the simulated pilot',additional:'Staff overtime and patient experience'},evaluation:{}};
+ const a=app(fixture);const result=vm.runInContext('renderScreen7()',a.context);for(const phrase of ['Readiness gaps were addressed before the simulated pilot','Staff overtime and patient experience','Survey','Available','Workshop','Partial','Evidence text recorded for 0 of 6 domains'])assert.ok(result.includes(phrase),phrase);
+ assert.equal(a.read().plan.notes,fixture.plan.notes);
+ fixture.bottlenecks.push({name:'Wait'});const b=app(fixture);assert.ok(vm.runInContext('renderScreen7()',b.context).includes('bottleneck name is not unique'));
+});
