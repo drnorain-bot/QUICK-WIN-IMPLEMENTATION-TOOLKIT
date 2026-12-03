@@ -22,6 +22,24 @@ BEGIN
   RAISE EXCEPTION 'invalid score accepted';
  EXCEPTION WHEN check_violation THEN NULL;
  END;
+ BEGIN
+  INSERT INTO score_revision(id,assessment_id,issue_id,scoring_method,frequency,responsible_role)
+  VALUES ('f4000000-0000-0000-0000-000000000098','f1000000-0000-0000-0000-000000000001','f2000000-0000-0000-0000-000000000001','prototype-5-v1',1.5,'Fictional team');
+  RAISE EXCEPTION 'fractional score accepted';
+ EXCEPTION WHEN check_violation THEN NULL;
+ END;
+ BEGIN
+  INSERT INTO score_revision(id,assessment_id,issue_id,scoring_method,frequency,responsible_role)
+  VALUES ('f4000000-0000-0000-0000-000000000097','f1000000-0000-0000-0000-000000000001','f2000000-0000-0000-0000-000000000001','prototype-5-v1',0,'Fictional team');
+  RAISE EXCEPTION 'zero score accepted';
+ EXCEPTION WHEN check_violation THEN NULL;
+ END;
+ BEGIN
+  INSERT INTO score_revision(id,assessment_id,issue_id,scoring_method,frequency,responsible_role)
+  VALUES ('f4000000-0000-0000-0000-000000000096','f1000000-0000-0000-0000-000000000002','f2000000-0000-0000-0000-000000000001','prototype-5-v1',4,'Fictional team');
+  RAISE EXCEPTION 'cross-assessment score accepted';
+ EXCEPTION WHEN foreign_key_violation THEN NULL;
+ END;
  SELECT revision INTO rev FROM assessment WHERE id='f1000000-0000-0000-0000-000000000001';
  PERFORM ticket03_record_priority('f1000000-0000-0000-0000-000000000001',rev,'f2000000-0000-0000-0000-000000000001','f4000000-0000-0000-0000-000000000001','select','Fictional reason','Fictional coordinator','not_tied','f5000000-0000-0000-0000-000000000001');
  BEGIN
