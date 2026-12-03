@@ -85,3 +85,51 @@ This ticket does not build schema or migration, APIs, login, team sharing, evalu
 ## Change history
 
 Initial conceptual design was expanded after owner discussion to include multiple assessments, five criteria, one current priority with history and patient/staff perspectives. An AI-assisted code/design review identified specification and history gaps; it did not replace a human or hospital-user review.
+
+## Proposed field definitions for review
+
+These are design proposals for a fictional-data prototype, not an implemented database schema or approved organisational data specification. Identifiers are stable generated UUIDs. Text limits below are provisional validation limits, not instructions to enter identifying information.
+
+| Record | Field | Proposed type and validation | Required? |
+|---|---|---|---|
+| Facility | id | UUID | Yes |
+| Facility | name | Text, 1–120 characters; fictional in development | Yes |
+| Facility | type | State hospital; specialist hospital; district hospital; other | Yes |
+| Facility | type detail | Text, up to 120 characters | Required if type is other |
+| Facility | operational beds | Whole number greater than zero | Optional; unknown remains null |
+| Assessment | id; facility id | UUIDs referencing one facility | Yes |
+| Assessment | title; service area | Text, 1–120 characters each; service area is free text pending controlled vocabulary | Yes |
+| Assessment | start date; end date | Dates; end date cannot precede start | Start required; end optional |
+| Assessment | status | Draft, completed, reopened; lifecycle subject to governance review | Yes; draft initially |
+| Assessment | method version; revision | Version identifier and non-negative integer for conflict checking | Yes |
+| Issue | id; assessment id | UUIDs, immutable assessment association | Yes |
+| Issue | title | Text, 1–160 characters | Yes |
+| Issue | observations; cause and constraints | Text notes, up to 2,000 characters per field; cause status suspected, confirmed or unknown | Optional; confirm cause only with evidence |
+| Issue | archived | Boolean; historical records retained | Yes; false initially |
+| Score revision | issue id; method version | Identifier and the assessment's method version | Yes |
+| Score revision | five criterion scores | Whole numbers 1–5 or null; all five needed for a total | Each may be unknown |
+| Score revision | rationale; responsible team/role; recorded at | Text up to 2,000 characters; text up to 120 characters; timestamp | At least a responsible role and timestamp for a recorded scoring revision; rationale optional while draft |
+| Perspective | issue id; type | UUID and patient or staff | Yes |
+| Perspective | availability | Available, partial or not yet collected | Yes |
+| Perspective | summary; source / method | Summarised text up to 2,000 characters; source text up to 500 characters | Summary required when available or partial; optional when not yet collected. Source may be unknown. |
+| Decision | assessment id; issue id | UUIDs; issue must belong to same assessment; no issue when explicitly cleared | Assessment always required; issue required for selection or reconfirmation |
+| Decision | action; rationale; responsible team/role; recorded at | Select, change, reconfirm or clear; rationale up to 2,000 characters; role up to 120; timestamp | Yes; non-empty rationale on a recorded action |
+| Decision | snapshot | Issue description, score revision and method version, five scores, optional complete total, tie/incomplete state | Required when an issue is selected or reconfirmed; clear action retains prior decision through history |
+
+### Field-design notes and safeguards
+
+- Different sources may produce several patient and staff perspectives for one issue. An absent perspective and an explicit not-yet-collected entry are both possible; the presentation must not count absence as no impact.
+- Proposed lifecycle: an assessment is initially draft; completion and explicit reopening are recorded. Who may complete or reopen it, reasons, and whether changes are permitted after completion require stakeholder approval before implementation.
+- Score edits should create a new revision preserving the previous values, source/rationale where supplied, time and responsible role. The database and application design must avoid storing credentials or identifiable feedback. Identity and a full audit trail are separate requirements.
+- Current-selection changes and decision history must be atomic; reject stale revisions without destroying the contributor's unsaved input. A selected issue must belong to the assessment, and a decided issue is archived rather than moved or deleted. Discuss exceptional corrections and retention with governance stakeholders.
+- The five-criterion method remains owner-selected but unvalidated. In particular, review whether adding evidence strength can unfairly lower a serious issue with limited data; compare the current proposal with a separate confidence indicator before agreeing on implementation.
+- Required fields, limits, vocabulary, data classification and review of potentially identifying narrative text are proposals requiring hospital-user and technical input; no claim of clinical, privacy or security approval is made.
+
+### Additional design-review tests
+
+1. Save two patient summaries from different sources and one staff summary under the same issue; verify their types and sources remain distinct.
+2. Record not-yet-collected patient feedback with no summary; do not imply that patient impact is low or automatically populate a score.
+3. Record a decision with five scores totalling 23, rescore the issue, and verify the previous decision still displays its original 23-point snapshot while the current decision is flagged for review.
+4. Clear the current decision and confirm the previous decision remains in history; re-confirming an issue creates a new recorded action.
+5. Reject an end date before the start date, an out-of-range score, a cross-assessment issue reference and a stale concurrent save without silently discarding a user's input.
+6. Check assessment completion and reopening with authorised user roles once governance and permissions are agreed; do not assume those roles already exist.
