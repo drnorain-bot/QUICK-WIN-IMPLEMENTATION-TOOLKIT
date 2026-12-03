@@ -1,0 +1,48 @@
+name: Ticket 3 database checks
+
+on:
+  pull_request:
+    paths:
+      - 'dev-db/draft/**'
+      - '.github/workflows/ticket-03-db.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  postgres-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: fixture
+          POSTGRES_PASSWORD: fixture-only-not-a-secret
+          POSTGRES_DB: fixture
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U fixture -d fixture"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGUSER: fixture
+      PGPASSWORD: fixture-only-not-a-secret
+      PGDATABASE: fixture
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply draft migrations to disposable database
+        run: |
+          for migration in dev-db/draft/00[1-7]_*.sql; do
+            psql -X -v ON_ERROR_STOP=1 -f "$migration"
+          done
+      - name: Run transactional regression tests
+        run: |
+          for test in dev-db/draft/01[0-2]_*.sql; do
+            psql -X -v ON_ERROR_STOP=1 -f "$test"
+          done
