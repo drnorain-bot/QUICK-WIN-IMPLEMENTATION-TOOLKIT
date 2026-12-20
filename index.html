@@ -34,12 +34,6 @@ input,textarea,select{border-color:#bdcad9}input:focus,textarea:focus,select:foc
 .assessment-summary .card:not(.summary-decision) .grid .summary-label:before,.readiness-report-rows .summary-label:before{color:#416c9f}.language-switch{border-color:#a5b8d0}.language-switch button[aria-pressed="true"]{color:#253f63}
 @media(max-width:760px){aside{background:#203a5d}}@media print{.topline{border-left-color:#416c9f}}
 
-/* The welcome artwork is decorative and appears only on the starting screen. */
-#content:has([data-action="blank"]) .topline{min-height:190px;padding:25px 24px;border:1px solid #d8e3ee;border-left:5px solid #bd8c45;border-radius:14px;background-image:linear-gradient(90deg,rgba(247,250,254,.98) 0%,rgba(247,250,254,.96) 38%,rgba(247,250,254,.18) 100%),url("assets/hospital-sketch.png");background-size:cover;background-position:center right;box-shadow:0 8px 24px #20395710}
-#content:has([data-action="blank"]) .topline > div{max-width:68%}
-@media(max-width:760px){#content:has([data-action="blank"]) .topline{min-height:165px;padding:20px;background-position:70% center}#content:has([data-action="blank"]) .topline > div{max-width:78%}}
-@media print{#content:has([data-action="blank"]) .topline{background-image:none;min-height:0}}
-
 /* Dashboard: current browser assessment, with clearly labelled visual summaries. */
 .dashboard{background:linear-gradient(135deg,#132f50,#254e7b);border-radius:17px;padding:27px;margin:22px 0;color:#fff;box-shadow:0 12px 35px #132e4925}.dash-head{display:flex;justify-content:space-between;align-items:start;gap:18px}.dash-head h2{font-size:25px;margin:5px 0;color:white}.dash-head p{color:#cfdef0;margin:4px 0 20px}.dash-kicker,.dash-panel-title{letter-spacing:.13em;font-size:11px;font-weight:800}.dash-kicker{color:#b8cce6}.dash-badge{background:#ffffff19;border:1px solid #ffffff40;border-radius:99px;padding:7px 12px;white-space:nowrap;font-size:12px}.dash-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.dash-panel{background:#fff;color:#193650;border-radius:13px;padding:20px;border:1px solid #dbe5f1;min-width:0}.dash-panel-title{color:#557399}.dash-panel h3{font-size:19px;margin:9px 0 8px;overflow-wrap:anywhere}.dash-panel p{margin:8px 0;line-height:1.45;overflow-wrap:anywhere}.dash-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.dash-caption{font-size:12px;color:#596f82}.dash-stack{height:13px;display:flex;background:#e1e7ef;border-radius:9px;overflow:hidden;margin:18px 0 12px}.dash-stack span:nth-child(1),.dash-legend li:nth-child(1) i{background:#326da0}.dash-stack span:nth-child(2),.dash-legend li:nth-child(2) i{background:#d59a3f}.dash-stack span:nth-child(3),.dash-legend li:nth-child(3) i{background:#aebdcd}.dash-legend{padding:0;list-style:none;font-size:13px}.dash-legend li{display:flex;align-items:center;gap:8px;margin:7px 0}.dash-legend strong{margin-left:auto}.dash-legend i{width:10px;height:10px;border-radius:3px}.dash-bar-label{display:flex;justify-content:space-between;font-size:13px;margin:14px 0 5px}.dash-bar{background:#e8eef7;border-radius:8px;height:12px;overflow:hidden}.dash-bar span{display:block;background:#899eb8;height:100%}.dash-bar.after span{background:#356ca4}.dash-empty{background:#f1f5fa;padding:12px;border-radius:8px;color:#415d77}.dash-footnote{color:#d4e1f1;font-size:12px;margin:15px 0 0}.dash-panel .button{margin-top:8px}.dash-current p,.dash-next p{font-size:14px}@media(max-width:760px){.dashboard{padding:18px}.dash-grid{grid-template-columns:1fr}.dash-head{display:block}.dash-badge{display:inline-block;margin:0 0 14px}.dash-head h2{font-size:22px}}@media print{.dashboard{display:none}}
 
@@ -56,7 +50,66 @@ input,textarea,select{border-color:#bdcad9}input:focus,textarea:focus,select:foc
 .audit-figures span{font-size:13px;color:#395767}.audit-figures strong{display:block;font-size:21px;margin-top:3px;line-height:1.25}
 @media(max-width:970px){.audit-figures{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{.eco a{color:inherit;text-decoration:none}.eco .button{display:none}.audit-results{border:1px solid #a4cfc3;break-inside:avoid}.eco .grid>div{break-inside:avoid}}
-</style></head><body><header><div><strong>Quick-Win Toolkit</strong> <small> / From readiness to action</small></div><span class="status" id="saved">Fictional demonstration</span></header><div class="layout"><aside id="side"></aside><main><div id="content"></div></main></div><script>
+/* Site navigation and compact landing page */
+[hidden]{display:none!important}
+body{--art:url("assets/hospital-sketch.png");min-height:100vh;background:#f2f6fa}
+#mast{display:block;padding:0;height:auto;background:#142e4e;border:0;box-shadow:0 2px 9px #112e5010}
+.wrap,body:not([data-view="form"]) main{width:min(92%,1180px);margin:auto}
+.mastrow,.brand,.language,.pages,.snapshot,.trial,.homefoot{display:flex;align-items:center}
+.mastrow,.snapshot,.homefoot,.trial{justify-content:space-between;gap:16px}
+.mastrow{padding:17px 0}.brand,.pages button,.language button,.textbtn{background:none;border:0;color:inherit;font-weight:700}
+.brand{font-size:21px;letter-spacing:-.03em;gap:12px;padding:0}
+.brand svg{width:36px;height:36px}
+.language{border:1px solid #728498;border-radius:8px;padding:3px}
+.language button{padding:7px 14px;font-size:14px;border-radius:5px}
+.language [aria-pressed="true"]{background:#fff;color:#153457}
+.tabs{background:white;border-bottom:1px solid #dce4ea}
+.pages{gap:clamp(14px,3.4vw,48px)}
+.pages button{padding:16px 0 13px;font-size:15px;color:#48617c;border-bottom:3px solid transparent}
+.pages button:hover,.pages button[aria-current]{color:#096d68;border-color:#0b8078}
+.pages button:last-child{margin-left:auto}
+.layout{min-height:0}
+body:not([data-view="form"]) .layout{display:block}
+body:not([data-view="form"]) main{padding:clamp(22px,3vw,42px) 0}
+#content{overflow-wrap:anywhere}
+#content:focus{outline:none}
+#content>:first-child{margin-top:0}
+.splash{background:linear-gradient(90deg,#fff 0%,#fff 31%,#fffffff2 39%,#ffffff00 66%),var(--art) right center / auto 100% no-repeat,#fff;padding:clamp(26px,4vw,58px);border:1px solid #d6e2ec;border-radius:18px;box-shadow:0 10px 28px #1c3c5610}
+.splash .eyebrow{color:#0b716b;letter-spacing:.12em}
+.splash h1{font-family:Georgia,serif;color:#163351;font-size:clamp(40px,4.5vw,66px);line-height:1.03;margin:19px 0 16px;font-weight:500}
+.splash p{max-width:425px;width:47%;color:#3c526b;font-size:17px;margin:0 0 26px}
+.splash .button,.snapshot .button{padding:13px 17px;background:#0b716b}
+.splash .secondary,.snapshot .secondary{background:#fff;color:#16446e;border:1px solid #a8bbce}
+.snapshot{margin:18px 0 0;background:white;border:1px solid #d6e2ec;padding:19px 28px;border-radius:14px;flex-wrap:wrap}
+.snapshot b{font-size:24px;color:#0b716b;display:block}
+.snapshot span,.homefoot{color:#495f75;font-size:14px}
+.homefoot{flex-wrap:wrap;padding:18px 4px;gap:6px 20px}
+.homefoot p{margin:0}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.case{display:flex;align-items:center;text-align:left;gap:18px;color:#153652;background:white;border:1px solid #cddbe7;border-radius:14px;padding:26px;line-height:1.5}
+.case:hover{border-color:#118079;background:#f9fffe}
+.case .letter{background:#e5f4f1;padding:12px 16px;font-size:22px;font-weight:700;color:#106f68;border-radius:10px}
+.case strong{font-size:19px;display:block;margin-bottom:4px}
+.case span:last-child{margin-left:auto;font-size:24px}
+.textbtn{color:#275585;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.trial{flex-wrap:wrap;background:#fff3d8;color:#644514;padding:12px 18px;margin-bottom:18px;border-radius:9px;font-size:14px}
+.trial span{flex:1;min-width:190px}
+#saved{font-size:13px;color:#486077}.actions{flex-wrap:wrap}
+@media(max-width:960px){.splash{background-size:auto,85% auto;background-position:center,right bottom}.splash p{width:60%;background:#ffffffe6;border-radius:8px}.splash h1{font-size:45px}.case{padding:16px;gap:10px}.pages button{font-size:14px}.snapshot{gap:15px}}
+@media(max-width:760px){
+.mastrow{padding:12px 0}.brand{font-size:18px;gap:6px}.brand svg{width:29px}.language button{padding:7px 10px}
+.pages{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}.pages button,.pages button:last-child{margin:0;padding:9px 2px 6px;font-size:13px;min-height:42px;height:100%}
+.splash{padding:24px 20px 36vw;background-image:linear-gradient(#fff calc(100% - 36vw),transparent calc(100% - 25vw)),var(--art);background-size:auto,auto 36vw;background-position:center,center bottom}
+.splash h1{font-size:clamp(34px,7.2vw,46px);margin:12px 0}.splash p{width:auto;font-size:15px;margin-bottom:16px}
+.splash .button-row{gap:8px}.splash .button{font-size:14px;padding:11px 13px;flex:1 1 170px}
+.snapshot{padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.snapshot h2,.snapshot button{grid-column:1/-1}.snapshot span{font-size:12px}
+.cases{grid-template-columns:1fr}.case{font-size:14px}.case strong{font-size:16px}.case .letter{font-size:17px;padding:8px 10px}
+.topline{flex-wrap:wrap}.actions #saved{order:3;width:100%;text-align:center}.trial{gap:6px 14px}.card{padding:18px}
+}
+@media print{#mast,.trial,.homefoot,.textbtn{display:none!important}body{background:#fff}}
+</style></head><body><header id="mast"></header><div class="layout"><aside id="side" hidden></aside><main><div id="content" tabindex="-1"></div></main></div><script>
+
 // Each measure keeps its own draft, so switching units never reuses a different audit.
 const indicators = {
   paper: {name:'Paper use', amount:'Sheets printed', activity:'Completed discharges', unit:'sheets per discharge', target:'12.5', goal:'Prevent waste', hint:'Count discharge sheets including reprints. Retain all required patient instructions.'},
@@ -161,7 +214,7 @@ function environmentalPanel(view) {
   if(!spec){
     if(view==='print') return start+'<p>No structured indicator selected. Review any additional measures recorded in the plan.</p></section>';
     if(view==='plan') return start+picker+'<p>Choose a measure relevant to your change, or use the additional measures field for a different indicator.</p></section>';
-    return start+`<p>Track paper, electricity, repeat travel or waste alongside service outcomes. ${view==='home'?'Explore Hospitals A, B and C below for worked examples.':''}</p>${jump(5,'Set up an indicator')}</section>`;
+    return start+`<p>Track paper, electricity, repeat travel or waste alongside service outcomes.</p>${jump(5,'Set up an indicator')}</section>`;
   }
   const prefix='environment.'+kind+'.';
   const number=(label,key)=>`<div class="field"><label for="${prefix+key}">${label}</label><input inputmode="decimal" type="text" maxlength="18" data-path="${prefix+key}" id="${prefix+key}" value="${esc(e[key])}" placeholder="Enter a number"></div>`;
@@ -170,7 +223,7 @@ function environmentalPanel(view) {
   const guide=`<p>${spec.hint}</p>`;
   if(view==='home') return start+goals+results+(e.review?'<p>'+esc(e.review)+'</p>':'')+`<div class="button-row">${jump(5,'View measurement plan')}${jump(6,'Review environmental result')}</div></section>`;
   if(view==='print'){
-    const auditRow=(amount,count,period)=>[e[amount]||'—',spec.amount,'/',e[count]||'—',spec.activity,'·',e[period]||'Period pending'].join(' ');
+    const auditRow=(amount,count,period)=>[e[amount]||'—',tr(spec.amount),'/',e[count]||'—',tr(spec.activity),'·',e[period]?(data.exampleKind?tr(e[period]):e[period]):tr('Period pending')].join(' ');
     return start+goals+results+`<div class="grid">
       ${summary('Baseline sample',auditRow('before','count','baselinePeriod'))}
       ${summary('Follow-up sample',auditRow('after','volume','followPeriod'))}
@@ -189,7 +242,7 @@ function environmentalPanel(view) {
 }
 function refreshAudit(){
   const region=document.getElementById('audit-results');
-  if(region) region.innerHTML=auditResults();
+  if(region) region.innerHTML=localize(auditResults());
 }
 function focusAudit(picker=false){
   const dest=document.getElementById(picker?'environment.kind':'environment-panel');
@@ -200,7 +253,7 @@ function focusAudit(picker=false){
 }
 
 // Screen 1: start-assessment
-function renderScreen0() { let html = "";
+function renderDashboard() {
  const statuses=Array.from({length:6},(_,i)=>data.readiness?.['d'+i]?.status);
  const ready=statuses.filter(x=>x==='Ready').length, attention=statuses.filter(x=>x==='Needs attention').length, unknown=6-ready-attention;
  const next=(Array.isArray(data.actionItems)?data.actionItems:[]).find(x=>x?.action&&x.status!=='Completed');
@@ -209,15 +262,13 @@ function renderScreen0() { let html = "";
  const baseline=num(data.plan?.numericBaseline),followup=num(data.evaluation?.numericFollowup);
  const chart=baseline!==null&&followup!==null&&baseline>=0&&followup>=0&&Math.max(baseline,followup)>0;
  const barWidth=v=>Math.max(0,Math.min(100,v/Math.max(baseline,followup)*100)).toFixed(1);
- const dash=`<section class="dashboard" aria-label="Assessment dashboard"><div class="dash-head"><div><div class="dash-kicker">YOUR WORKSPACE</div><h2>Implementation dashboard</h2><p>Review service outcomes and <a href="#environment-panel" style="color:inherit;text-decoration:underline">environmental indicators</a> together.</p></div><span class="dash-badge">Prototype · Browser only</span></div><div class="dash-grid"><div class="dash-panel dash-current"><div class="dash-panel-title">CURRENT ASSESSMENT</div><h3>${esc(data.title||'No assessment started')}</h3><p><strong>Facility:</strong> <span>${esc(data.hospital||'Not yet entered')}</span></p><p><strong>Selected bottleneck:</strong> <span>${esc(data.priority||'Not yet entered')}</span></p><p><strong>Selected initiative:</strong> <span>${esc(data.initiative||'Not yet entered')}</span></p><div class="dash-buttons"><button class="button" data-go="4">Open readiness</button><button class="button secondary" data-go="7">View summary</button></div></div><div class="dash-panel"><div class="dash-panel-title">READINESS SNAPSHOT</div><h3>Six domains</h3><p class="dash-caption">Counts reflect recorded selections, not a validated score.</p><div class="dash-stack" role="img" aria-label="${ready} ready, ${attention} need attention, ${unknown} not yet selected"><span style="width:${ready/6*100}%"></span><span style="width:${attention/6*100}%"></span><span style="width:${unknown/6*100}%"></span></div><ul class="dash-legend"><li><i></i><span>Ready</span><strong>${ready} / 6</strong></li><li><i></i><span>Needs attention</span><strong>${attention} / 6</strong></li><li><i></i><span>Not yet selected</span><strong>${unknown} / 6</strong></li></ul><p class="dash-caption">The team reviews the evidence and makes the readiness decision.</p></div><div class="dash-panel"><div class="dash-panel-title">RESULTS AT A GLANCE</div><h3>Before and after</h3>${chart?`<p class="dash-caption">${esc(data.plan?.metric||'Primary measure')} · ${esc(data.plan?.measureUnit||'')}</p><div class="dash-bar-label"><span>Baseline</span><strong>${esc(baseline)}</strong></div><div class="dash-bar"><span style="width:${barWidth(baseline)}%"></span></div><div class="dash-bar-label"><span>Follow-up</span><strong>${esc(followup)}</strong></div><div class="dash-bar after"><span style="width:${barWidth(followup)}%"></span></div><p class="dash-caption">Review measurement comparability, safety and other effects before deciding.</p>`:`<p class="dash-caption">Baseline: ${esc(data.plan?.baseline||'Not yet entered')}</p><p class="dash-caption">Follow-up: ${esc(data.evaluation?.followup||'Not yet entered')}</p><p class="dash-caption">Review the measure and its units before comparing results.</p>`}<button class="button secondary" data-go="6">Open evaluation</button></div><div class="dash-panel dash-next"><div class="dash-panel-title">NEXT ACTION</div><h3>${next?esc(next.action):'No unfinished action recorded'}</h3><p><strong>Responsible:</strong> <span>${esc(next?.responsible||'Not yet entered')}</span></p><p><strong>Target date:</strong> ${esc(next?.targetDate||'Not yet entered')}</p><p class="dash-caption">The team decides what action to take next.</p><button class="button secondary" data-go="5">Open action plan</button></div></div><p class="dash-footnote">This dashboard displays the current browser assessment. Sign-in, multiple saved assessments and team sharing are not active in this prototype.</p></section>`;
- html=pageHeader('Welcome','Make improvement more actionable','A guided journey for hospital teams, from a bottleneck to a documented decision.')+`<div class="banner warning">Demonstration only · Use fictional or non-sensitive data. This tool does not make or validate decisions.</div>${dash}${environmentalPanel("home")}<div class="card hero"><h2>Start your assessment</h2><p class="muted">Begin with a blank assessment and enter your own fictional or non-sensitive example.</p><button class="button start-blank" data-action="blank">Start a blank assessment</button></div><div class="card"><h2>Assessment details</h2><div class="grid">${f('Assessment title','title','e.g. Outpatient waiting time')}${f('Hospital / organisation','hospital','Fictional Hospital A')}${f('Unit or service area','unit')}${f('Assessment lead / team','lead')}</div>${t('What broad concern would you like to address?','concern','e.g. Long waiting time before consultation')}</div><div class="card"><h2>Explore fictional examples</h2><p class="muted">Choose a simulated case. Hospital A tracks paper, B tracks theatre electricity and C tracks repeat journeys and estimated travel emissions.</p><div class="button-row"><button class="button secondary" data-action="scenarioA">Hospital A · State</button><button class="button secondary" data-action="scenarioB">Hospital B · Specialist</button><button class="button secondary" data-action="scenarioC">Hospital C · District</button><button class="button secondary" data-action="demo">Specialist outpatient demo</button></div><p class="note">Your work is stored in this browser only. Starting a blank assessment or loading an example replaces the current assessment in this browser.</p></div>`
-return html; }
-
-
+ const dash=`<section class="dashboard" aria-label="Assessment dashboard"><div class="dash-head"><div><div class="dash-kicker">${activeExample?L('FICTIONAL EXAMPLE','CONTOH REKAAN'):'YOUR WORKSPACE'}</div><h2>Implementation dashboard</h2><p>Review service outcomes and <a href="#environment-panel" style="color:inherit;text-decoration:underline">environmental indicators</a> together.</p></div><span class="dash-badge">Prototype · Browser only</span></div><div class="dash-grid"><div class="dash-panel dash-current"><div class="dash-panel-title">CURRENT ASSESSMENT</div><h3>${esc(data.title||'No assessment started')}</h3><p><strong>Facility:</strong> <span>${esc(data.hospital||'Not yet entered')}</span></p><p><strong>Selected bottleneck:</strong> <span>${esc(data.priority||'Not yet entered')}</span></p><p><strong>Selected initiative:</strong> <span>${esc(data.initiative||'Not yet entered')}</span></p><div class="dash-buttons"><button class="button" data-go="4">Open readiness</button><button class="button secondary" data-go="7">View summary</button></div></div><div class="dash-panel"><div class="dash-panel-title">READINESS SNAPSHOT</div><h3>Six domains</h3><p class="dash-caption">Counts reflect recorded selections, not a validated score.</p><div class="dash-stack" role="img" aria-label="${ready} ready, ${attention} need attention, ${unknown} unknown or unselected"><span style="width:${ready/6*100}%"></span><span style="width:${attention/6*100}%"></span><span style="width:${unknown/6*100}%"></span></div><ul class="dash-legend"><li><i></i><span>Ready</span><strong>${ready} / 6</strong></li><li><i></i><span>Needs attention</span><strong>${attention} / 6</strong></li><li><i></i><span>Unknown or unselected</span><strong>${unknown} / 6</strong></li></ul><p class="dash-caption">The team reviews the evidence and makes the readiness decision.</p></div><div class="dash-panel"><div class="dash-panel-title">RESULTS AT A GLANCE</div><h3>Before and after</h3>${chart?`<p class="dash-caption">${esc(data.plan?.metric||'Primary measure')} · ${esc(data.plan?.measureUnit||'')}</p><div class="dash-bar-label"><span>Baseline</span><strong>${esc(baseline)}</strong></div><div class="dash-bar"><span style="width:${barWidth(baseline)}%"></span></div><div class="dash-bar-label"><span>Follow-up</span><strong>${esc(followup)}</strong></div><div class="dash-bar after"><span style="width:${barWidth(followup)}%"></span></div><p class="dash-caption">Review measurement comparability, safety and other effects before deciding.</p>`:`<p class="dash-caption">Baseline: ${esc(data.plan?.baseline||'Not yet entered')}</p><p class="dash-caption">Follow-up: ${esc(data.evaluation?.followup||'Not yet entered')}</p><p class="dash-caption">Review the measure and its units before comparing results.</p>`}<button class="button secondary" data-go="6">Open evaluation</button></div><div class="dash-panel dash-next"><div class="dash-panel-title">NEXT ACTION</div><h3>${next?esc(next.action):'No unfinished action recorded'}</h3><p><strong>Responsible:</strong> <span>${esc(next?.responsible||'Not yet entered')}</span></p><p><strong>Target date:</strong> ${esc(next?.targetDate||'Not yet entered')}</p><p class="dash-caption">The team decides what action to take next.</p><button class="button secondary" data-go="5">Open action plan</button></div></div><p class="dash-footnote">${activeExample?L('These results are simulated for practice.','Hasil simulasi ini untuk latihan sahaja.'):'This dashboard displays the current browser assessment. Sign-in, multiple saved assessments and team sharing are not active in this prototype.'}</p></section>`;
+ return dash+environmentalPanel("home");
+}
 </script><script>
 // Screen 2: diagnose
 function renderScreen1() { let html = "";
-html=pageHeader('Stage 1 · Diagnose','Map the service journey','Capture what is happening before deciding what to change.')+`<div class="banner">Separate observations from assumptions. You can leave information blank or write “Not yet known”.</div><div class="card"><div class="row-head"><div><h2>Journey steps</h2><span class="note">Add the steps relevant to this service.</span></div><button class="button secondary" data-action="addjourney">+ Add step</button></div>${data.journey.map((x,i)=>`<div class="row"><div class="row-head"><strong>Journey step ${i+1}</strong><button class="inline-btn danger" data-remove="journey:${i}">Remove</button></div><div class="grid">${f('Step',`journey.${i}.stage`,'e.g. Registration')}${f('Evidence / source',`journey.${i}.evidence`,'Observation, records, feedback')}</div>${t('What happens here?',`journey.${i}.observation`)}</div>`).join('')||'<p class="muted">No journey steps added yet.</p>'}</div><div class="card"><div class="row-head"><div><h2>Possible bottlenecks</h2><span class="note">Add at least two to compare later.</span></div><button class="button secondary" data-action="addbottleneck">+ Add bottleneck</button></div>${data.bottlenecks.map((b,i)=>`<div class="row"><div class="row-head"><strong>Bottleneck ${i+1}</strong><button class="inline-btn danger" data-remove="bottlenecks:${i}">Remove</button></div>${f('Describe the bottleneck',`bottlenecks.${i}.name`)}${t('Effects and affected stakeholders',`bottlenecks.${i}.effects`)}<p class="note">Fictional, non-identifying themes only. Do not enter names, bed numbers or quotes. Entries are saved in this browser.</p>${t('Patient perspective',`bottlenecks.${i}.patientPerspective`,'Not yet collected')}${f('Patient feedback source',`bottlenecks.${i}.patientSource`,'e.g. survey or observation')}${select('Patient feedback availability',`bottlenecks.${i}.patientAvailability`,['Available','Partial','Not yet collected'])}${t('Staff perspective',`bottlenecks.${i}.staffPerspective`,'Not yet collected')}${f('Staff feedback source',`bottlenecks.${i}.staffSource`,'e.g. staff discussion')}${select('Staff feedback availability',`bottlenecks.${i}.staffAvailability`,['Available','Partial','Not yet collected'])}</div>`).join('')||'<p class="muted">No bottlenecks added yet.</p>'}</div>`
+html=pageHeader('Stage 1 · Diagnose','Map the service journey','Capture what is happening before deciding what to change.')+`<div class="banner">Separate observations from assumptions. You can leave information blank or write “Not yet known”.</div><div class="card"><div class="row-head"><div><h2>Journey steps</h2><span class="note">Add the steps relevant to this service.</span></div><button class="button secondary" data-action="addjourney">+ Add step</button></div>${data.journey.map((x,i)=>`<div class="row"><div class="row-head"><strong>Journey step ${i+1}</strong><button class="inline-btn danger" data-remove="journey:${i}">Remove</button></div><div class="grid">${f('Step',`journey.${i}.stage`,'e.g. Registration')}${f('Evidence / source',`journey.${i}.evidence`,'Observation, records, feedback')}</div>${t('What happens here?',`journey.${i}.observation`)}</div>`).join('')||'<p class="muted">No journey steps added yet.</p>'}</div><div class="card"><div class="row-head"><div><h2>Possible bottlenecks</h2><span class="note">Add at least two to compare later.</span></div><button class="button secondary" data-action="addbottleneck">+ Add bottleneck</button></div>${data.bottlenecks.map((b,i)=>`<div class="row"><div class="row-head"><strong>Bottleneck ${i+1}</strong><button class="inline-btn danger" data-remove="bottlenecks:${i}">Remove</button></div>${f('Describe the bottleneck',`bottlenecks.${i}.name`)}${t('Effects and affected stakeholders',`bottlenecks.${i}.effects`)}<p class="note">Fictional, non-identifying themes only. Do not enter names, bed numbers or quotes.</p>${t('Patient perspective',`bottlenecks.${i}.patientPerspective`,'Not yet collected')}${f('Patient feedback source',`bottlenecks.${i}.patientSource`,'e.g. survey or observation')}${select('Patient feedback availability',`bottlenecks.${i}.patientAvailability`,['Available','Partial','Not yet collected'])}${t('Staff perspective',`bottlenecks.${i}.staffPerspective`,'Not yet collected')}${f('Staff feedback source',`bottlenecks.${i}.staffSource`,'e.g. staff discussion')}${select('Staff feedback availability',`bottlenecks.${i}.staffAvailability`,['Available','Partial','Not yet collected'])}</div>`).join('')||'<p class="muted">No bottlenecks added yet.</p>'}</div>`
 return html; }
 
 </script><script>
@@ -258,7 +309,7 @@ function renderScreen5() {
 </script><script>
 // Screen 7: evaluation
 function renderScreen6() {
- return pageHeader('Stage 6 · Evaluate','Measure, learn and decide','Document results and limitations. The team remains responsible for the decision.') + `<div class="banner warning">A blank follow-up means results are not yet available. Do not treat prototype examples as evidence of effectiveness.</div><div class="card"><h2>What are we evaluating?</h2><div class="grid">${summary('Selected bottleneck',data.priority)}${summary('Selected initiative',data.initiative)}${summary('Primary measure',data.plan?.metric)}${summary('Baseline',data.plan?.baseline)}${summary('Target',data.plan?.target)}</div><p class="note">Check that the selected issue, initiative, measure and units still match your plan. The team interprets any change; no automatic comparison is calculated.</p></div><div class="card"><h2>Results and learning</h2><div class="grid">${f('Follow-up result','evaluation.followup')}${f('Follow-up date or period','evaluation.period')}</div>${t('Data source and how results were measured','evaluation.source')}<p class="note">Fictional, non-identifying themes only. Do not enter names, bed numbers or quotes. Entries are stored in this browser.</p>${t('Patient perspective after implementation','evaluation.patientFeedback')}${t('Staff perspective after implementation','evaluation.staffFeedback')}${t('Unintended effects','evaluation.unintendedEffects')}<h3>Earlier combined feedback</h3>${t('Patient and staff feedback; unintended effects','evaluation.feedback')}${t('Lessons and limitations','evaluation.lessons')}</div>${environmentalPanel('review')}<div class="card"><h2>Scale-up review</h2><p class="note">Record the evidence for each area; these are prompts, not an automatic gate.</p>${['Effectiveness','Feasibility','Sustainability','Replicability'].map((x,i)=>t(x,`evaluation.g${i}`)).join('')}${select('Team decision (proposed options)','evaluation.decision',['Stop','Adapt and retest','Continue locally','Consider scale-up'])}${t('Decision rationale and next steps','evaluation.rationale')}</div>`;
+ return pageHeader('Stage 6 · Evaluate','Measure, learn and decide','Document results and limitations. The team remains responsible for the decision.') + `<div class="banner warning">A blank follow-up means results are not yet available. Do not treat prototype examples as evidence of effectiveness.</div><div class="card"><h2>What are we evaluating?</h2><div class="grid">${summary('Selected bottleneck',data.priority)}${summary('Selected initiative',data.initiative)}${summary('Primary measure',data.plan?.metric)}${summary('Baseline',data.plan?.baseline)}${summary('Target',data.plan?.target)}</div><p class="note">Check that the selected issue, initiative, measure and units still match your plan. The team interprets any change; no automatic comparison is calculated.</p></div><div class="card"><h2>Results and learning</h2><div class="grid">${f('Follow-up result','evaluation.followup')}${f('Follow-up date or period','evaluation.period')}</div>${t('Data source and how results were measured','evaluation.source')}<p class="note">Fictional, non-identifying themes only. Do not enter names, bed numbers or quotes.</p>${t('Patient perspective after implementation','evaluation.patientFeedback')}${t('Staff perspective after implementation','evaluation.staffFeedback')}${t('Unintended effects','evaluation.unintendedEffects')}<h3>Earlier combined feedback</h3>${t('Patient and staff feedback; unintended effects','evaluation.feedback')}${t('Lessons and limitations','evaluation.lessons')}</div>${environmentalPanel('review')}<div class="card"><h2>Scale-up review</h2><p class="note">Record the evidence for each area; these are prompts, not an automatic gate.</p>${['Effectiveness','Feasibility','Sustainability','Replicability'].map((x,i)=>t(x,`evaluation.g${i}`)).join('')}${select('Team decision (proposed options)','evaluation.decision',['Stop','Adapt and retest','Continue locally','Consider scale-up'])}${t('Decision rationale and next steps','evaluation.rationale')}</div>`;
 }
 
 </script><script>
@@ -273,7 +324,7 @@ function renderScreen7() {
  const issue=matches.length===1?matches[0]:null;
  const evidenceCount=names.filter((_,i)=>hasText(data.readiness?.['d'+i]?.evidence)).length;
  const selectionNote=matches.length===1?'':matches.length>1?'Bottleneck effects and perspectives are unavailable because the bottleneck name is not unique.':'Bottleneck effects and perspectives are unavailable until a bottleneck is selected.';
- const hospital=[data.hospital,data.unit].filter(hasText).map(v=>String(v).trim()).join(' · ');
+ const hospital=[data.hospital,data.unit].filter(hasText).map(v=>data.exampleKind?tr(String(v).trim()):String(v).trim()).join(' · ');
  const synthetic=['hospital-scenario','outpatient-demo'].includes(data.exampleKind) ? '<div class="banner warning"><strong>Fictional example – simulated data.</strong> Not real hospital evidence.</div>' : !Object.prototype.hasOwnProperty.call(data,'exampleKind') ? '<div class="banner warning">Example status was not recorded for this older assessment. Verify whether its data are fictional before sharing or printing.</div>' : '';
  const legacyFeedback=hasText(data.evaluation?.feedback)?summary('Earlier combined feedback',data.evaluation.feedback):'';
  const legacyActions=hasText(data.plan?.actions)?summary('Earlier action notes',data.plan.actions):'';
@@ -323,5 +374,792 @@ function fictionalScenario(key){
  return {...blank(),exampleKind:'hospital-scenario',environment:environmentalExample(key),title:'SIMULATED quick-win scenario — illustrative 2025 timeline',hospital:x.hospital,unit:x.unit,lead:x.role,concern:x.issue,journey:fictionalJourneys[key].map(([stage,observation])=>({stage,observation,evidence:'Illustrative fictional workflow; verify locally.'})),bottlenecks:[issue,{...scored(x.other,x.otherScores),effects:fictionalSecondaryPerspectives[key].effects,patientPerspective:fictionalSecondaryPerspectives[key].patient,patientSource:'Constructed fictional simulated feedback; no real people surveyed',patientAvailability:'Available',staffPerspective:fictionalSecondaryPerspectives[key].staff,staffSource:'Constructed fictional example; not collected feedback',staffAvailability:'Available'}],priority:x.issue,priorityReason:x.why,causes:x.cause,evidence:key==='scenarioC'?'Fictional workbook simulation: scores adapted from the long CT waiting-time issue; referral completeness is a coordination proxy, not a waiting-time outcome.':'Fictional workbook scenario and simulated baseline; not real hospital evidence.',modifiable:details.modifiable,unknown:'Readiness statuses are fictional example judgements, not validated conversions of the workbook scores.',initiative:x.initiative,initiativeWhy:'Fictional choice linked to the suspected cause; not a validated recommendation.',options:[{name:x.initiative,reason:'Simulated example; confirm cause and feasibility.',suitability:details.suitability,suitabilityReason:details.reason}],actionItems:[{action:x.action1,responsible:x.role,targetDate:timeline.date1,status:'Completed'},{action:x.action2,responsible:x.role,targetDate:timeline.date2,status:'Completed'}],plan:{scope:'Fictional '+x.unit+' demonstration',owner:x.role,start:key==='scenarioC'?'2025-10-26':'2025-10-12',review:key==='scenarioC'?'2025-11-22':'2025-12-26',actions:'Simulated actions shown in the table.',metric:x.metric,baseline:x.baseline,target:x.target,source:'Fictional workbook simulation',measureOwner:x.role,period:'Simulated baseline: July–September 2025; active pilot: '+timeline.period,additional:timeline.additional,risks:x.risk,notes:timeline.preparation},readiness:{...assessed,decision:'Address gaps first',reason:'Fictional baseline assessment: address listed gaps before the simulated pilot; see implementation notes for preparation and accepted risks.'},evaluation:{followup:x.followup,period:timeline.period,patientFeedback:timeline.patient,staffFeedback:timeline.staff,unintendedEffects:timeline.effects,source:'Fictional workbook simulation, values retained while scenario dates shifted one year; '+timeline.counts,decision:x.decision,rationale:x.reason,g0:details.effectiveness,g1:details.feasibility,g2:details.sustainability,g3:details.replicability,lessons:'Simulated result for demonstration only; not evidence of real-world effectiveness.'}};
 }
 function readinessSummary(readiness){const names=['People','Process','Technology and data','Governance','Resources','Risk'];const attention=[],unknown=[];names.forEach((name,i)=>{const s=readiness?.['d'+i]?.status;if(s==='Needs attention')attention.push(name);else if(s!=='Ready')unknown.push(name)});return {attention,unknown,indication:attention.length?'Address gaps first':unknown.length?'More information needed':'Potentially ready to proceed'}}
-const KEY='quickwin-demo-v1';const labels=['Start assessment','Diagnose','Prioritise','Select quick win','Check readiness','Plan & implement','Evaluate & decide','Summary'];const descriptions=['Create your assessment','Map the journey','Focus on the issue','Compare options','Identify gaps','Prepare a pilot','Review results','Your assessment'];let step=0;let data={};let persist=true;const blank=()=>({exampleKind:null,title:'',hospital:'',unit:'',lead:'',concern:'',journey:[],bottlenecks:[],priority:'',priorityReason:'',causes:'',evidence:'',modifiable:'',unknown:'',initiative:'',initiativeWhy:'',options:[],readiness:{},plan:{},evaluation:{}});const demo=()=>({...blank(),exampleKind:'outpatient-demo',title:'Specialist outpatient waiting time',hospital:'Fictional Hospital A',unit:'Specialist outpatient clinic',lead:'Clinic improvement team',concern:'Long waiting time before consultation',journey:[{stage:'Arrival',observation:'Patients arrive early',evidence:'Staff observation'}, {stage:'Registration',observation:'Congestion at peak times',evidence:'Illustrative observation'}, {stage:'Pre-consultation',observation:'Illustrative baseline wait: 95 minutes',evidence:'Fictional baseline'}, {stage:'Pharmacy',observation:'Multiple handoffs and queues',evidence:'To be confirmed'}],bottlenecks:[{name:'Clustered arrivals / appointment flow',frequency:5,delay:5,patient:5,staff:4,evidenceScore:4},{name:'Registration congestion',frequency:4,delay:3,patient:3,staff:3,evidenceScore:4},{name:'Repeated handoffs / queues',frequency:4,delay:4,patient:4,staff:3,evidenceScore:3}],priority:'Clustered arrivals / appointment flow',priorityReason:'Highest illustrative score; team to verify with local evidence.',causes:'Suspected: appointment timing and instructions may contribute to clustered arrivals. Not confirmed.',evidence:'Illustrative staff observations. Confirm with scheduled and actual arrival times.',modifiable:'Appointment scheduling and patient information, subject to local review.',options:[{name:'Staggered / time-slot appointments',reason:'May address clustered arrivals if appointment timing is a contributing factor.'},{name:'Pre-arrival registration',reason:'May help registration congestion; relevance to the selected cause needs review.'}],initiative:'Staggered / time-slot appointments',initiativeWhy:'Potential fit with appointment flow; confirm suspected cause before implementation.',plan:{metric:'Pre-consultation waiting time (minutes)',baseline:'95',target:'60 or less',source:'Fictional demonstration data'},evaluation:{followup:'',decision:'',rationale:''}});try{const old=localStorage.getItem(KEY);data=old?JSON.parse(old):blank()}catch(e){data=blank();persist=false}function save(){try{localStorage.setItem(KEY,JSON.stringify(data));document.getElementById('saved').textContent='Saved on this browser'}catch(e){persist=false;document.getElementById('saved').textContent='Could not save in this browser'}}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function val(path){return path.split('.').reduce((o,k)=>o?.[k],data)??''}function set(path,v){let parts=path.split('.'),o=data;for(let i=0;i<parts.length-1;i++){if(o[parts[i]]==null)o[parts[i]]={};o=o[parts[i]]}o[parts.at(-1)]=v;save()}function f(label,path,placeholder='',type='text'){return `<div class="field"><label for="${path}">${label}</label><input id="${path}" data-path="${path}" type="${type}" ${type==='number'?'min="1" max="5" step="1"':''} value="${esc(val(path))}" placeholder="${esc(placeholder)}"></div>`}function t(label,path,placeholder='Not yet known'){return `<div class="field"><label for="${path}">${label}</label><textarea id="${path}" data-path="${path}" placeholder="${esc(placeholder)}">${esc(val(path))}</textarea></div>`}function select(label,path,opts){return `<div class="field"><label for="${path}">${label}</label><select id="${path}" data-path="${path}"><option value="">Not yet selected</option>${opts.map(x=>`<option ${val(path)===x?'selected':''}>${esc(x)}</option>`).join('')}</select></div>`}function pageHeader(ey,title,intro){return `<div class="topline"><div><div class="eyebrow">${ey}</div><h1>${title}</h1></div><span class="badge">Illustrative prototype</span></div><p class="intro muted">${intro}</p>`}function summary(k,v){const text=v==null?'':String(v).trim();return `<div><div class="summary-label">${esc(k)}</div><div class="summary-value">${esc(text||'Not yet entered')}</div></div>`}function sidebar(){document.getElementById('side').innerHTML=`<p class="side-title">Your improvement journey</p><p class="side-sub">Six guided stages</p>`+labels.map((l,i)=>`<button class="nav ${i===step?'active':''}" data-go="${i}"><span class="num">${i===0?'•':i===7?'✓':i}</span><span>${l}<small>${descriptions[i]}</small></span></button>`).join('')}function weighted(o){let keys=['impact','feasibility','cost','sustainability','ease'];if(!keys.every(k=>o[k]!==''&&o[k]!=null&&Number(o[k])>=1&&Number(o[k])<=5))return null;return (Number(o.impact)*.25+Number(o.feasibility)*.20+Number(o.cost)*.15+Number(o.sustainability)*.25+Number(o.ease)*.15).toFixed(2)}function score(b){let keys=['frequency','delay','patient','staff','evidenceScore'];return keys.every(k=>b[k]!==''&&b[k]!=null&&Number(b[k])>=1&&Number(b[k])<=5)?keys.reduce((a,k)=>a+Number(b[k]),0):null}function show(){sidebar();let html='';html = [renderScreen0, renderScreen1, renderScreen2, renderScreen3, renderScreen4, renderScreen5, renderScreen6, renderScreen7][step]();html+=`<div class="actions"><button class="button secondary" data-go="${Math.max(0,step-1)}" ${step===0?'disabled':''}>Back</button><span class="note">${step+1} of 8 · ${persist?'Saved on this browser':'Browser saving unavailable'}</span>${step<7?`<button class="button" data-go="${step+1}">Continue</button>`:`<button class="button secondary" onclick="window.print()">Print summary</button>`}</div>`;document.getElementById('content').innerHTML=html}document.addEventListener('input',e=>{if(e.target.dataset.path){let v=e.target.value;if(e.target.type==='number'&&v!==''&&(!Number.isInteger(Number(v))||Number(v)<1||Number(v)>5)){e.target.setCustomValidity('Enter a number from 1 to 5');return}e.target.setCustomValidity('');set(e.target.dataset.path,v);if(e.target.dataset.path.startsWith('environment.') && e.target.dataset.path!=='environment.kind')refreshAudit()}});document.addEventListener('change',e=>{if(e.target.dataset.path){if(!e.target.checkValidity())return;set(e.target.dataset.path,e.target.value);if(e.target.dataset.path==='environment.kind'){show();focusAudit(true);return}if(e.target.dataset.path.startsWith('environment.'))refreshAudit();if(((step===2||step===3)&&e.target.type==='number')||(step===4&&/^readiness\.d[0-5]\.status$/.test(e.target.dataset.path)))show()}});document.addEventListener('click',e=>{let g=e.target.closest('[data-go]');if(g){const invalid=document.querySelector('#content :invalid');if(invalid){invalid.reportValidity();return;}step=Number(g.dataset.go);show();if(g.hasAttribute("data-audit-jump"))focusAudit();else window.scrollTo(0,0);return}let r=e.target.closest('[data-remove]');if(r){let [key,i]=r.dataset.remove.split(':');if(!confirm('Remove this item?'))return;data[key].splice(Number(i),1);save();show();return}let a=e.target.closest('[data-action]')?.dataset.action;if(!a)return;if(fictionalScenarios[a]){if(JSON.stringify(data)!==JSON.stringify(blank())&&!confirm('Replace the current assessment stored in this browser?'))return;data=fictionalScenario(a);save();show();window.scrollTo(0,0);return}if(a==='demo'||a==='blank'){if(JSON.stringify(data)!==JSON.stringify(blank())&&!confirm('Replace the current assessment stored in this browser?'))return;data=a==='demo'?demo():blank();save();show();window.scrollTo(0,0);return}if(a==='addjourney')data.journey.push({stage:'',observation:'',evidence:''});if(a==='addbottleneck')data.bottlenecks.push({name:'',frequency:'',delay:'',patient:'',staff:'',evidenceScore:''});if(a==='addplanitem'){if(!Array.isArray(data.actionItems))data.actionItems=[];data.actionItems.push({action:'',responsible:'',targetDate:'',status:''})}if(a==='addoption')data.options.push({name:'',reason:'',fit:'',impact:'',feasibility:'',cost:'',sustainability:'',ease:''});save();show()});show();
+const KEY='quickwin-demo-v1';const labels=['Start assessment','Diagnose','Prioritise','Select quick win','Check readiness','Plan & implement','Evaluate & decide','Summary'];const descriptions=['Create your assessment','Map the journey','Focus on the issue','Compare options','Identify gaps','Prepare a pilot','Review results','Your assessment'];let step=0;let data={};let persist=true;const blank=()=>({exampleKind:null,title:'',hospital:'',unit:'',lead:'',concern:'',journey:[],bottlenecks:[],priority:'',priorityReason:'',causes:'',evidence:'',modifiable:'',unknown:'',initiative:'',initiativeWhy:'',options:[],readiness:{},plan:{},evaluation:{}});const demo=()=>({...blank(),exampleKind:'outpatient-demo',title:'Specialist outpatient waiting time',hospital:'Fictional Hospital A',unit:'Specialist outpatient clinic',lead:'Clinic improvement team',concern:'Long waiting time before consultation',journey:[{stage:'Arrival',observation:'Patients arrive early',evidence:'Staff observation'}, {stage:'Registration',observation:'Congestion at peak times',evidence:'Illustrative observation'}, {stage:'Pre-consultation',observation:'Illustrative baseline wait: 95 minutes',evidence:'Fictional baseline'}, {stage:'Pharmacy',observation:'Multiple handoffs and queues',evidence:'To be confirmed'}],bottlenecks:[{name:'Clustered arrivals / appointment flow',frequency:5,delay:5,patient:5,staff:4,evidenceScore:4},{name:'Registration congestion',frequency:4,delay:3,patient:3,staff:3,evidenceScore:4},{name:'Repeated handoffs / queues',frequency:4,delay:4,patient:4,staff:3,evidenceScore:3}],priority:'Clustered arrivals / appointment flow',priorityReason:'Highest illustrative score; team to verify with local evidence.',causes:'Suspected: appointment timing and instructions may contribute to clustered arrivals. Not confirmed.',evidence:'Illustrative staff observations. Confirm with scheduled and actual arrival times.',modifiable:'Appointment scheduling and patient information, subject to local review.',options:[{name:'Staggered / time-slot appointments',reason:'May address clustered arrivals if appointment timing is a contributing factor.'},{name:'Pre-arrival registration',reason:'May help registration congestion; relevance to the selected cause needs review.'}],initiative:'Staggered / time-slot appointments',initiativeWhy:'Potential fit with appointment flow; confirm suspected cause before implementation.',plan:{metric:'Pre-consultation waiting time (minutes)',baseline:'95',target:'60 or less',source:'Fictional demonstration data'},evaluation:{followup:'',decision:'',rationale:''}});try{const old=localStorage.getItem(KEY);data=old?JSON.parse(old):blank()}catch(e){data=blank();persist=false}
+let view='home', own=data, activeExample='', lang='en', tokens=[];
+const trials=Object.create(null);
+try{if(localStorage.getItem('quickwin-lang')==='ms')lang='ms'}catch{}
+const L=(en,ms)=>lang==='ms'?ms:en;
+const DICT=Object.assign(Object.create(null),{
+ "Welcome": "Selamat datang",
+ "Make improvement more actionable": "Rancang penambahbaikan perkhidmatan",
+ "Illustrative prototype": "Prototaip",
+ "A guided journey for hospital teams, from a bottleneck to a documented decision.": "Panduan untuk pasukan hospital mengenal pasti masalah dan merekodkan keputusan.",
+ "Demonstration only · Use fictional or non-sensitive data. This tool does not make or validate decisions.": "Demonstrasi sahaja. Gunakan data rekaan atau maklumat yang tidak sensitif. Pasukan anda bertanggungjawab membuat keputusan.",
+ "Assessment dashboard": "Papan pemuka penilaian",
+ "YOUR WORKSPACE": "RUANG KERJA ANDA",
+ "Implementation dashboard": "Papan pemuka pelaksanaan",
+ "Review service outcomes and": "Semak hasil perkhidmatan dan",
+ "environmental indicators": "petunjuk alam sekitar",
+ "together.": "secara serentak.",
+ "Prototype · Browser only": "Prototaip dalam pelayar ini sahaja",
+ "CURRENT ASSESSMENT": "PENILAIAN SEMASA",
+ "No assessment started": "Belum ada penilaian",
+ "Facility:": "Fasiliti:",
+ "Not yet entered": "Belum diisi",
+ "Selected bottleneck:": "Masalah pilihan:",
+ "Selected initiative:": "Inisiatif pilihan:",
+ "Open readiness": "Semak kesediaan",
+ "View summary": "Lihat ringkasan",
+ "READINESS SNAPSHOT": "STATUS KESEDIAAN",
+ "Six domains": "Enam domain",
+ "Counts reflect recorded selections, not a validated score.": "Bilangan ini berdasarkan pilihan pasukan. Kaedah pemarkahan belum disahkan.",
+ "Ready": "Bersedia",
+ "Needs attention": "Perlu perhatian",
+ "Not yet selected": "Belum dipilih",
+ "The team reviews the evidence and makes the readiness decision.": "Pasukan meneliti bukti dan menentukan tahap kesediaan.",
+ "RESULTS AT A GLANCE": "RINGKASAN HASIL",
+ "Before and after": "Sebelum dan selepas",
+ "Review the measure and its units before comparing results.": "Semak petunjuk dan unit sebelum membandingkan hasil.",
+ "Open evaluation": "Lihat hasil",
+ "NEXT ACTION": "TINDAKAN SETERUSNYA",
+ "No unfinished action recorded": "Tiada tindakan tertunggak direkodkan",
+ "Responsible:": "Pegawai bertanggungjawab:",
+ "Target date:": "Tarikh sasaran:",
+ "The team decides what action to take next.": "Pasukan menentukan tindakan seterusnya.",
+ "Open action plan": "Buka pelan tindakan",
+ "This dashboard displays the current browser assessment. Sign-in, multiple saved assessments and team sharing are not active in this prototype.": "Penilaian ini hanya tersedia dalam pelayar ini. Prototaip belum menyokong akaun pengguna atau perkongsian pasukan.",
+ "Environmental indicator": "Petunjuk alam sekitar",
+ "Set up an indicator": "Tetapkan petunjuk",
+ "Start your assessment": "Mulakan penilaian",
+ "Begin with a blank assessment and enter your own fictional or non-sensitive example.": "Gunakan contoh rekaan atau maklumat yang tidak sensitif.",
+ "Start a blank assessment": "Mulakan penilaian baharu",
+ "Assessment details": "Butiran penilaian",
+ "Assessment title": "Tajuk penilaian",
+ "e.g. Outpatient waiting time": "Contoh, masa menunggu pesakit luar",
+ "Hospital / organisation": "Hospital / organisasi",
+ "Fictional Hospital A": "Hospital Rekaan A",
+ "Unit or service area": "Unit atau perkhidmatan",
+ "Assessment lead / team": "Ketua / pasukan penilaian",
+ "What broad concern would you like to address?": "Apakah masalah utama yang ingin anda tangani?",
+ "e.g. Long waiting time before consultation": "Contoh, masa menunggu yang lama sebelum konsultasi",
+ "Explore fictional examples": "Terokai contoh rekaan",
+ "Hospital A · State": "Hospital A · Negeri",
+ "Hospital B · Specialist": "Hospital B · Pakar",
+ "Hospital C · District": "Hospital C · Daerah",
+ "Specialist outpatient demo": "Demo klinik pakar",
+ "Back": "Kembali",
+ "Continue": "Teruskan",
+ "Your improvement journey": "Proses penambahbaikan",
+ "Six guided stages": "Enam peringkat",
+ "Start assessment": "Mulakan penilaian",
+ "Create your assessment": "Isikan butiran penilaian",
+ "Diagnose": "Kenal pasti masalah",
+ "Map the journey": "Petakan proses",
+ "Prioritise": "Tetapkan keutamaan",
+ "Focus on the issue": "Pilih masalah utama",
+ "Select quick win": "Pilih intervensi",
+ "Compare options": "Bandingkan pilihan",
+ "Check readiness": "Semak kesediaan",
+ "Identify gaps": "Kenal pasti jurang",
+ "Plan & implement": "Rancang dan laksana",
+ "Prepare a pilot": "Sediakan projek rintis",
+ "Evaluate & decide": "Nilai dan putuskan",
+ "Review results": "Semak hasil",
+ "Summary": "Ringkasan",
+ "Your assessment": "Penilaian anda",
+ "Stage 1 · Diagnose": "Peringkat 1 · Kenal pasti masalah",
+ "Map the service journey": "Petakan proses perkhidmatan",
+ "Capture what is happening before deciding what to change.": "Catat keadaan semasa sebelum menentukan perubahan yang perlu dibuat.",
+ "Separate observations from assumptions. You can leave information blank or write “Not yet known”.": "Bezakan pemerhatian daripada andaian. Biarkan kosong atau tulis “Belum diketahui” jika maklumat tiada.",
+ "Journey steps": "Langkah dalam proses",
+ "Add the steps relevant to this service.": "Tambahkan langkah yang berkaitan dengan perkhidmatan ini.",
+ "+ Add step": "+ Tambah langkah",
+ "No journey steps added yet.": "Belum ada langkah.",
+ "Possible bottlenecks": "Kemungkinan punca kesesakan",
+ "Add at least two to compare later.": "Masukkan sekurang-kurangnya dua masalah untuk perbandingan.",
+ "+ Add bottleneck": "+ Tambah masalah",
+ "No bottlenecks added yet.": "Belum ada masalah direkodkan.",
+ "Stage 2 · Prioritise": "Peringkat 2 · Tetapkan keutamaan",
+ "Choose the issue that matters most": "Pilih masalah yang paling penting",
+ "Compare the bottlenecks, then explore what may be causing your chosen issue.": "Bandingkan masalah yang dikenal pasti dan teliti kemungkinan puncanya.",
+ "Scores are illustrative, not validated. Evidence strength may need separate review; missing scores are not treated as zero.": "Skor ini sebagai panduan sahaja dan belum disahkan. Nilai kekuatan bukti secara berasingan jika perlu. Skor kosong tidak dikira sebagai sifar.",
+ "Compare bottlenecks": "Bandingkan masalah",
+ "Enter 1 (low) to 5 (high), or leave blank if unknown. The team selects the priority.": "Beri skor 1 (rendah) hingga 5 (tinggi). Biarkan kosong jika tidak pasti. Pasukan menentukan keutamaan.",
+ "Add bottlenecks on the Diagnose screen first.": "Tambahkan masalah di peringkat Kenal pasti masalah terlebih dahulu.",
+ "Selected priority": "Keutamaan pilihan",
+ "Why did the team select this issue?": "Mengapakah pasukan memilih masalah ini?",
+ "Not yet known": "Belum diketahui",
+ "Understand the selected issue": "Fahami masalah pilihan",
+ "Possible and confirmed causes (label each clearly)": "Punca yang disyaki dan disahkan (nyatakan kategori dengan jelas)",
+ "Evidence and sources": "Bukti dan sumber",
+ "What can the team change or influence?": "Apakah yang boleh diubah atau dipengaruhi oleh pasukan?",
+ "What is not yet known?": "Apakah yang masih belum diketahui?",
+ "Stage 3 · Select": "Peringkat 3 · Pilih intervensi",
+ "Choose a suitable quick win": "Pilih intervensi yang sesuai",
+ "Discuss how each option could address the selected issue. The team makes the decision.": "Bincangkan bagaimana setiap pilihan dapat menangani masalah ini. Pasukan membuat keputusan.",
+ "Priority:": "Keutamaan:",
+ "Review the issue and evidence": "Semak masalah dan bukti",
+ "No unique selected bottleneck is available. Return to Prioritise and check the selection; duplicate names need clarification.": "Kembali ke peringkat Tetapkan keutamaan. Pastikan anda memilih satu masalah dengan nama yang unik.",
+ "Causes recorded by the team:": "Punca yang direkodkan oleh pasukan:",
+ "Label causes as suspected or confirmed; investigate unknown causes before deciding. The cause text is assessment-level in this prototype.": "Nyatakan sama ada punca disyaki atau disahkan. Siasat perkara yang belum diketahui sebelum membuat keputusan. Catatan punca merangkumi keseluruhan penilaian.",
+ "Evidence gaps:": "Jurang bukti:",
+ "Fictional examples to discuss": "Contoh rekaan untuk perbincangan",
+ "For outpatient waiting, stagger appointments if arrivals cluster; check arrival patterns, staffing and patient access. Simplifying registration may help if repeated steps cause delays; first confirm the process. These examples may not fit your issue.": "Jika pesakit tiba serentak, pertimbangkan slot janji temu berperingkat. Semak pola ketibaan, kakitangan dan akses pesakit. Jika langkah berulang menyebabkan kelewatan, semak proses sebelum memudahkan pendaftaran.",
+ "Options to consider": "Pilihan untuk dipertimbangkan",
+ "Add your own options. You may leave the decision open while investigating.": "Tambah pilihan sendiri. Anda boleh menangguhkan keputusan sementara siasatan diteruskan.",
+ "+ Add option": "+ Tambah pilihan",
+ "No initiatives entered yet. Add an option or investigate further.": "Belum ada inisiatif. Tambahkan pilihan atau teruskan siasatan.",
+ "Chosen initiative, if ready": "Inisiatif pilihan, jika sudah diputuskan",
+ "Leave blank if not yet decided": "Biarkan kosong jika belum diputuskan",
+ "Selection rationale and alternatives considered": "Sebab pemilihan dan alternatif yang dipertimbangkan",
+ "Stage 4 · Readiness": "Peringkat 4 · Kesediaan",
+ "Check readiness before the pilot": "Semak kesediaan sebelum projek rintis",
+ "Discuss what needs to be in place before trying the chosen initiative.": "Bincangkan keperluan sebelum menguji inisiatif pilihan.",
+ "These prompts and choices are illustrative and not validated. The team decides; the toolkit does not approve readiness.": "Soalan dan pilihan ini sebagai panduan sahaja dan belum disahkan. Pasukan menentukan kesediaan. Kit ini tidak memberikan kelulusan.",
+ "Review the selection": "Semak pilihan",
+ "Patient and staff perspectives are unavailable until a unique bottleneck is selected.": "Pandangan pesakit dan kakitangan akan dipaparkan setelah satu masalah dengan nama yang unik dipilih.",
+ "If the selected issue or initiative has changed, review existing readiness and later-stage information.": "Jika masalah atau inisiatif berubah, semak semula maklumat kesediaan dan peringkat seterusnya.",
+ "People": "Tenaga kerja",
+ "Are the staff and people needed available and involved?": "Adakah kakitangan dan pihak berkaitan tersedia dan terlibat?",
+ "People readiness": "Kesediaan tenaga kerja",
+ "Evidence or gap": "Bukti atau jurang",
+ "Action before pilot": "Tindakan sebelum projek rintis",
+ "Process": "Proses",
+ "Is the proposed workflow clear and practical?": "Adakah aliran kerja yang dicadangkan jelas dan praktikal?",
+ "Process readiness": "Kesediaan proses",
+ "Technology and data": "Teknologi dan data",
+ "Are the necessary systems and information available?": "Adakah sistem dan maklumat yang diperlukan tersedia?",
+ "Technology and data readiness": "Kesediaan teknologi dan data",
+ "Governance": "Tadbir urus",
+ "Are appropriate leaders and decision-makers involved?": "Adakah pemimpin dan pembuat keputusan yang berkaitan terlibat?",
+ "Governance readiness": "Kesediaan tadbir urus",
+ "Resources": "Sumber",
+ "Are the time, space, equipment and funds available?": "Adakah masa, ruang, peralatan dan dana mencukupi?",
+ "Resources readiness": "Kesediaan sumber",
+ "Risk": "Risiko",
+ "What could go wrong for patients, staff or services?": "Apakah risiko terhadap pesakit, kakitangan atau perkhidmatan?",
+ "Risk readiness": "Kesediaan mengurus risiko",
+ "Provisional readiness indication": "Petunjuk awal kesediaan",
+ "More information needed": "Maklumat tambahan diperlukan",
+ "Based on the six selections above; this rule is illustrative and has not been validated. It is not pilot approval. The team makes and records the decision below.": "Petunjuk awal berdasarkan enam pilihan di atas belum disahkan dan tidak memberikan kelulusan projek rintis. Pasukan perlu membuat dan merekodkan keputusan di bawah.",
+ "Team readiness decision": "Keputusan pasukan tentang kesediaan",
+ "Proceed": "Teruskan",
+ "Address gaps first": "Tangani jurang dahulu",
+ "Reconsider initiative": "Pertimbangkan semula inisiatif",
+ "Reason / conditions": "Sebab / syarat",
+ "You can leave the decision unselected while information is missing.": "Biarkan keputusan kosong jika maklumat belum mencukupi.",
+ "Stage 5 · Implement": "Peringkat 5 · Pelaksanaan",
+ "Plan a small, measurable pilot": "Rancang projek rintis berskala kecil yang boleh diukur",
+ "Define responsibilities and measures before the initiative begins.": "Tetapkan tanggungjawab dan petunjuk sebelum memulakan inisiatif.",
+ "Initiative:": "Inisiatif:",
+ "Provisional readiness:": "Petunjuk awal kesediaan:",
+ "Pilot plan": "Pelan projek rintis",
+ "Pilot scope / location": "Skop / lokasi projek rintis",
+ "Pilot owner": "Peneraju projek rintis",
+ "Start date": "Tarikh mula",
+ "Review date": "Tarikh semakan",
+ "Action plan": "Pelan tindakan",
+ "Add actions when known. Do not enter identifiable patient or sensitive staff information.": "Tambah tindakan apabila diketahui. Jangan masukkan butiran pengenalan pesakit atau maklumat sensitif kakitangan.",
+ "+ Add action": "+ Tambah tindakan",
+ "No actions added yet.": "Belum ada tindakan.",
+ "Earlier action notes": "Catatan tindakan terdahulu",
+ "Existing notes are retained here and can be edited.": "Anda boleh mengemas kini catatan terdahulu di sini.",
+ "Actions, responsible persons and timeline": "Tindakan, pegawai bertanggungjawab dan tempoh pelaksanaan",
+ "Risks and safeguards": "Risiko dan langkah perlindungan",
+ "Implementation notes and adjustments": "Catatan pelaksanaan dan penyesuaian",
+ "Measurement plan": "Pelan pengukuran",
+ "Primary measure": "Petunjuk utama",
+ "Baseline": "Nilai asas",
+ "Target": "Sasaran",
+ "Data source / measurement method": "Sumber data / kaedah pengukuran",
+ "Measurement owner": "Pegawai yang mengukur",
+ "Measurement period": "Tempoh pengukuran",
+ "Additional patient, staff or sustainability measures": "Petunjuk tambahan berkaitan pesakit, kakitangan atau kelestarian",
+ "Choose one measure for this test": "Pilih satu petunjuk untuk ujian ini",
+ "No indicator selected": "Tiada petunjuk dipilih",
+ "Paper use": "Penggunaan kertas",
+ "Theatre electricity": "Penggunaan elektrik di dewan bedah",
+ "Repeat patient travel": "Perjalanan berulang pesakit",
+ "Material waste": "Pembaziran bahan",
+ "Choose a measure relevant to your change, or use the additional measures field for a different indicator.": "Pilih petunjuk yang berkaitan atau gunakan ruangan petunjuk tambahan untuk ukuran lain.",
+ "Stage 6 · Evaluate": "Peringkat 6 · Penilaian",
+ "Measure, learn and decide": "Nilai hasil dan buat keputusan",
+ "Document results and limitations. The team remains responsible for the decision.": "Rekodkan hasil dan batasan. Pasukan bertanggungjawab atas keputusan.",
+ "A blank follow-up means results are not yet available. Do not treat prototype examples as evidence of effectiveness.": "Jika ruangan susulan kosong, hasil belum tersedia. Contoh dalam prototaip ini tidak membuktikan keberkesanan.",
+ "What are we evaluating?": "Apakah yang kita nilai?",
+ "Selected bottleneck": "Masalah pilihan",
+ "Selected initiative": "Inisiatif pilihan",
+ "Check that the selected issue, initiative, measure and units still match your plan. The team interprets any change; no automatic comparison is calculated.": "Pastikan masalah, inisiatif, petunjuk dan unit sepadan dengan pelan. Pasukan mentafsir perubahan petunjuk utama secara manual.",
+ "Results and learning": "Hasil dan pembelajaran",
+ "Follow-up result": "Hasil susulan",
+ "Follow-up date or period": "Tarikh atau tempoh susulan",
+ "Data source and how results were measured": "Sumber data dan kaedah pengukuran hasil",
+ "Fictional, non-identifying themes only. Do not enter names, bed numbers or quotes.": "Gunakan tema rekaan tanpa maklumat pengenalan diri. Jangan masukkan nama, nombor katil atau petikan.",
+ "Patient perspective after implementation": "Pandangan pesakit selepas pelaksanaan",
+ "Staff perspective after implementation": "Pandangan kakitangan selepas pelaksanaan",
+ "Unintended effects": "Kesan di luar jangkaan",
+ "Earlier combined feedback": "Maklum balas gabungan terdahulu",
+ "Patient and staff feedback; unintended effects": "Maklum balas pesakit dan kakitangan serta kesan di luar jangkaan",
+ "Lessons and limitations": "Pengajaran dan batasan",
+ "Track paper, electricity, repeat travel or waste alongside service outcomes.": "Pantau penggunaan kertas, elektrik, perjalanan berulang atau sisa bersama hasil perkhidmatan.",
+ "Scale-up review": "Semakan untuk peluasan",
+ "Record the evidence for each area; these are prompts, not an automatic gate.": "Rekodkan bukti bagi setiap aspek. Pasukan mempertimbangkan bukti sebelum membuat keputusan.",
+ "Effectiveness": "Keberkesanan",
+ "Feasibility": "Kebolehlaksanaan",
+ "Sustainability": "Kelestarian",
+ "Replicability": "Kebolehulangan",
+ "Team decision (proposed options)": "Keputusan pasukan (pilihan cadangan)",
+ "Stop": "Hentikan",
+ "Adapt and retest": "Ubah suai dan uji semula",
+ "Continue locally": "Teruskan di fasiliti ini",
+ "Consider scale-up": "Pertimbangkan peluasan",
+ "Decision rationale and next steps": "Sebab keputusan dan langkah seterusnya",
+ "Assessment summary": "Ringkasan penilaian",
+ "From problem to decision": "Daripada masalah kepada keputusan",
+ "A connected record of the team’s improvement journey.": "Rekod proses penambahbaikan oleh pasukan.",
+ "Illustrative prototype: use fictional or non-sensitive data. A summary is not evidence of effectiveness or readiness for scale-up. If earlier choices changed, review later entries.": "Prototaip ini untuk data rekaan atau maklumat yang tidak sensitif. Ringkasan ini tidak membuktikan keberkesanan atau kesediaan untuk peluasan. Semak catatan berikutnya jika pilihan terdahulu berubah.",
+ "Assessment": "Penilaian",
+ "Hospital / unit": "Hospital / unit",
+ "Broad concern": "Masalah utama",
+ "Bottleneck effects and affected stakeholders": "Kesan masalah dan pihak yang terlibat",
+ "Priority rationale": "Sebab penetapan keutamaan",
+ "Causes": "Punca",
+ "What can the team change?": "Apakah yang boleh diubah oleh pasukan?",
+ "Patient perspective before implementation": "Pandangan pesakit sebelum pelaksanaan",
+ "Patient perspective availability": "Ketersediaan pandangan pesakit",
+ "Patient perspective source": "Sumber pandangan pesakit",
+ "Staff perspective before implementation": "Pandangan kakitangan sebelum pelaksanaan",
+ "Staff perspective availability": "Ketersediaan pandangan kakitangan",
+ "Staff perspective source": "Sumber pandangan kakitangan",
+ "Bottleneck context": "Konteks masalah",
+ "Bottleneck effects and perspectives are unavailable until a bottleneck is selected.": "Pilih masalah untuk melihat kesan dan pandangan yang berkaitan.",
+ "Selected quick win": "Intervensi pilihan",
+ "Selection rationale": "Sebab pemilihan",
+ "This indication uses unvalidated rules based on selections, including selections without evidence. It is not approval to pilot; review each domain and supporting evidence.": "Kaedah ini belum disahkan dan turut mengambil kira pilihan tanpa bukti. Semak setiap domain dan bukti sokongan. Kelulusan projek rintis masih diperlukan.",
+ "None reported": "Tiada dilaporkan",
+ "Unknown or unselected": "Belum diketahui atau belum dipilih",
+ "Readiness reason / conditions": "Sebab / syarat kesediaan",
+ "Implementation and evaluation": "Pelaksanaan dan penilaian",
+ "Pilot scope": "Skop projek rintis",
+ "Measure": "Petunjuk",
+ "Measurement method": "Kaedah pengukuran",
+ "Follow-up": "Susulan",
+ "Follow-up period": "Tempoh susulan",
+ "Follow-up source and method": "Sumber dan kaedah susulan",
+ "Patient feedback after implementation": "Maklum balas pesakit selepas pelaksanaan",
+ "Staff feedback after implementation": "Maklum balas kakitangan selepas pelaksanaan",
+ "Evaluation decision": "Keputusan penilaian",
+ "Decision rationale": "Sebab keputusan",
+ "Evidence gaps": "Jurang bukti",
+ "No structured indicator selected. Review any additional measures recorded in the plan.": "Tiada petunjuk berstruktur dipilih. Semak petunjuk tambahan dalam pelan.",
+ "Readiness domains": "Domain kesediaan",
+ "Print summary": "Cetak ringkasan",
+ "SIMULATED quick-win scenario — illustrative 2025 timeline": "Senario simulasi intervensi segera (2025)",
+ "Hospital Simulasi A · 700-bed state hospital": "Hospital Simulasi A · Hospital negeri 700 katil",
+ "Discharge delay": "Kelewatan discaj",
+ "Shared early discharge checklist and daily bed-flow huddle": "Senarai semak awal discaj bersama dan perbincangan harian pengurusan katil",
+ "Fictional data": "Data rekaan",
+ "· Quality care /": "· Penjagaan berkualiti /",
+ "· Prevent waste": "· Cegah pembaziran",
+ "Paper use · sheets per discharge": "Penggunaan kertas · helaian setiap discaj",
+ "Target or less": "Sasaran maksimum",
+ "Change": "Perubahan",
+ "Check that patients still receive all required instructions. Verify staff time and record corrections before expanding.": "Pastikan pesakit masih menerima semua arahan yang diperlukan. Semak masa kakitangan dan pembetulan rekod sebelum peluasan.",
+ "View measurement plan": "Lihat pelan pengukuran",
+ "Review environmental result": "Semak hasil alam sekitar",
+ "Ward and bed flow": "Wad dan pengurusan katil",
+ "Ward lead and bed manager": "Ketua wad dan pengurus katil",
+ "Remove": "Buang",
+ "Step": "Langkah",
+ "Discharge decision": "Keputusan discaj",
+ "e.g. Registration": "Contoh, pendaftaran",
+ "Evidence / source": "Bukti / sumber",
+ "Illustrative fictional workflow; verify locally.": "Contoh aliran kerja rekaan. Sahkan di fasiliti masing-masing.",
+ "Observation, records, feedback": "Pemerhatian, rekod, maklum balas",
+ "What happens here?": "Apakah yang berlaku di sini?",
+ "The care team identifies a possible discharge; timing is to be confirmed.": "Pasukan rawatan mengenal pasti pesakit yang mungkin boleh didiscaj. Masa discaj perlu disahkan.",
+ "Discharge preparation": "Persediaan discaj",
+ "Ward and pharmacy coordinate medication and the discharge checklist.": "Wad dan farmasi menyelaras ubat serta senarai semak discaj.",
+ "Departure and bed update": "Pesakit pulang dan status katil dikemas kini",
+ "Transport and a verified bed-status update may affect when the bed is available.": "Pengangkutan dan pengesahan status katil boleh mempengaruhi masa katil tersedia.",
+ "Describe the bottleneck": "Huraikan masalah",
+ "Effects and affected stakeholders": "Kesan dan pihak yang terlibat",
+ "Simulated example: review effects with patients and staff.": "Simulasi. Semak kesan bersama pesakit dan kakitangan.",
+ "Fictional, non-identifying themes only. Do not enter names, bed numbers or quotes.": "Gunakan tema rekaan tanpa maklumat pengenalan diri. Jangan masukkan nama, nombor katil atau petikan.",
+ "Patient perspective": "Pandangan pesakit",
+ "Not yet collected": "Belum dikumpulkan",
+ "Fictional baseline theme: uncertain about departure time.": "Tema asas rekaan. Pesakit tidak pasti waktu pulang.",
+ "Patient feedback source": "Sumber maklum balas pesakit",
+ "Fictional workbook baseline feedback": "Maklum balas asas daripada simulasi",
+ "e.g. survey or observation": "Contoh, tinjauan atau pemerhatian",
+ "Patient feedback availability": "Ketersediaan maklum balas pesakit",
+ "Available": "Tersedia",
+ "Partial": "Sebahagian",
+ "Staff perspective": "Pandangan kakitangan",
+ "Fictional baseline theme: many calls to confirm discharge status.": "Tema asas rekaan. Banyak panggilan untuk mengesahkan status discaj.",
+ "Staff feedback source": "Sumber maklum balas kakitangan",
+ "e.g. staff discussion": "Contoh, perbincangan kakitangan",
+ "Staff feedback availability": "Ketersediaan maklum balas kakitangan",
+ "ED crowding": "Kesesakan di Jabatan Kecemasan",
+ "Fictional example: ED crowding may delay assessment and create workload pressure.": "Kesesakan di Jabatan Kecemasan boleh melambatkan penilaian dan menambah beban kerja.",
+ "Fictional example: patients may be concerned about waiting for a bed.": "Pesakit mungkin bimbang menunggu katil.",
+ "Constructed fictional simulated feedback; no real people surveyed": "Maklum balas rekaan tanpa tinjauan sebenar",
+ "Fictional example: staff may spend time coordinating transfers and available beds.": "Kakitangan mungkin perlu menyelaraskan pemindahan pesakit dan kekosongan katil.",
+ "Constructed fictional example; not collected feedback": "Contoh rekaan tanpa kutipan maklum balas",
+ "Patient perspective:": "Pandangan pesakit:",
+ "Staff perspective:": "Pandangan kakitangan:",
+ "Frequency": "Kekerapan",
+ "Contribution to delay": "Sumbangan kepada kelewatan",
+ "Patient impact": "Kesan terhadap pesakit",
+ "Staff impact": "Kesan terhadap kakitangan",
+ "Evidence strength": "Kekuatan bukti",
+ "Fictional ED crowding scored higher, but the ward team chose discharge and bed-flow work within its influence; ED pressure remains monitored.": "Kesesakan di Jabatan Kecemasan mendapat skor lebih tinggi. Pasukan memilih discaj dan pengurusan katil kerana perkara ini dalam kawalan wad. Kesesakan terus dipantau.",
+ "Suspected: late discharge decisions, pharmacy handoff and transport.": "Punca disyaki termasuk keputusan discaj lewat, serah tugas farmasi dan pengangkutan.",
+ "Fictional workbook scenario and simulated baseline; not real hospital evidence.": "Senario dan data asas simulasi daripada buku kerja. Data hospital sebenar tidak digunakan.",
+ "Fictional example: discharge checklist, pharmacy handoff and bed-status coordination; staffed bed capacity remains a constraint.": "Senarai semak discaj, serah tugas farmasi dan penyelarasan status katil boleh diubah. Kapasiti katil dengan kakitangan mencukupi masih terhad.",
+ "Readiness statuses are fictional example judgements, not validated conversions of the workbook scores.": "Status kesediaan ialah pertimbangan rekaan. Kaedah penukaran skor buku kerja belum disahkan.",
+ "Initiative": "Inisiatif",
+ "Why might it address the issue?": "Bagaimanakah pilihan ini dapat menangani masalah?",
+ "Simulated example; confirm cause and feasibility.": "Simulasi. Sahkan punca dan kebolehlaksanaan.",
+ "Team discussion of suitability": "Penilaian kesesuaian oleh pasukan",
+ "Suitable": "Sesuai",
+ "Partly suitable": "Sebahagiannya sesuai",
+ "Not suitable": "Tidak sesuai",
+ "Reason and points to check": "Sebab dan perkara untuk disemak",
+ "Fictional judgement: fits discharge coordination, subject to pharmacy cover and clinical review.": "Sesuai untuk penyelarasan discaj, tertakluk pada ketersediaan kakitangan farmasi dan semakan klinikal.",
+ "Fictional choice linked to the suspected cause; not a validated recommendation.": "Pilihan rekaan berdasarkan punca yang disyaki. Cadangan ini belum disahkan.",
+ "Fictional example: Ward and bed-flow leads are named; protected time is simulated.": "Ketua wad dan pengurus katil dikenal pasti. Masa khusus untuk tugasan ini ialah andaian simulasi.",
+ "Confirm cover and roles.": "Sahkan liputan tugas dan peranan.",
+ "Fictional example: Discharge practices vary across wards.": "Amalan discaj berbeza antara wad.",
+ "Agree the checklist and handoff.": "Persetujui senarai semak dan proses serah tugas.",
+ "Fictional example: Simulated extracts exist; some timestamps are missing.": "Ekstrak data simulasi tersedia tetapi beberapa catatan masa tiada.",
+ "Review missing timestamps.": "Semak catatan masa yang tiada.",
+ "Fictional example: Fictional director sponsors weekly review.": "Pengarah hospital menyokong semakan mingguan.",
+ "Confirm oversight.": "Sahkan mekanisme penyeliaan.",
+ "Fictional example: Fictional pilot envelope is available.": "Peruntukan projek rintis tersedia dalam simulasi.",
+ "Confirm use of resources.": "Sahkan penggunaan sumber.",
+ "Fictional example: Clinical decisions and record accuracy need safeguards.": "Keputusan klinikal dan ketepatan rekod memerlukan langkah perlindungan.",
+ "Monitor discharge records; retain clinical control.": "Pantau rekod discaj dan kekalkan kuasa keputusan pada pasukan klinikal.",
+ "Fictional baseline assessment: address listed gaps before the simulated pilot; see implementation notes for preparation and accepted risks.": "Penilaian awal simulasi. Tangani jurang sebelum projek rintis. Lihat catatan pelaksanaan bagi persediaan dan risiko yang diterima.",
+ "Fictional Ward and bed flow demonstration": "Simulasi wad dan pengurusan katil",
+ "Action": "Tindakan",
+ "Responsible": "Pegawai bertanggungjawab",
+ "Target date": "Tarikh sasaran",
+ "Status": "Status",
+ "Agree the shared checklist with pharmacy and remove duplicate internal copies while keeping required patient instructions": "Persetujui senarai semak bersama farmasi. Hapuskan salinan dalaman berulang dan kekalkan arahan yang diperlukan oleh pesakit.",
+ "Not started": "Belum bermula",
+ "In progress": "Sedang dilaksanakan",
+ "Completed": "Selesai",
+ "On hold": "Ditangguhkan",
+ "Agree a daily bed-flow huddle and review process": "Tetapkan perbincangan harian pengurusan katil dan proses semakan",
+ "Simulated actions shown in the table.": "Jadual memaparkan tindakan simulasi.",
+ "Protect clinical discharge decisions and monitor records requiring correction.": "Kekalkan keputusan discaj pada pasukan klinikal dan pantau rekod yang perlu dibetulkan.",
+ "Fictional pre-pilot review: discharge checklist, pharmacy cover, bed huddle and record monitoring agreed; staffing and bed capacity remain risks.": "Semakan simulasi sebelum projek rintis. Pasukan bersetuju tentang senarai semak, liputan farmasi, pengurusan katil dan pemantauan rekod. Kekangan kakitangan dan katil masih berisiko.",
+ "Mean discharge delay (hours)": "Purata kelewatan discaj (jam)",
+ "7.13 hours (simulated)": "7.13 jam (simulasi)",
+ "25% decrease from baseline": "Pengurangan 25% daripada nilai asas",
+ "Fictional workbook simulation": "Simulasi buku kerja",
+ "Simulated baseline: July–September 2025; active pilot: 2025-10-12 to 2025-12-26": "Tempoh asas simulasi Julai–September 2025. Projek rintis dari 2025-10-12 hingga 2025-12-26.",
+ "Simulated balancing measure: discharge records requiring correction within 48 hours.": "Petunjuk imbangan simulasi ialah rekod discaj yang memerlukan pembetulan dalam masa 48 jam.",
+ "Count discharge sheets including reprints. Retain all required patient instructions.": "Kira semua helaian discaj termasuk cetakan semula. Kekalkan semua arahan yang diperlukan oleh pesakit.",
+ "Indicator owner (role)": "Pegawai yang memantau petunjuk (jawatan)",
+ "Ward lead": "Ketua wad",
+ "Baseline period": "Tempoh asas",
+ "July–September 2025 sample": "Sampel Julai–September 2025",
+ "Baseline · Sheets printed": "Nilai asas · Helaian dicetak",
+ "Enter a number": "Masukkan nombor",
+ "Baseline · Completed discharges": "Nilai asas · Bilangan discaj selesai",
+ "Target or less · sheets per discharge": "Sasaran maksimum · helaian setiap discaj",
+ "Source and collection method": "Sumber dan kaedah pengumpulan",
+ "Weekly audit of 100 consecutive discharges. Share the ward and pharmacy checklist and remove duplicate internal copies.": "Audit mingguan bagi 100 discaj berturut-turut. Gunakan senarai semak bersama wad dan farmasi serta hapuskan salinan dalaman berulang.",
+ "Divide the amount by the activity count. Compare similar samples. Check safety and staff workload before deciding.": "Bahagikan jumlah dengan bilangan aktiviti. Bandingkan sampel yang setara. Semak keselamatan dan beban kerja sebelum membuat keputusan.",
+ "Enter follow-up": "Masukkan hasil susulan",
+ "5.05 hours (simulated)": "5.05 jam (simulasi)",
+ "2025-10-12 to 2025-12-26": "2025-10-12 hingga 2025-12-26",
+ "Fictional workbook simulation, values retained while scenario dates shifted one year; Baseline 16,848 discharges; simulated pilot 15,260 discharges.": "Simulasi buku kerja. Tarikh dianjak setahun tanpa mengubah nilai. Tempoh asas melibatkan 16,848 discaj dan projek rintis melibatkan 15,260 discaj.",
+ "Simulated patient/carer feedback: departure steps were clearer.": "Maklum balas simulasi pesakit dan penjaga. Langkah untuk pulang lebih jelas.",
+ "Simulated staff feedback: the checklist reduced chasing for updates.": "Maklum balas simulasi kakitangan. Senarai semak mengurangkan keperluan mendapatkan kemas kini berulang.",
+ "Simulated correction rate: 1.99% at baseline (336/16,848) and 1.99% during pilot (304/15,260), rounded.": "Kadar pembetulan simulasi ialah 1.99% semasa tempoh asas (336/16,848) dan 1.99% semasa projek rintis (304/15,260) selepas pembundaran.",
+ "Simulated result for demonstration only; not evidence of real-world effectiveness.": "Hasil simulasi untuk demonstrasi sahaja. Keberkesanan sebenar belum dibuktikan.",
+ "Follow-up · Sheets printed": "Susulan · Helaian dicetak",
+ "Follow-up · Completed discharges": "Susulan · Bilangan discaj selesai",
+ "Interpretation and safeguards": "Tafsiran dan langkah perlindungan",
+ "Edit baseline and method": "Kemas kini nilai asas dan kaedah",
+ "Simulated discharge delay decreased; do not infer causation.": "Kelewatan discaj berkurang dalam simulasi. Hubungan sebab dan akibat belum dibuktikan.",
+ "Fictional ward and bed-flow leads are identified; confirm pharmacy and ward cover.": "Ketua wad dan pengurus katil dikenal pasti. Sahkan liputan farmasi dan wad.",
+ "Continued staff time and ownership need review.": "Semak masa kakitangan dan tanggungjawab jangka panjang.",
+ "Further review is needed before testing elsewhere.": "Semakan lanjut diperlukan sebelum ujian di tempat lain.",
+ "Fictional scale candidate; further local review and safeguards required.": "Berpotensi untuk peluasan selepas semakan setempat dan pengesahan langkah perlindungan.",
+ "Fictional example – simulated data.": "Contoh rekaan dengan data simulasi.",
+ "Not real hospital evidence.": "Data hospital sebenar tidak digunakan.",
+ "None": "Tiada",
+ "Baseline sample": "Sampel asas",
+ "Follow-up sample": "Sampel susulan",
+ "Indicator owner": "Pegawai yang memantau petunjuk",
+ "Source and method": "Sumber dan kaedah",
+ "Action:": "Tindakan:",
+ "Status:": "Status:",
+ "Hospital Simulasi B · 350-bed specialist hospital": "Hospital Simulasi B · Hospital pakar 350 katil",
+ "OT lists full": "Senarai pembedahan penuh",
+ "OT list readiness and first-start review": "Semakan kesediaan senarai dan masa mula pembedahan pertama",
+ "· Improve energy efficiency": "· Tingkatkan kecekapan tenaga",
+ "Theatre electricity · kWh per session": "Penggunaan elektrik di dewan bedah · kWh setiap sesi",
+ "Review case mix and staffing. The cancellation rate remains above target. Maintain clinical clearance and ventilation requirements.": "Semak kerumitan kes dan perjawatan. Kadar pembatalan masih melebihi sasaran. Patuhi kelulusan klinikal dan keperluan pengudaraan.",
+ "Operating theatre": "Dewan bedah",
+ "OT lead": "Ketua dewan bedah",
+ "Prepare the theatre list": "Sediakan senarai pembedahan",
+ "The theatre team reviews the planned list and required information.": "Pasukan dewan bedah menyemak senarai dan maklumat yang diperlukan.",
+ "Confirm readiness": "Sahkan kesediaan",
+ "Anaesthetic and nursing teams check whether people and clinical requirements are ready.": "Pasukan anestesia dan kejururawatan menyemak kakitangan dan keperluan klinikal.",
+ "Start and review": "Mula dan semak",
+ "The team records first-start timing and any cancellation for later review.": "Pasukan merekodkan masa mula pembedahan pertama serta sebarang pembatalan untuk semakan.",
+ "Fictional baseline theme: concern about cancelled surgery.": "Tema asas rekaan. Pesakit bimbang pembedahan dibatalkan.",
+ "Fictional baseline theme: readiness information often arrives late.": "Tema asas rekaan. Maklumat kesediaan sering diterima lewat.",
+ "Fictional example: ED crowding may affect waiting times and staff coordination.": "Kesesakan di Jabatan Kecemasan boleh menjejaskan masa menunggu dan penyelarasan kakitangan.",
+ "Fictional example: patients may be uncertain about when a bed will be available.": "Pesakit mungkin tidak pasti bila katil akan tersedia.",
+ "Fictional example: staff may face pressure coordinating admissions and theatre activity.": "Kakitangan mungkin menghadapi tekanan semasa menyelaraskan kemasukan dan aktiviti dewan bedah.",
+ "Fictional ED crowding scored higher, but the theatre team chose OT list readiness because it has an owner and baseline; ED pressure remains monitored.": "Kesesakan di Jabatan Kecemasan mendapat skor lebih tinggi. Pasukan memilih kesediaan senarai kerana peneraju dan nilai asas tersedia. Kesesakan terus dipantau.",
+ "Suspected: late starts, cancellations and limited staffed rooms.": "Punca disyaki termasuk kelewatan memulakan pembedahan, pembatalan dan kekurangan bilik dengan kakitangan yang mencukupi.",
+ "Fictional example: OT list checks, first-start review and handoffs; staffing and physical capacity remain constraints.": "Semak senarai, masa mula pembedahan pertama dan serah tugas. Kekangan kakitangan dan kapasiti fizikal masih wujud.",
+ "Fictional judgement: supports list readiness but cannot remove staffing limits.": "Membantu kesediaan senarai tetapi kekangan kakitangan masih wujud.",
+ "Fictional example: OT owners are nominated but cross-unit roles and time are constrained.": "Peneraju dewan bedah dikenal pasti. Peranan antara unit dan masa masih terhad.",
+ "Agree staff roles and protected time.": "Tetapkan peranan dan masa khusus kakitangan.",
+ "Fictional example: Handoffs and list readiness are inconsistent.": "Amalan serah tugas dan kesediaan senarai tidak seragam.",
+ "Agree the first-start review.": "Persetujui semakan masa mula pembedahan pertama.",
+ "Fictional example: Fictional data are split across systems and paper.": "Data tersimpan dalam beberapa sistem dan rekod kertas.",
+ "Agree manual reconciliation and weekly reporting.": "Persetujui penyelarasan manual dan pelaporan mingguan.",
+ "Fictional example: Sponsor support exists but meetings are irregular.": "Penaja memberi sokongan tetapi mesyuarat tidak tetap.",
+ "Schedule review meetings.": "Jadualkan mesyuarat semakan.",
+ "Fictional example: Theatre capacity is limited by staffing.": "Kapasiti dewan bedah terhad akibat kekurangan kakitangan.",
+ "Confirm resources without opening unstaffed rooms.": "Sahkan sumber dan elakkan penggunaan bilik tanpa kakitangan.",
+ "Fictional example: Clinical clearance and staff workload require safeguards.": "Kelulusan klinikal dan beban kerja memerlukan langkah perlindungan.",
+ "Monitor cancellations and overtime.": "Pantau pembatalan dan kerja lebih masa.",
+ "Fictional Operating theatre demonstration": "Simulasi dewan bedah",
+ "Review list readiness with OT, anaesthetic and nursing teams": "Semak kesediaan senarai bersama pasukan dewan bedah, anestesia dan kejururawatan",
+ "Agree how to record cancellations and first-start times": "Tetapkan kaedah merekodkan pembatalan dan masa mula pembedahan pertama",
+ "Do not bypass clinical clearance or assume unstaffed rooms are available.": "Patuhi kelulusan klinikal. Jangan anggap bilik tanpa kakitangan boleh digunakan.",
+ "Fictional pre-pilot review: OT, anaesthetic and nursing roles, list checks and reporting agreed; staffing and staffed-room limits remain accepted risks.": "Semakan simulasi sebelum projek rintis. Peranan pasukan, semakan senarai dan pelaporan telah dipersetujui. Kekangan kakitangan dan bilik masih wujud.",
+ "OT cancellation rate": "Kadar pembatalan pembedahan",
+ "19.0% (simulated)": "19.0% (simulasi)",
+ "10% or less (simulated)": "10% atau kurang (simulasi)",
+ "Simulated balancing measure: overtime minutes per scheduled theatre case.": "Petunjuk imbangan simulasi ialah minit kerja lebih masa bagi setiap kes berjadual.",
+ "Match the meter boundary, case mix and session duration. Maintain required operating and safety conditions.": "Gunakan sempadan meter, kerumitan kes dan tempoh sesi yang setara. Patuhi syarat operasi dan keselamatan.",
+ "Theatre lead and facilities engineer": "Ketua dewan bedah dan jurutera fasiliti",
+ "Baseline · Electricity used (kWh)": "Nilai asas · Penggunaan elektrik (kWh)",
+ "Baseline · Theatre sessions": "Nilai asas · Sesi dewan bedah",
+ "Target or less · kWh per session": "Sasaran maksimum · kWh setiap sesi",
+ "Compare submeter readings across equivalent four-hour lists in the same theatre. Review avoidable idle time.": "Bandingkan bacaan submeter untuk sesi empat jam yang setara di dewan bedah yang sama. Semak masa terbiar yang boleh dielakkan.",
+ "16.5% (simulated)": "16.5% (simulasi)",
+ "Fictional workbook simulation, values retained while scenario dates shifted one year; Baseline 414 cancellations among 2,176 scheduled cases; simulated pilot 326 among 1,974.": "Simulasi buku kerja. Tarikh dianjak setahun tanpa mengubah nilai. Tempoh asas mencatat 414 pembatalan daripada 2,176 kes berjadual dan projek rintis 326 daripada 1,974.",
+ "Simulated patient/carer feedback: some improvement, but cancellations remained.": "Maklum balas simulasi pesakit dan penjaga. Ada sedikit peningkatan tetapi pembatalan masih berlaku.",
+ "Simulated OT staff feedback: list-readiness checks helped, but staffing still limited lists.": "Maklum balas simulasi kakitangan. Semakan kesediaan membantu tetapi kapasiti masih terhad.",
+ "Simulated overtime: 25 minutes per scheduled case at baseline and 24 during pilot.": "Kerja lebih masa simulasi bagi setiap kes berjadual ialah 25 minit pada peringkat asas dan 24 minit semasa projek rintis.",
+ "Follow-up · Electricity used (kWh)": "Susulan · Penggunaan elektrik (kWh)",
+ "Follow-up · Theatre sessions": "Susulan · Sesi dewan bedah",
+ "Simulated cancellations fell but the target was not met.": "Pembatalan berkurang dalam simulasi tetapi sasaran belum tercapai.",
+ "Fictional OT lead is identified; confirm anaesthetic and nursing cover.": "Ketua dewan bedah dikenal pasti. Sahkan liputan anestesia dan kejururawatan.",
+ "Ongoing list checks require protected staff time.": "Semakan senarai berterusan memerlukan masa khusus kakitangan.",
+ "Adapt to the receiving theatre team and review locally.": "Sesuaikan dengan pasukan dewan bedah penerima dan semak di peringkat setempat.",
+ "Fictional cancellation target was not met; staffing remains a constraint.": "Sasaran pembatalan belum tercapai. Kekurangan kakitangan masih menjadi kekangan.",
+ "Hospital Simulasi C · 150-bed district hospital": "Hospital Simulasi C · Hospital daerah 150 katil",
+ "Incomplete routine CT referrals and coordination delays": "Rujukan CT rutin tidak lengkap dan kelewatan penyelarasan",
+ "Referral coordination and shared booking trial after preparation": "Ujian penyelarasan rujukan dan tempahan bersama selepas persediaan",
+ "· Quality care · Travel is a local measure of access and emissions.": "· Penjagaan berkualiti · Perjalanan ialah ukuran setempat bagi akses dan pelepasan.",
+ "Repeat patient travel · repeat trips per 100 referrals": "Perjalanan berulang pesakit · perjalanan tambahan bagi setiap 100 rujukan",
+ "Estimated travel difference per 100 referrals": "Anggaran perbezaan perjalanan bagi setiap 100 rujukan",
+ "Referral completeness fell and transport postponements increased. Fewer journeys may reflect missed care. Stop this trial and investigate.": "Kelengkapan rujukan menurun dan penangguhan pengangkutan meningkat. Kurang perjalanan mungkin menandakan rawatan terlepas. Hentikan ujian dan siasat.",
+ "CT referral coordination": "Penyelarasan rujukan CT",
+ "Referral officer and partner CT liaison": "Pegawai rujukan dan penyelaras CT hospital rakan",
+ "Prepare the CT referral": "Sediakan rujukan CT",
+ "The referring team assembles and checks the information needed for an off-site scan.": "Pasukan perujuk menyediakan dan menyemak maklumat untuk imbasan di fasiliti lain.",
+ "Coordinate a booking": "Selaraskan tempahan",
+ "The referral team contacts the partner CT service about available slots.": "Pasukan rujukan menyemak kekosongan slot dengan perkhidmatan CT hospital rakan.",
+ "Arrange transport and communicate": "Urus pengangkutan dan maklumkan pesakit",
+ "The team coordinates transport and informs the patient of the scan arrangements.": "Pasukan menyelaras pengangkutan dan memaklumkan urusan imbasan kepada pesakit.",
+ "Fictional baseline theme: transport and scan date are uncertain.": "Tema asas rekaan. Masa pengangkutan dan tarikh imbasan belum pasti.",
+ "Fictional baseline theme: calls and paper logs take time.": "Tema asas rekaan. Panggilan dan rekod manual mengambil masa.",
+ "Fictional example: ED crowding may increase waiting and strain the small team.": "Kesesakan di Jabatan Kecemasan boleh menambah masa menunggu dan tekanan kepada pasukan kecil.",
+ "Fictional example: patients may be concerned about delays in receiving care.": "Pesakit mungkin bimbang tentang kelewatan menerima rawatan.",
+ "Fictional example: staff may need to manage competing tasks during peak periods.": "Kakitangan mungkin perlu mengendalikan beberapa tugasan serentak pada waktu puncak.",
+ "Fictional ED crowding scored higher, but the district team chose referral completeness as a small coordination problem within its influence; ED escalation continues. CT waiting-time outcomes were not measured.": "Kesesakan di Jabatan Kecemasan mendapat skor lebih tinggi. Pasukan daerah memilih kelengkapan rujukan kerana ia dalam kawalan mereka. Isu kecemasan terus dirujuk kepada pihak atasan. Masa menunggu CT tidak diukur.",
+ "Suspected: off-site slots, incomplete referrals and transport delays.": "Punca disyaki termasuk slot di luar fasiliti, rujukan tidak lengkap dan pengangkutan lewat.",
+ "Fictional workbook simulation: scores adapted from the long CT waiting-time issue; referral completeness is a coordination proxy, not a waiting-time outcome.": "Skor simulasi diadaptasi daripada isu masa menunggu CT. Kelengkapan rujukan mengukur penyelarasan dan bukan tempoh menunggu.",
+ "Fictional example: referral completeness and booking communication; scanner access and transport capacity remain constraints.": "Kelengkapan rujukan dan komunikasi tempahan boleh ditambah baik. Akses mesin imbasan dan kapasiti pengangkutan masih terhad.",
+ "Fictional judgement: may improve coordination but duplicate entry and transport remain risks.": "Penyelarasan mungkin bertambah baik tetapi kemasukan data berulang dan pengangkutan masih berisiko.",
+ "Fictional example: One interested officer; no team is appointed.": "Seorang pegawai berminat. Pasukan belum dilantik.",
+ "Name an owner and agree coverage.": "Lantik peneraju dan tetapkan liputan tugas.",
+ "Fictional example: Referral and transport workflow is informal.": "Penyelarasan rujukan dan pengangkutan masih tidak formal.",
+ "Agree the referral pathway with the partner.": "Persetujui laluan rujukan bersama rakan.",
+ "Fictional example: Paper timestamps are incomplete and one computer is shared.": "Catatan masa pada kertas tidak lengkap dan satu komputer dikongsi.",
+ "Define a feasible baseline log.": "Sediakan log asas yang praktikal.",
+ "Fictional example: Fictional support is verbal; no formal sponsor.": "Sokongan secara lisan sahaja. Belum ada penaja rasmi.",
+ "Confirm sponsor and partner agreement.": "Sahkan persetujuan penaja dan rakan.",
+ "Fictional example: Time is limited and there is no on-site CT scanner.": "Masa terhad dan tiada mesin CT di fasiliti ini.",
+ "Agree available staff time and external slots.": "Tentukan masa kakitangan dan slot di fasiliti luar.",
+ "Fictional example: Extra entry and transport problems may disrupt referrals.": "Data berulang dan masalah pengangkutan boleh mengganggu rujukan.",
+ "Monitor workload and keep a fallback pathway.": "Pantau beban kerja dan sediakan laluan alternatif.",
+ "Fictional CT referral coordination demonstration": "Simulasi penyelarasan rujukan CT",
+ "Agree referral information with the partner CT service": "Persetujui maklumat rujukan bersama perkhidmatan CT rakan",
+ "Review transport coordination and available referral slots": "Semak penyelarasan pengangkutan dan slot rujukan yang tersedia",
+ "No on-site scanner or new posts; stop the variant if extra workload disrupts referrals.": "Tiada mesin CT di lokasi atau jawatan baharu. Hentikan ujian jika kerja tambahan mengganggu rujukan.",
+ "Fictional pre-pilot review: sponsor and referral team appointed; partner coordination and a basic log agreed. Limited staff, off-site CT and transport remain accepted risks.": "Semakan simulasi sebelum projek rintis. Penaja dan pasukan dilantik. Penyelarasan dan log asas dipersetujui. Kekangan kakitangan, CT luar dan pengangkutan kekal.",
+ "Complete routine CT referral rate (coordination proxy; not CT waiting time)": "Kadar rujukan CT rutin yang lengkap (petunjuk penyelarasan, bukan masa menunggu CT)",
+ "80.3% (simulated)": "80.3% (simulasi)",
+ "95% or more (simulated)": "95% atau lebih (simulasi)",
+ "Simulated baseline: July–September 2025; active pilot: 2025-10-26 to 2025-11-22": "Tempoh asas simulasi Julai–September 2025. Projek rintis dari 2025-10-26 hingga 2025-11-22.",
+ "Simulated balancing measure: routine referrals with transport postponement.": "Petunjuk imbangan simulasi ialah rujukan CT rutin dengan penangguhan pengangkutan.",
+ "Count only extra journeys for referral administration. Check for missed care and postponed visits before claiming a benefit.": "Kira perjalanan tambahan bagi urusan pentadbiran rujukan sahaja. Semak rawatan yang terlepas dan penangguhan sebelum menyatakan manfaat.",
+ "Referral coordinator": "Penyelaras rujukan",
+ "Baseline · Extra round trips": "Nilai asas · Perjalanan pergi balik tambahan",
+ "Baseline · Routine CT referrals": "Nilai asas · Rujukan CT rutin",
+ "Target or less · repeat trips per 100 referrals": "Sasaran maksimum · perjalanan tambahan bagi setiap 100 rujukan",
+ "Audit 100 consecutive routine referrals per period. Count extra paperwork trips only. Assume one dedicated car round trip per visit.": "Audit 100 rujukan rutin berturut-turut bagi setiap tempoh. Kira perjalanan tambahan untuk urusan dokumen sahaja. Andaikan satu perjalanan pergi balik dengan kereta khas bagi setiap lawatan.",
+ "Km per round trip": "Km setiap perjalanan pergi balik",
+ "Optional factor (kg CO₂e per vehicle-km)": "Faktor pilihan (kg CO₂e setiap km kenderaan)",
+ "Factor source, year and vehicle assumptions": "Sumber faktor, tahun dan andaian kenderaan",
+ "Fictional petrol car factor for demonstration only. Replace with a verified local factor, source and year.": "Faktor kereta petrol rekaan untuk demonstrasi sahaja. Gunakan faktor tempatan yang disahkan berserta sumber dan tahun.",
+ "Divide the amount by the activity count and multiply by 100. Compare similar samples. Check safety and staff workload before deciding.": "Bahagikan jumlah dengan bilangan aktiviti dan darab dengan 100. Bandingkan sampel yang setara. Semak keselamatan dan beban kerja sebelum membuat keputusan.",
+ "68.5% (simulated)": "68.5% (simulasi)",
+ "2025-10-26 to 2025-11-22": "2025-10-26 hingga 2025-11-22",
+ "Fictional workbook simulation, values retained while scenario dates shifted one year; Baseline 298 complete referrals among 371; simulated pilot 85 among 124. CT waiting-time outcomes were not measured.": "Simulasi buku kerja. Tarikh dianjak setahun tanpa mengubah nilai. Tempoh asas mencatat 298 rujukan lengkap daripada 371 dan projek rintis 85 daripada 124. Masa menunggu CT tidak diukur.",
+ "Simulated patient/carer feedback: repeat communication and transport problems continued.": "Maklum balas simulasi pesakit dan penjaga. Masalah komunikasi berulang dan pengangkutan berterusan.",
+ "Simulated referral-staff feedback: duplicate entry increased workload.": "Maklum balas simulasi kakitangan rujukan. Kemasukan data berulang menambah beban kerja.",
+ "Simulated transport postponement: 19.7% at baseline (73/371) and 36.3% during pilot (45/124); staff reported increased workload.": "Penangguhan pengangkutan simulasi meningkat daripada 19.7% (73/371) kepada 36.3% (45/124). Kakitangan melaporkan beban kerja bertambah.",
+ "Follow-up · Extra round trips": "Susulan · Perjalanan pergi balik tambahan",
+ "Follow-up · Routine CT referrals": "Susulan · Rujukan CT rutin",
+ "Simulated referral completeness declined during the trial.": "Kelengkapan rujukan menurun semasa ujian simulasi.",
+ "Fictional referral and partner coordination are required; staff capacity is limited.": "Penyelarasan dengan hospital rakan diperlukan. Kapasiti kakitangan terhad.",
+ "Simulated duplicate entry increased workload, so continued use is not feasible without redesign.": "Kemasukan berulang menambah beban kerja. Pelaksanaan berterusan memerlukan perubahan proses.",
+ "Do not scale this variant; redesign and test only after review.": "Jangan perluaskan kaedah ini. Reka semula dan uji selepas semakan.",
+ "Fictional trial worsened referral completeness and increased workload; restore the agreed pathway.": "Ujian simulasi menjejaskan kelengkapan rujukan dan menambah beban kerja. Kembali kepada proses yang dipersetujui.",
+ "Round-trip km": "Km perjalanan pergi balik",
+ "kg CO₂e per vehicle-km": "kg CO₂e setiap km kenderaan",
+ "Factor source and assumptions": "Sumber faktor dan andaian",
+ "Specialist outpatient waiting time": "Masa menunggu pesakit luar klinik pakar",
+ "Clustered arrivals / appointment flow": "Ketibaan serentak / aliran janji temu",
+ "Staggered / time-slot appointments": "Janji temu berperingkat mengikut slot masa",
+ "Specialist outpatient clinic": "Klinik pakar",
+ "Clinic improvement team": "Pasukan penambahbaikan klinik",
+ "Long waiting time before consultation": "Masa menunggu yang lama sebelum konsultasi",
+ "Arrival": "Ketibaan",
+ "Staff observation": "Pemerhatian kakitangan",
+ "Patients arrive early": "Pesakit tiba lebih awal",
+ "Registration": "Pendaftaran",
+ "Illustrative observation": "Pemerhatian simulasi",
+ "Congestion at peak times": "Kesesakan pada waktu puncak",
+ "Pre-consultation": "Sebelum konsultasi",
+ "Fictional baseline": "Nilai asas simulasi bagi masa menunggu ialah 95 minit",
+ "Illustrative baseline wait: 95 minutes": "Farmasi",
+ "Pharmacy": "Perlu disahkan",
+ "Multiple handoffs and queues": "Pelbagai serah tugas dan barisan menunggu",
+ "Registration congestion": "Kesesakan pendaftaran",
+ "Repeated handoffs / queues": "Serah tugas / barisan menunggu berulang",
+ "Highest illustrative score; team to verify with local evidence.": "Skor simulasi tertinggi. Pasukan perlu mengesahkannya dengan bukti setempat.",
+ "Suspected: appointment timing and instructions may contribute to clustered arrivals. Not confirmed.": "Punca disyaki termasuk masa janji temu dan arahan kepada pesakit. Belum disahkan.",
+ "Illustrative staff observations. Confirm with scheduled and actual arrival times.": "Pemerhatian simulasi kakitangan. Sahkan dengan masa janji temu dan masa ketibaan sebenar.",
+ "Appointment scheduling and patient information, subject to local review.": "Penjadualan janji temu dan maklumat pesakit, tertakluk pada semakan setempat.",
+ "May address clustered arrivals if appointment timing is a contributing factor.": "Mungkin menangani ketibaan serentak jika masa janji temu menjadi punca. Sahkan pola ketibaan terlebih dahulu.",
+ "Pre-arrival registration": "Pendaftaran sebelum ketibaan",
+ "May help registration congestion; relevance to the selected cause needs review.": "Mungkin mengurangkan kesesakan di kaunter. Semak kaitan dengan punca pilihan.",
+ "Potential fit with appointment flow; confirm suspected cause before implementation.": "Berpotensi membantu aliran janji temu. Sahkan punca yang disyaki sebelum pelaksanaan.",
+ "Pre-consultation waiting time (minutes)": "Masa menunggu sebelum konsultasi (minit)",
+ "60 or less": "60 atau kurang",
+ "Fictional demonstration data": "Data demonstrasi rekaan",
+ "Use the same type of procedure and waste stream. Check for shortages and keep safety requirements in place.": "Gunakan jenis prosedur dan kategori sisa yang sama. Semak kekurangan bekalan dan patuhi keperluan keselamatan.",
+ "Baseline · Materials discarded (kg)": "Nilai asas · Bahan dibuang (kg)",
+ "Baseline · Completed procedures": "Nilai asas · Prosedur selesai",
+ "Target or less · kg per procedure": "Sasaran maksimum · kg setiap prosedur",
+ "Material waste · kg per procedure": "Pembaziran bahan · kg setiap prosedur",
+ "Pending": "Belum tersedia",
+ "Enter the amount and activity count for each period to compare rates.": "Masukkan jumlah dan bilangan aktiviti bagi setiap tempoh untuk membandingkan kadar.",
+ "· Source:": "· Sumber:",
+ "· Availability:": "· Ketersediaan:",
+ "· Examples are fictional discussion prompts, not validated recommendations.": "· Contoh rekaan ini untuk perbincangan sahaja. Cadangan belum disahkan.",
+ "· Evidence:": "· Bukti:",
+ "· Action:": "· Tindakan:",
+ "Needs attention:": "Perlu perhatian:",
+ "Not yet known or unselected:": "Belum diketahui atau belum dipilih:",
+ ". Unknown or unselected:": ". Belum diketahui atau belum dipilih:",
+ ". This does not approve a pilot.": ". Petunjuk ini tidak memberikan kelulusan untuk projek rintis.",
+ "More information needed. Needs attention:": "Maklumat lanjut diperlukan. Perlu perhatian:",
+ "Address gaps first. Needs attention:": "Atasi jurang dahulu. Perlu perhatian:",
+ "Potentially ready to proceed. Needs attention:": "Mungkin bersedia untuk diteruskan. Perlu perhatian:",
+ "Potentially ready to proceed": "Mungkin bersedia untuk diteruskan",
+ "Baseline:": "Garis dasar:",
+ "Follow-up:": "Susulan:",
+ "Check for missed care.": "Semak sama ada pesakit terlepas rawatan.",
+ "Enter a factor and its source to estimate emissions.": "Masukkan faktor dan sumbernya untuk menganggarkan pelepasan.",
+ "No change": "Tiada perubahan",
+ "Up from zero": "Meningkat daripada sifar",
+ "Baseline amount": "Kuantiti garis dasar",
+ "Baseline activity": "Aktiviti garis dasar",
+ "Follow-up amount": "Kuantiti susulan",
+ "Follow-up activity": "Aktiviti susulan",
+ "Round-trip distance": "Jarak pergi balik",
+ "Emission factor": "Faktor pelepasan",
+ "Period pending": "Tempoh belum diisi",
+ "Check the amounts and activity totals.": "Semak kuantiti dan jumlah aktiviti.",
+ "Review measurement comparability, safety and other effects before deciding.": "Semak kesetaraan ukuran, keselamatan dan kesan lain sebelum membuat keputusan.",
+ "Unnamed bottleneck": "Masalah tanpa nama",
+ "Bottleneck effects and perspectives are unavailable because the bottleneck name is not unique.": "Kesan dan pandangan tidak dapat dipaparkan kerana nama masalah berulang.",
+ "Journey step 1": "Langkah proses 1",
+ "Action 1": "Tindakan 1",
+ "Bottleneck 1": "Masalah 1",
+ "Option 1": "Pilihan 1",
+ "Remove action 1": "Buang tindakan 1",
+ "Responsible for action 1": "Pegawai bertanggungjawab bagi tindakan 1",
+ "Target date for action 1": "Tarikh sasaran bagi tindakan 1",
+ "Status for action 1": "Status tindakan 1",
+ "People:": "Tenaga kerja:",
+ "Process:": "Proses:",
+ "Technology and data:": "Teknologi dan data:",
+ "Governance:": "Tadbir urus:",
+ "Resources:": "Sumber:",
+ "Risk:": "Risiko:",
+ "To be confirmed": "Perlu disahkan",
+ "Incomplete": "Belum lengkap",
+ "Sheets printed": "Helaian dicetak",
+ "Completed discharges": "Bilangan discaj selesai",
+ "Theatre sessions": "Sesi dewan bedah",
+ "Electricity used (kWh)": "Penggunaan elektrik (kWh)",
+ "Extra round trips": "Perjalanan tambahan pergi balik",
+ "Routine CT referrals": "Rujukan CT rutin",
+ "Materials discarded (kg)": "Bahan dibuang (kg)",
+ "Completed procedures": "Prosedur selesai",
+ "Follow-up · Materials discarded (kg)": "Susulan · Bahan dibuang (kg)",
+ "Follow-up · Completed procedures": "Susulan · Prosedur selesai",
+ "· Quality care &nbsp; / &nbsp;": "· Penjagaan berkualiti &nbsp; / &nbsp;",
+ "Unknown": "Belum diketahui",
+ "Not yet known or unselected": "Belum diketahui atau belum dipilih"
+});
+const tr=s=>lang==='ms'?(DICT[s]??dynamic(s)):s;
+function dynamic(s){
+ if(s.includes(', ')&&s.split(', ').every(v=>DICT[v]))return s.split(', ').map(tr).join(', ');
+ if(s.includes(' · ')&&s.split(' · ').some(v=>DICT[v]))return s.split(' · ').map(tr).join(' · ');
+ if(s.includes(' is invalid. Use'))return tr(s.split(' is invalid.')[0])+' tidak sah. Gunakan nombor bukan negatif, bilangan bulat dan nilai positif untuk jumlah aktiviti, jarak dan faktor.';
+ if(s.includes(' vehicle-km')) return s.replace('fewer trips','perjalanan berkurang').replace('additional trips','perjalanan tambahan').replace('change in trips','perubahan perjalanan').replace('vehicle-km','km-kenderaan').replace('kg CO₂e more','kg CO₂e tambahan').replace('kg CO₂e less','kg CO₂e kurang').replace('kg CO₂e difference','kg CO₂e perbezaan').replace('Trip difference','Perbezaan perjalanan').replace('per km-kenderaan. Assumes comparable routes and dedicated vehicles.','bagi setiap km-kenderaan. Anggaran ini mengandaikan laluan setara dan kenderaan khusus.');
+ return s.replace(/^(\d+) ready, (\d+) need attention, (\d+) unknown or unselected$/,'$1 bersedia, $2 perlu perhatian, $3 belum diketahui atau belum dipilih')
+ .replace(/% lower$/,'% lebih rendah').replace(/% higher$/,'% lebih tinggi')
+ .replace(/^Evidence text recorded for (\d+) of 6 domains. A count does not assess evidence quality.$/,'Catatan bukti untuk $1 daripada 6 domain. Bilangan ini tidak menunjukkan kualiti bukti.')
+ .replace(/^(.*?)(\d+)$/,(_,k,n)=>DICT[k+'1']?DICT[k+'1'].replace(/1$/,n):k+n);
+}
+// Protect free text from interface translation and retain canonical values for all selections.
+function esc(s,mode='display'){
+ const value=String(s??'');
+ if(lang!=='ms')return rawEsc(value);
+ const known=mode==='ui'||(data.exampleKind&&DICT[value])||(mode!=='field'&&(/^(Not yet entered|Not yet known|Not yet selected|No assessment started|Unnamed bottleneck|Primary measure|None reported|None|Available|Partial|Not yet collected|Ready|Needs attention|In progress|Completed|Not started|On hold|Continue locally|Proceed|Address gaps first|Reconsider initiative|Consider scale-up|Adapt and retest|Stop|Potentially ready to proceed|More information needed)$/.test(value)||value.includes(' is invalid. Use')||value.startsWith('Bottleneck effects and perspectives are unavailable')||/^(People|Process|Technology and data|Governance|Resources|Risk)(, (People|Process|Technology and data|Governance|Resources|Risk))*$/.test(value)));
+ return '\u0001'+(tokens.push(rawEsc(known?tr(value):value))-1)+'\u0002';
+}
+function localize(html){
+ if(lang!=='ms')return html;
+ function translate(text){
+   const k=text.trim().replace(/\s+/g,' ').replaceAll('&amp;','&');
+   if(!k)return text;
+   const v=tr(k);
+   return k===v?text:text.replace(text.trim(),()=>v);
+ }
+ const out=html.replace(/<[^>]+>|[^<]+/g,s=>s.startsWith('<')?s.replace(/(aria-label|placeholder)="([^"]*)"/g,(_,k,v)=>k+'="'+translate(v)+'"'):s.split(/(\u0001\d+\u0002)/).map(translate).join('')).replace(/\u0001(\d+)\u0002/g,(_,i)=>tokens[i]);
+ tokens=[];return out;
+}
+function statusText(){
+ if(activeExample)return L('Fictional example · Changes last until reload','Contoh rekaan · Perubahan hilang apabila halaman dimuat semula');
+ return persist?L('This browser only','Dalam pelayar ini sahaja'):L('Saving unavailable. Print before leaving.','Tidak dapat menyimpan. Cetak sebelum keluar.');
+}
+function save(){
+ if(activeExample)return;
+ try{localStorage.setItem(KEY,JSON.stringify(own));persist=true}catch{persist=false}
+ const el=document.getElementById('saved');
+ if(el)el.textContent=persist?L('Saved in this browser','Disimpan dalam pelayar ini'):statusText();
+}
+function mast(){
+ const current=activeExample?'examples':view;
+ const tabs=[['home',L('Home','Utama')],['form',L('Start your assessment','Mulakan penilaian')],['examples',L('Explore fictional examples','Terokai contoh rekaan')],['dashboard',L('My dashboard','Papan pemuka saya')]];
+ document.getElementById('mast').innerHTML=`<div class="wrap mastrow"><button class="brand" data-viewgo="home"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none"><rect x="1" y="1" width="34" height="34" rx="9" fill="#d7f2ec"/><path d="M7 18h6l3-9 5 18 3-9h5" stroke="#12645f" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/></svg>Quick-Win Toolkit</button>
+ <div class="language" role="group" aria-label="Bahasa / Language"><button lang="ms" aria-label="Bahasa Melayu" data-lang="ms" aria-pressed="${lang==='ms'}">BM</button><button lang="en" aria-label="English" data-lang="en" aria-pressed="${lang==='en'}">BI</button></div></div>
+ <div class="tabs"><nav class="wrap pages" aria-label="${L('Main menu','Menu utama')}">${tabs.map(([key,title])=>`<button data-viewgo="${key}" ${key===current?'aria-current="page"':''}>${title}</button>`).join('')}</nav></div>`;
+}
+function hasDraft(){return JSON.stringify(own)!==JSON.stringify(blank())}
+function home(){
+ const count=(arr,k)=>(arr||[]).filter(x=>String(x?.[k]??'').trim()).length;
+ const reviewed=Object.values(own.readiness||{}).filter(d=>d?.status).length;
+ return `<section class="splash">
+ <div class="eyebrow">${L('Smart & sustainable hospitals','Hospital pintar dan lestari')}</div>
+ <h1>${L('From readiness<br>to action','Daripada kesediaan<br>kepada tindakan')}</h1>
+ <p>${L('Find a bottleneck, test a small change and decide what to do next with six guided steps for hospital teams.','Ikuti enam langkah untuk mengenal pasti punca kelewatan di hospital, menguji perubahan kecil dan menentukan tindakan seterusnya.')}</p>
+ <div class="button-row"><button class="button" data-viewgo="form">${hasDraft()?L('Continue assessment','Teruskan penilaian'):L('Start your assessment','Mulakan penilaian')} &nbsp; →</button>
+ <button class="button secondary" data-viewgo="examples">${L('Explore fictional examples','Terokai contoh rekaan')}</button></div></section>
+ ${hasDraft()?`<section class="snapshot"><h2>${L('My progress','Kemajuan saya')}</h2>
+ <span><b>${count(own.bottlenecks,'name')}</b>${L('Issues recorded','Masalah direkodkan')}</span>
+ <span><b>${reviewed} / 6</b>${L('Readiness areas reviewed','Domain kesediaan disemak')}</span>
+ <span><b>${count(own.actionItems,'action')}</b>${L('Actions planned','Tindakan dirancang')}</span>
+ <button class="button secondary" data-viewgo="dashboard">${L('My dashboard','Papan pemuka saya')} →</button></section>`:''}
+ <div class="homefoot"><p>${L('Prototype for hospital teams. Use fictional or non-sensitive data only.','Prototaip untuk pasukan hospital. Gunakan data rekaan atau maklumat yang tidak sensitif sahaja.')}</p><p>${statusText()}</p></div>`;
+}
+function examples(){
+ const cases=[
+ ['scenarioA','A','Hospital A · State',L('Discharge delays and paper use','Kelewatan discaj dan penggunaan kertas')],
+ ['scenarioB','B','Hospital B · Specialist',L('Surgery cancellations and theatre electricity use','Pembatalan pembedahan dan penggunaan elektrik di dewan bedah')],
+ ['scenarioC','C','Hospital C · District',L('CT referrals, repeat travel and estimated emissions','Rujukan CT, perjalanan berulang dan anggaran pelepasan')],
+ ['demo','D','Specialist outpatient demo',L('Waiting times and staggered appointments','Masa menunggu dan janji temu berperingkat')]];
+ return pageHeader(L('Practice','Latihan'),'Explore fictional examples',L('Choose a case to explore its dashboard and try the assessment. Your own draft stays separate.','Pilih contoh untuk melihat papan pemuka dan mencuba penilaian. Draf anda disimpan secara berasingan.'))+
+ `<div class="cases">${cases.map(([k,id,title,desc])=>`<button class="case" data-action="${k}"><span class="letter" aria-hidden="true">${id}</span><span><strong>${title}</strong>${desc}</span><span aria-hidden="true">→</span></button>`).join('')}</div>`;
+}
+function trialBar(){
+ if(!activeExample)return '';
+ return `<div class="trial"><span><b>${L('Fictional example','Contoh rekaan')}</b> · ${L('Changes disappear on reload. Your draft stays separate.','Perubahan hilang apabila halaman dimuat semula. Draf anda kekal berasingan.')}</span><button class="textbtn" data-viewgo="${view==='form'?'trial':'editTrial'}">${view==='form'?L('Example dashboard','Papan pemuka contoh'):L('Open example assessment','Buka penilaian contoh')}</button><button class="textbtn" data-viewgo="examples">${L('All examples','Semua contoh')}</button></div>`;
+}
+function renderScreen0(){
+ const title=activeExample?L('Example assessment','Penilaian contoh'):hasDraft()?L('Continue assessment','Teruskan penilaian'):'Start your assessment';
+ return (!activeExample&&data.exampleKind?'<p class="banner warning">'+L('This draft contains a previously saved fictional example. Start a blank assessment to clear it.','Draf ini mengandungi contoh rekaan yang pernah disimpan. Mulakan penilaian baharu untuk memadamkannya.')+'</p>':'')+pageHeader(L('Getting started','Langkah awal'),title,'Demonstration only · Use fictional or non-sensitive data. This tool does not make or validate decisions.')+
+ `<div class="card"><h2>Assessment details</h2><div class="grid">${f('Assessment title','title','e.g. Outpatient waiting time')}${f('Hospital / organisation','hospital','Fictional Hospital A')}${f('Unit or service area','unit')}${f('Assessment lead / team','lead')}</div>${t('What broad concern would you like to address?','concern','e.g. Long waiting time before consultation')}</div>`+(!activeExample&&hasDraft()?`<button class="textbtn" data-action="blank">Start a blank assessment</button>`:'');
+}
+function show(){
+ document.documentElement.lang=lang;document.body.dataset.view=view;
+ mast();tokens=[];
+ const side=document.getElementById('side');
+ side.hidden=view!=='form';side.innerHTML='';
+ let html='';
+ if(view==='form'){
+   sidebar();
+   html=[renderScreen0,renderScreen1,renderScreen2,renderScreen3,renderScreen4,renderScreen5,renderScreen6,renderScreen7][step]();
+   html+=`<div class="actions"><button class="button secondary" ${step===0?'data-viewgo="'+(activeExample?'trial':'home')+'"':'data-go="'+(step-1)+'"'}>Back</button><span id="saved" role="status">${step+1} / 8 · ${statusText()}</span>${step<7?`<button class="button" data-go="${step+1}">Continue</button>`:'<button class="button secondary" onclick="window.print()">Print summary</button>'}</div>`;
+ }else if(view==='home')html=home();
+ else if(view==='examples')html=examples();
+ else html=renderDashboard();
+ document.getElementById('content').innerHTML=localize(trialBar()+html);
+}
+function gotoView(dest){
+ if(dest==='trial'||dest==='editTrial'){view=dest==='trial'?'dashboard':'form'}
+ else{activeExample='';data=own;view=dest}
+ step=0;show();window.scrollTo(0,0);
+}
+
+
+function rawEsc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function val(path){return path.split('.').reduce((o,k)=>o?.[k],data)??''}
+function set(path,v){let parts=path.split('.'),o=data;for(let i=0;i<parts.length-1;i++){if(o[parts[i]]==null)o[parts[i]]={};o=o[parts[i]]}o[parts.at(-1)]=v;save()}
+function f(label,path,placeholder='',type='text'){return `<div class="field"><label for="${path}">${label}</label><input id="${path}" data-path="${path}" type="${type}" ${type==='number'?'min="1" max="5" step="1"':''} value="${esc(val(path),'field')}" placeholder="${rawEsc(placeholder)}"></div>`}
+function t(label,path,placeholder='Not yet known'){return `<div class="field"><label for="${path}">${label}</label><textarea id="${path}" data-path="${path}" placeholder="${rawEsc(placeholder)}">${esc(val(path),'field')}</textarea></div>`}
+function select(label,path,opts){return `<div class="field"><label for="${path}">${label}</label><select id="${path}" data-path="${path}"><option value="">Not yet selected</option>${opts.map(x=>`<option value="${rawEsc(x)}" ${val(path)===x?'selected':''}>${path==='priority'?esc(x,'field'):rawEsc(x)}</option>`).join('')}</select></div>`}
+function pageHeader(ey,title,intro){return `<div class="topline"><div><div class="eyebrow">${ey}</div><h1>${title}</h1></div><span class="badge">Illustrative prototype</span></div><p class="intro muted">${intro}</p>`}
+function summary(k,v){const text=v==null?'':String(v).trim();const mode=!text||/availability$|decision$|^Needs attention$|^Unknown or unselected$|^Bottleneck context$|^Provisional readiness/i.test(k)?'display':'field';return `<div><div class="summary-label">${rawEsc(k)}</div><div class="summary-value">${esc(text||'Not yet entered',mode)}</div></div>`}
+function sidebar(){document.getElementById('side').innerHTML=localize(`<p class="side-title">Your improvement journey</p><p class="side-sub">Six guided stages</p>`+labels.map((l,i)=>`<button class="nav ${i===step?'active':''}" data-go="${i}"><span class="num">${i===0?'•':i===7?'✓':i}</span><span>${l}<small>${descriptions[i]}</small></span></button>`).join(''))}
+function weighted(o){let keys=['impact','feasibility','cost','sustainability','ease'];if(!keys.every(k=>o[k]!==''&&o[k]!=null&&Number(o[k])>=1&&Number(o[k])<=5))return null;return (Number(o.impact)*.25+Number(o.feasibility)*.20+Number(o.cost)*.15+Number(o.sustainability)*.25+Number(o.ease)*.15).toFixed(2)}
+function score(b){let keys=['frequency','delay','patient','staff','evidenceScore'];return keys.every(k=>b[k]!==''&&b[k]!=null&&Number(b[k])>=1&&Number(b[k])<=5)?keys.reduce((a,k)=>a+Number(b[k]),0):null}
+document.addEventListener('input',e=>{if(e.target.dataset.path){let v=e.target.value;if(e.target.type==='number'&&v!==''&&(!Number.isInteger(Number(v))||Number(v)<1||Number(v)>5)){e.target.setCustomValidity(L('Enter a number from 1 to 5','Masukkan nombor dari 1 hingga 5'));return}e.target.setCustomValidity('');set(e.target.dataset.path,v);if(e.target.dataset.path.startsWith('environment.') && e.target.dataset.path!=='environment.kind')refreshAudit()}});
+document.addEventListener('change',e=>{if(e.target.dataset.path){if(!e.target.checkValidity())return;set(e.target.dataset.path,e.target.value);if(e.target.dataset.path==='environment.kind'){show();focusAudit(true);return}if(e.target.dataset.path.startsWith('environment.'))refreshAudit();if(((step===2||step===3)&&e.target.type==='number')||(step===4&&/^readiness\.d[0-5]\.status$/.test(e.target.dataset.path)))show()}});
+document.addEventListener('click',e=>{
+ const language=e.target.closest('[data-lang]')?.dataset.lang;
+ const dest=e.target.closest('[data-viewgo]')?.dataset.viewgo;
+ if(language||dest||e.target.closest('[data-action]')){
+   const invalid=document.querySelector('#content :invalid');
+   if(invalid){invalid.reportValidity();return}
+ }
+ if(language){
+   lang=language;try{localStorage.setItem('quickwin-lang',lang)}catch{}
+   show();return;
+ }
+ if(dest){gotoView(dest);return}
+ let g=e.target.closest('[data-go]');if(g){const invalid=document.querySelector('#content :invalid');if(invalid){invalid.reportValidity();return;}view='form';step=Number(g.dataset.go);show();if(g.hasAttribute("data-audit-jump"))focusAudit();else window.scrollTo(0,0);return}let r=e.target.closest('[data-remove]');if(r){let [key,i]=r.dataset.remove.split(':');if(!confirm(L('Remove this item?','Buang item ini?')))return;data[key].splice(Number(i),1);save();show();return}let a=e.target.closest('[data-action]')?.dataset.action;if(!a)return;
+ if(Object.hasOwn(fictionalScenarios,a)||a==='demo'){
+   activeExample=a;
+   data=trials[a]??=(a==='demo'?demo():fictionalScenario(a));
+   view='dashboard';step=0;show();window.scrollTo(0,0);return;
+ }
+ if(a==='blank'){
+   if(activeExample)return;
+   if(hasDraft()&&!confirm(L('Clear the assessment saved in this browser and start again?','Padam penilaian yang disimpan dalam pelayar ini dan mula semula?')))return;
+   own=data=blank();save();gotoView('form');return;
+ }
+ if(a==='addjourney')data.journey.push({stage:'',observation:'',evidence:''});if(a==='addbottleneck')data.bottlenecks.push({name:'',frequency:'',delay:'',patient:'',staff:'',evidenceScore:''});if(a==='addplanitem'){if(!Array.isArray(data.actionItems))data.actionItems=[];data.actionItems.push({action:'',responsible:'',targetDate:'',status:''})}if(a==='addoption')data.options.push({name:'',reason:'',fit:'',impact:'',feasibility:'',cost:'',sustainability:'',ease:''});save();show()});show();
 </script></body></html>
